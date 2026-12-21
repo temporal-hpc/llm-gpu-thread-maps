@@ -1,5 +1,7 @@
 def map_to_coordinates(n):
-    x = n % 9
-    y = n // 9 % 3
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("Input must be a non-negative integer")
+    x = (n % 3) ** 1/2
+    y = ((n // 9) % 3) ** 1/2
     z = n // 27
-    return (x, y, z)
+    return tuple(map(int, [x * (5 - x), y * (5 - y), z]))

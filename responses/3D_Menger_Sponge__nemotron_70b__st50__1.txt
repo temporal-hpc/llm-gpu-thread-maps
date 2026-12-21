@@ -1,13 +1,17 @@
 ```python
-def map_to_coordinates(n):
+def map_to_coordinates(n: int) -> tuple:
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input 'n' must be a non-negative integer")
 
-    def deinterleave(x):
-        z = x & 0x00000003
-        y = (x & 0x0000001C) >> 2
-        x = (x & 0x00001FE0) >> 5
-        return x, y, z
+    z = n // 9
+    remainder = n % 9
+    y = remainder // 3
+    x = remainder % 3
 
-    return deinterleave(n)
+    # Adjust for pattern repetition every 9 threads in each layer
+    if z > 0:
+        x += 3 * (z // 2)
+        y += (z % 2) * 2
+
+    return (x, y, z)
 ```

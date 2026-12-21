@@ -2,33 +2,19 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError
-    B = 3
-    R = 3
-    P = 20
-    b = n // P
-    o = n % P
-    by = (b // R) * B
-    bx = (b % R) * B
-    if o < 8:
-        iz = 0
-        lo = o
-    elif o < 12:
-        iz = 1
-        lo = o - 8
-    else:
-        iz = 2
-        lo = o - 12
-    c = 0
-    for iy in range(B):
-        for ix in range(B):
-            if iz % 2 == 0:
-                if ix == 1 and iy == 1:
-                    continue
-            else:
-                if not (ix in (0, 2) and iy in (0, 2)):
-                    continue
-            if c == lo:
-                return (bx + ix, by + iy, iz)
-            c += 1
-    raise RuntimeError
+    allowed = [(dx, dy, dz) for dz in range(3) for dy in range(3) for dx in range(3)
+               if ((dx == 1) + (dy == 1) + (dz == 1)) < 2]
+    x = y = z = 0
+    mult = 1
+    while True:
+        d = n % 20
+        dx, dy, dz = allowed[d]
+        x += dx * mult
+        y += dy * mult
+        z += dz * mult
+        n //= 20
+        if n == 0:
+            break
+        mult *= 3
+    return (x, y, z)
 ```

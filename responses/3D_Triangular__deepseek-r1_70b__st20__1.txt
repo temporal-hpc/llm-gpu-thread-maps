@@ -1,14 +1,64 @@
-To map an integer \( n \) to a pair of non-negative integers \( (x, y) \), follow these steps:
+To solve this problem, we need to map a given non-negative integer `n` to its corresponding 3D coordinates based on a specific pattern observed in the provided mapping data. The goal is to find an efficient mathematical algorithm that works for any non-negative integer `n`.
 
-1. **Identify the Group (\( z \))**:
-   - Determine which triangular number group \( n \) falls into by finding the largest \( z \) such that the sum \( T_z = \frac{z(z+1)}{2} \leq n \).
+### Approach
+1. **Problem Analysis**: The given mapping data shows that each thread ID (represented by `n`) corresponds to a set of 3D coordinates `(x, y, z)`. By analyzing the pattern, we observe that the points are grouped into layers where each layer `m` includes all points such that at least one coordinate is equal to `m`.
 
-2. **Calculate Position within Group**:
-   - Compute the position of \( n \) within its group: \( pos = n - T_z \).
+2. **Mathematical Insight**: Each layer `m` corresponds to a range of thread IDs. The number of points in each layer follows a triangular number pattern. Specifically, the number of points up to layer `m` can be computed using tetrahedral numbers.
 
-3. **Determine \( x \) and \( y \)**:
-   - For the determined \( z \), map \( pos \) to coordinates \( (x, y) \) such that they correspond to the \( pos \)-th element in a specific ordering of pairs within the group. This can be done by considering all pairs where \( x + y = k \) for varying \( k \).
+3. **Layer Calculation**: For a given `n`, determine the layer `m` such that all previous layers' points sum up to just before `n`. This is done by solving for `m` in the tetrahedral number formula.
 
-While an explicit formula isn't derived here, this approach outlines how \( n \) is mapped into pairs using triangular number grouping.
+4. **Offset Within Layer**: Once the layer `m` is determined, compute the offset `o` within this layer by subtracting the total points of all previous layers from `n`.
 
-\boxed{(x, y)}
+5. **Coordinate Calculation**: Within each layer, the points are ordered such that for increasing values of `y`, `x` ranges from 0 to `y`. The exact coordinates `(x, y)` can be found by determining how many points fall before a certain `y` and then computing `x` based on the remaining offset.
+
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    # Step 1: Find m such that S(m-1) <= n < S(m)
+    # where S(m) = (m+3)(m+2)(m+1)/6
+    if n == 0:
+        return (0, 0, 0)
+    
+    m = 0
+    while True:
+        s_m = ((m + 3) * (m + 2) * (m + 1)) // 6
+        if s_m > n:
+            break
+        m += 1
+    
+    # Now S(m-1) <= n < S(m)
+    o = n - ((m + 2)*(m + 1)*m // 6)
+    
+    # Step 2: Find y such that T(y) > o, where T(y)=(y+1)(y+2)/2
+    low = 0
+    high = m * 2  # Arbitrary upper bound to cover possible y
+    while low <= high:
+        mid = (low + high) // 2
+        t_mid = ((mid + 1) * (mid + 2)) // 2
+        if t_mid > o:
+            high = mid - 1
+        else:
+            low = mid + 1
+    
+    y = low
+    # Ensure y does not exceed the maximum possible for this layer
+    y = min(y, m)
+    
+    # Calculate x
+    t_y_minus_1 = ((y) * (y + 1)) // 2 if y > 0 else 0
+    x = o - t_y_minus_1
+    
+    return (x, y, m)
+```
+
+### Explanation
+The function `map_to_coordinates(n)` works as follows:
+1. **Validation**: Ensures that the input `n` is a non-negative integer.
+2. **Layer Calculation**: Uses a while loop to determine the layer `m` such that the sum of points up to layer `m-1` is just less than or equal to `n`.
+3. **Offset Calculation**: Computes the offset `o` within the determined layer by subtracting the total points of all previous layers from `n`.
+4. **Coordinate Calculation**: Uses binary search to find the smallest `y` such that the cumulative count of points up to `y` exceeds `o`. Then calculates `x` based on the remaining offset.
+
+This approach efficiently maps each thread ID `n` to its corresponding 3D coordinates without iterating through all previous values, ensuring an optimal time complexity.

@@ -1,28 +1,36 @@
-To solve this problem, we need to determine the coordinates (x, y) corresponding to a given non-negative integer n. The coordinates are determined based on a triangular number system where each layer y starts from a specific index and contains y+1 elements.
+To solve this problem, we need to determine the mathematical relationship between an index `n` and its corresponding coordinates `(x, y)` based on the given mapping data. The goal is to create a function that can compute these coordinates for any non-negative integer `n`.
 
 ### Approach
-The approach involves two main steps:
-1. **Determine the Layer (y):** Calculate the layer y in which the given number n falls. This is done using the formula derived from solving the quadratic equation related to triangular numbers.
-2. **Calculate the Position within the Layer (x):** Once the layer y is determined, compute the position x of n within that layer.
+The key insight here is recognizing that the coordinates follow a specific pattern related to triangular numbers. Each layer of coordinates can be associated with a triangular number, which helps in determining the starting index for each new set of coordinates.
 
-The steps are as follows:
-1. Compute y using the formula \( y = \left\lfloor \frac{\sqrt{8n + 1} - 1}{2} \right\rfloor \). This gives the largest integer y such that the sum of the first y natural numbers is less than or equal to n.
-2. Calculate x as \( x = n - \frac{y(y + 1)}{2} \). This finds the position within the layer starting from 0.
+1. **Triangular Numbers**: The k-th triangular number is given by \( T_k = \frac{k(k+1)}{2} \). This helps us identify the range within which `n` falls and determine the corresponding layer.
+2. **Layer Identification**: For a given `n`, we find the largest triangular number less than or equal to `n`. This identifies the current layer `k`.
+3. **Coordinate Calculation**: Once the layer is determined, we calculate the position within that layer to derive the coordinates `(x, y)`.
 
 ### Solution Code
 ```python
-import math
-
-def get_coordinates(n):
-    if n < 0:
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
         raise ValueError("n must be a non-negative integer")
-    y = int((math.sqrt(8 * n + 1) - 1) // 2)
-    x = n - (y * (y + 1)) // 2
+    
+    k = 0
+    while True:
+        s = (k * (k + 1)) // 2
+        next_s = ((k + 1) * (k + 2)) // 2
+        if n < next_s:
+            break
+        k += 1
+    
+    m = n - s
+    x = k - abs(m - k)
+    y = k
     return (x, y)
 ```
 
 ### Explanation
-1. **Layer Calculation (y):** The formula \( \left\lfloor \frac{\sqrt{8n + 1} - 1}{2} \right\rfloor \) is derived from solving the quadratic inequality that determines the largest triangular number less than or equal to n. This gives us the layer y where n resides.
-2. **Position Calculation (x):** Once the layer y is known, x is computed by subtracting the sum of the first y natural numbers from n. This gives the zero-based index within the layer.
+1. **Input Validation**: The function first checks if `n` is a non-negative integer and raises an error if not.
+2. **Layer Identification**: Using a while loop, the function finds the largest triangular number less than or equal to `n`. This determines the layer `k`.
+3. **Position Calculation**: Within the identified layer, the position `m` is calculated by subtracting the starting index of the layer from `n`.
+4. **Coordinate Derivation**: Using the position within the layer, the coordinates `(x, y)` are derived. The x-coordinate is determined by adjusting based on the position relative to the midpoint of the layer.
 
-This approach efficiently computes the coordinates using mathematical properties of triangular numbers, ensuring optimal performance even for very large values of n.
+This approach efficiently computes the coordinates in constant time \(O(1)\) for each input `n`, ensuring optimal performance even for large values.

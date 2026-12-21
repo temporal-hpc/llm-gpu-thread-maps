@@ -1,14 +1,14 @@
 ```python
 def map_to_coordinates(n):
-    coordinates = []
-    dim = 0
-    while n >= (dim + 1) ** 3 - dim ** 3:
-        n -= (dim + 1) ** 3 - dim ** 3
-        dim += 1
-    for _ in range(3):
-        coord = min(dim, n % (dim + 1))
-        coordinates.append(coord)
-        n //= (dim + 1)
-        dim -= 1
-    return tuple(sorted(coordinates))
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("Input 'n' must be a non-negative integer")
+    
+    z = int((n ** (1/3)))
+    xy_plane = n - (z ** 3)
+    y = int(((xy_plane ** (1/2))) if xy_plane != 0 else 0)
+    x = xy_plane - (y ** 2)
+    while x >= y:
+        x -= y
+        y += 1
+    return (x, y, z)
 ```

@@ -1,2 +1,6 @@
 def map_to_coordinates(n):
-    return (n % 9, n // 9)
+  import math
+  x = int(math.floor(n ** (1/3)))
+  y = int(math.floor((n - x**3) / (26)) % 4)
+  z = n - x**3 - y*26
+  return x, y, z

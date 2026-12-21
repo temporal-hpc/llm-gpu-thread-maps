@@ -1,10 +1,14 @@
 ```python
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
-        raise ValueError("n must be a non-negative integer")
-    block = n // 8
-    idx = n % 8
-    mapping = [(0, 0), (1, 0), (2, 0), (0, 1), (2, 1), (0, 2), (1, 2), (2, 2)]
-    dx, dy = mapping[idx]
-    return (block * 3 + dx, dy)
+        raise ValueError("n must be a non‑negative integer")
+    cycle = n // 8
+    p = n % 8
+    row = (p + 1) // 3
+    offset = 2 * row + ((row + 1) >> 1)
+    idx = p - offset
+    factor = 2 - ((row + 1) & 1)
+    x = 3 * cycle + idx * factor
+    y = row
+    return (x, y)
 ```

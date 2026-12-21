@@ -1,0 +1,24 @@
+def map_to_coordinates(n):
+    if n < 0:
+        raise ValueError
+    if n == 0:
+        return (0, 0)
+    k = 0
+    power3 = 1
+    while power3 * 3 <= n:
+        power3 *= 3
+        k += 1
+    x = 0
+    y = 0
+    shift = 1 << k
+    while power3:
+        d = n // power3
+        n %= power3
+        power3 //= 3
+        if d == 1:
+            y += shift
+        elif d == 2:
+            x += shift
+            y += shift
+        shift //= 2
+    return (x, y)

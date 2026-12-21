@@ -2,40 +2,27 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError
-    block, offset = divmod(n, 20)
-    base_x = block * 3
-    if offset < 8:
-        z = 0
-        idx = offset
-        if idx < 3:
-            y = 0
-            dx = idx
-        elif idx < 5:
-            y = 1
-            dx = (idx - 3) * 2
-        else:
-            y = 2
-            dx = idx - 5
-    elif offset < 12:
-        z = 1
-        idx = offset - 8
-        if idx < 2:
-            y = 0
-            dx = idx * 2
-        else:
-            y = 2
-            dx = (idx - 2) * 2
-    else:
-        z = 2
-        idx = offset - 12
-        if idx < 3:
-            y = 0
-            dx = idx
-        elif idx < 5:
-            y = 1
-            dx = (idx - 3) * 2
-        else:
-            y = 2
-            dx = idx - 5
-    return (base_x + dx, y, z)
+    def offset(d):
+        c = 0
+        for oz in range(3):
+            for oy in range(3):
+                for ox in range(3):
+                    if (ox == 1) + (oy == 1) + (oz == 1) <= 1:
+                        if c == d:
+                            return ox, oy, oz
+                        c += 1
+        raise ValueError
+    x = y = z = 0
+    scale = 1
+    while True:
+        d = n % 20
+        ox, oy, oz = offset(d)
+        x += ox * scale
+        y += oy * scale
+        z += oz * scale
+        n //= 20
+        if n == 0:
+            break
+        scale *= 3
+    return (x, y, z)
 ```

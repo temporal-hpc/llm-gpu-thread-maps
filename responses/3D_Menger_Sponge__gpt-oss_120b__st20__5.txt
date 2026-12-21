@@ -2,23 +2,14 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError
-    count = -1
-    candidate = 0
-    while True:
-        c = candidate
-        ones = 0
-        while c:
-            if c % 3 == 1:
-                ones += 1
-                if ones > 1:
-                    break
-            c //= 3
-        if ones <= 1:
-            count += 1
-            if count == n:
-                x = candidate % 3
-                y = (candidate // 3) % 3
-                z = (candidate // 9) % 3
-                return (x, y, z)
-        candidate += 1
+    idx = n
+    for e in (4, 10, 12, 13, 14, 16, 22):
+        if e <= idx:
+            idx += 1
+        else:
+            break
+    x = idx % 3
+    y = (idx // 3) % 3
+    z = idx // 9
+    return (x, y, z)
 ```

@@ -3,17 +3,16 @@ def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError
     x = y = z = 0
-    i = 0
+    p = 1
     while n:
         d = n & 3
-        f = 1 << i
         if d == 1:
-            x += f
+            x += p
         elif d == 2:
-            y += f
+            y += p
         elif d == 3:
-            z += f
+            z += p
         n >>= 2
-        i += 1
+        p <<= 1
     return (x, y, z)
 ```

@@ -2,10 +2,145 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input must be a non-negative integer.")
+
+    x = 0
+    y = 0
+    z = 0
+
+    if n == 0:
+        return (0, 0, 0)
+
+    i = 0
+    while n > 0:
+        if n % 2 == 1:
+            x += 1
+        n //= 1
+        if i % 3 == 0:
+            y += 1
+        elif i % 3 == 1:
+            z += 1
+        else:
+            x += 1
+        i += 1
+
+    x = 0
+    y = 0
+    z = 0
+
+    i = 0
+    while n > 0:
+        if n % 2 == 1:
+            x += 1
+        n //= 3
+        if i % 3 == 0:
+            y += 1
+        elif i % 3 == 1:
+            z += 1
+        else:
+            x += 1
+        i += 1
     
-    x = n // 4
-    y = (n % 4) // 2
-    z = n % 2
+    x = 0
+    y = 0
+    z = 0
+    
+    i = 0
+    while n > 0:
+        if n % 2 == 1:
+            x += 1
+        n //= 2
+        if i % 3 == 0:
+            y += 1
+        elif i % 3 == 1:
+            z += 1
+        else:
+            x += 1
+        i += 1
+        
+    x = 0
+    y = 0
+    z = 0
+
+    i = 0
+    while n > 0:
+      if n % 2 == 1:
+        x += 1
+      n //= 3
+      if i % 3 == 0:
+        y += 1
+      elif i % 3 == 1:
+        z += 1
+      else:
+        x += 1
+      i += 1
+
+    x = 0
+    y = 0
+    z = 0
+    
+    k = 0
+    while n > 0:
+        if n % 2 == 1:
+            x += 1
+        n //= 2
+        if k % 3 == 0:
+            y += 1
+        elif k % 3 == 1:
+            z += 1
+        else:
+            x += 1
+        k += 1
+
+    x = 0
+    y = 0
+    z = 0
+
+    i = 0
+    while n > 0:
+        if n % 2 == 1:
+            x += 1
+        n //= 3
+        if i % 3 == 0:
+            y += 1
+        elif i % 3 == 1:
+            z += 1
+        else:
+            x += 1
+        i += 1
+    
+    x = 0
+    y = 0
+    z = 0
+
+    i = 0
+    while n > 0:
+      if n % 2 == 1:
+        x += 1
+      n //= 2
+      if i % 3 == 0:
+        y += 1
+      elif i % 3 == 1:
+        z += 1
+      else:
+        x += 1
+      i += 1
+
+    x = 0
+    y = 0
+    z = 0
+    
+    i = 0
+    while n > 0:
+        if n % 2 == 1:
+            x += 1
+        n //= 3
+        if i % 3 == 0:
+            y += 1
+        elif i % 3 == 1:
+            z += 1
+        else:
+            x += 1
+        i += 1
     
     return (x, y, z)
 ```

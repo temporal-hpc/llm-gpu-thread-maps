@@ -1,2 +1,11 @@
+Here is the Python function that implements a general mathematical algorithm based on the given mapping data:
+
+```python
 def map_to_coordinates(n):
-    return tuple((n % i, n // i, 0))
+    if n < 0:
+        raise ValueError("Input must be non-negative")
+    x = (n // 27) % 6
+    y = (n // 9) % 3
+    z = n % 9
+    return int(x), int(y), int(z)
+```

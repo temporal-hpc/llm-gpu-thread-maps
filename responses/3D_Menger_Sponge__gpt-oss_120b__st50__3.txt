@@ -1,20 +1,53 @@
 ```python
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
-        raise ValueError("n must be a non‑negative integer")
-    block = n // 20
-    i = n % 20
-    order8 = [(0, 0), (1, 0), (2, 0), (0, 1), (2, 1), (0, 2), (1, 2), (2, 2)]
-    order4 = [(0, 0), (2, 0), (0, 2), (2, 2)]
-    if i < 8:
+        raise ValueError
+    b, off = divmod(n, 20)
+    if off < 8:
         z = 0
-        x_local, y = order8[i]
-    elif i < 12:
+        pos = off
+        if pos < 3:
+            dy = 0
+            dx = pos
+        elif pos == 3:
+            dy = 1
+            dx = 0
+        elif pos == 4:
+            dy = 1
+            dx = 2
+        else:
+            dy = 2
+            dx = pos - 5
+    elif off < 12:
         z = 1
-        x_local, y = order4[i - 8]
+        pos = off - 8
+        if pos == 0:
+            dy = 0
+            dx = 0
+        elif pos == 1:
+            dy = 0
+            dx = 2
+        elif pos == 2:
+            dy = 2
+            dx = 0
+        else:
+            dy = 2
+            dx = 2
     else:
         z = 2
-        x_local, y = order8[i - 12]
-    x = block * 3 + x_local
-    return (x, y, z)
+        pos = off - 12
+        if pos < 3:
+            dy = 0
+            dx = pos
+        elif pos == 3:
+            dy = 1
+            dx = 0
+        elif pos == 4:
+            dy = 1
+            dx = 2
+        else:
+            dy = 2
+            dx = pos - 5
+    x = 3 * b + dx
+    return (x, dy, z)
 ```

@@ -1,0 +1,19 @@
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    x = y = z = 0
+    m = n
+    while m:
+        bits = m.bit_length()
+        k = (bits - 1) // 2
+        base = 1 << (2 * k)
+        m -= base
+        part = m // base
+        m %= base
+        if part == 0:
+            x += 1 << k
+        elif part == 1:
+            y += 1 << k
+        else:
+            z += 1 << k
+    return (x, y, z)

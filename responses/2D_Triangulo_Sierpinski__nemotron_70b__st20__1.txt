@@ -2,17 +2,38 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input 'n' must be a non-negative integer")
-    
-    x, y = 0, 0
-    direction = 1
-    
-    for _ in range(n):
-        if (x == y and x % 2 == 1) or (x != y and x < y and (y - x) % 2 == 1 and x + y >= n):
-            direction = -direction
-        x += direction
-    
-    while x < 0:
-        x, y = x + 1, y + 1
-    
+
+    x = 0
+    y = 0
+    layer = 0
+    while True:
+        max_layer_index = (layer * 2 + 1) ** 2 - 1
+        if n <= max_layer_index:
+            break
+        offset = max_layer_index + 1
+        n -= offset
+        layer += 1
+
+    # Calculate position within the layer
+    layer_size = layer * 2 + 1
+    side_length = (layer_size - 1) // 2
+
+    # Determine quadrant
+    quadrant = n // (side_length)
+    remainder = n % (side_length)
+
+    if quadrant == 0:  # Top
+        x = remainder
+        y = layer
+    elif quadrant == 1:  # Right
+        x = layer
+        y = side_length - remainder + layer
+    elif quadrant == 2:  # Bottom
+        x = side_length - remainder + layer
+        y = layer_size - 1 - layer
+    else:  # Left
+        x = layer
+        y = remainder
+
     return (x, y)
 ```

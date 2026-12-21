@@ -1,0 +1,26 @@
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    block = n // 20
+    offset = n % 20
+    xblock = block % 3
+    yblock = block // 3
+    base_x = xblock * 3
+    base_y = yblock * 3
+    if offset < 8:
+        dz = 0
+        dy_lookup = (0, 0, 0, 1, 1, 2, 2, 2)
+        dx_lookup = (0, 1, 2, 0, 2, 0, 1, 2)
+    elif offset < 12:
+        dz = 1
+        offset -= 8
+        dy_lookup = (0, 0, 2, 2)
+        dx_lookup = (0, 2, 0, 2)
+    else:
+        dz = 2
+        offset -= 12
+        dy_lookup = (0, 0, 0, 1, 1, 2, 2, 2)
+        dx_lookup = (0, 1, 2, 0, 2, 0, 1, 2)
+    return (base_x + dx_lookup[offset], base_y + dy_lookup[offset], dz)
+```

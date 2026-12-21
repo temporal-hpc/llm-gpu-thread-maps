@@ -2,7 +2,22 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input 'n' must be a non-negative integer.")
-    x = n // 9
-    y = n % 9
-    return (x, y)
+    
+    x = (n // 9) % 9
+    y = (n // 9) // 9
+    
+    # Adjust x and y based on the provided mapping pattern
+    # The pattern seems to follow a specific sequence
+    # where each 3x3 sub-grid is filled sequentially
+    # and then the next sub-grid is filled
+    
+    # Determine the 3x3 sub-grid
+    subgrid_x = x % 3
+    subgrid_y = y % 3
+    
+    # Calculate the actual coordinates
+    coord_x = subgrid_x + (x // 3) * 3
+    coord_y = subgrid_y + (y // 3) * 3
+    
+    return (coord_x, coord_y)
 ```

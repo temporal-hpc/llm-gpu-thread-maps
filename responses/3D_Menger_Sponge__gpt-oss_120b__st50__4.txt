@@ -1,38 +1,23 @@
 ```python
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
-        raise ValueError("n must be a non‑negative integer")
-    b = n // 20
-    p = n % 20
-    if p < 8:
-        z = 0
-        i = p
-        if i < 3:
-            y = 0
-            x = i
-        elif i < 5:
-            y = 1
-            x = 0 if i == 3 else 2
-        else:
-            y = 2
-            x = i - 5
-    elif p < 12:
-        z = 1
-        i = p - 8
-        y = 0 if i < 2 else 2
-        x = 0 if i % 2 == 0 else 2
-    else:
-        z = 2
-        i = p - 12
-        if i < 3:
-            y = 0
-            x = i
-        elif i < 5:
-            y = 1
-            x = 0 if i == 3 else 2
-        else:
-            y = 2
-            x = i - 5
-    x += b * 3
+        raise ValueError
+    combos = [
+        (0, 0, 0), (1, 0, 0), (2, 0, 0), (0, 1, 0), (2, 1, 0),
+        (0, 2, 0), (1, 2, 0), (2, 2, 0), (0, 0, 1), (2, 0, 1),
+        (0, 2, 1), (2, 2, 1), (0, 0, 2), (1, 0, 2), (2, 0, 2),
+        (0, 1, 2), (2, 1, 2), (0, 2, 2), (1, 2, 2), (2, 2, 2)
+    ]
+    x = y = z = 0
+    factor = 1
+    while True:
+        n, d = divmod(n, 20)
+        dx, dy, dz = combos[d]
+        x += dx * factor
+        y += dy * factor
+        z += dz * factor
+        if n == 0:
+            break
+        factor *= 3
     return (x, y, z)
 ```

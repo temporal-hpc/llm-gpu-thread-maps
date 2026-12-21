@@ -1,8 +1,7 @@
 ```python
 def map_to_coordinates(n):
-    if not isinstance(n, int) or n < 0:
-        raise ValueError("Input 'n' must be a non-negative integer")
-    row = n // 3
-    col = n % 3
-    return (col + (row // 2) * 2, row)
+    width = int((3 * (n ** 0.5)) ** (2/3))
+    x = n % width
+    y = n // width
+    return (x, y)
 ```

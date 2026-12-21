@@ -1,58 +1,29 @@
-To resolve the inconsistency in the original logic, we need to correct the value calculation for cells in the traversal pattern. The problem arises when evaluating the cell `(0,0)` using the original formula, which incorrectly returns `-1 % 2 == 0` (i.e., `False`), suggesting it is **odd**, which is incorrect.
-
----
-
-### ✅ **Corrected Understanding**
-
-Given the traversal pattern:
-- For each diagonal defined by `y - x = k`, cells are visited in order of increasing `x`.
-- For any cell `(x, y)`:
-  - If `y > x`: The cell is part of a diagonal where the number of cells visited before it is `x`.
-  - If `y == x`: The cell lies on the diagonal `y = x`, and the number of cells visited before it is `x`.
-  - If `y < x`: The cell lies **below** the diagonal `y = x`, and the number of cells visited before it is `0`.
-
-Thus, the **value** for the cell `(x, y)` is:
 ```python
-value = x if y >= x else 0
+import math
+
+def map_to_coordinates(n):
+    if n < 0:
+        raise ValueError("n must be a non-negative integer")
+    if n == 0:
+        return (0, 0, 0)
+    low = 1
+    high = int((6 * n) ** (1/3)) + 2
+    while low < high:
+        mid = (low + high) // 2
+        T_mid = mid * (mid + 1) * (mid + 2) // 6
+        if T_mid > n:
+            high = mid
+        else:
+            low = mid + 1
+    k = low
+    z = k - 1
+    T_prev = z * (z + 1) * (z + 2) // 6
+    m = n - T_prev
+    y = int((math.sqrt(1 + 8 * m) - 1) / 2)
+    while y * (y + 1) // 2 > m:
+        y -= 1
+    while (y + 1) * (y + 2) // 2 <= m:
+        y += 1
+    x = m - y * (y + 1) // 2
+    return (x, y, z)
 ```
-
----
-
-### ✅ **Corrected Function to Check Parity**
-
-We now define a function to check whether the computed value is even:
-
-```python
-def is_even(x, y):
-    if y >= x:
-        return x % 2 == 0
-    else:
-        return True  # because value is 0, which is even
-```
-
-This ensures:
-- For all `(x, y)` where `y >= x`, we return whether `x` is even.
-- For all `(x, y)` where `y < x`, we return `True` because the value is `0`, which is even.
-
----
-
-### ✅ **Examples**
-
-| Cell (x, y) | Value | Even? |
-|-------------|-------|-------|
-| (0, 0)      | 0     | ✅     |
-| (0, 1)      | 0     | ✅     |
-| (1, 1)      | 1     | ❌     |
-| (1, 2)      | 1     | ❌     |
-| (2, 2)      | 2     | ✅     |
-| (2, 1)      | 0     | ✅     |
-
----
-
-### ✅ **Conclusion**
-
-The original formula for the value of the cell `(x, y)` was flawed for the case `y == x`. The corrected logic ensures that:
-- The value is `x` for all cells where `y >= x`.
-- The value is `0` for all cells where `y < x`.
-
-This leads to consistent and accurate parity checks for each cell in the traversal pattern.

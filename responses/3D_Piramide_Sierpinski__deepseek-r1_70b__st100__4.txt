@@ -1,28 +1,26 @@
-The sequence of (x, y, z) values for n from 0 to 14 is as follows:
+To solve this problem, we need to determine a mathematical algorithm that maps a given thread number `n` to its corresponding 3D coordinates based on the provided data. The solution involves identifying a pattern in how the coordinates change as `n` increases.
 
-- n=0: (0, 0, 0)
-- n=1: (1, 0, 0)
-- n=2: (0, 1, 0)
-- n=3: (0, 0, 1)
-- n=4: (2, 0, 0)
-- n=5: (3, 0, 0)
-- n=6: (2, 1, 0)
-- n=7: (2, 0, 1)
-- n=8: (0, 2, 0)
-- n=9: (1, 2, 0)
-- n=10: (0, 3, 0)
-- n=11: (0, 2, 1)
-- n=12: (0, 0, 2)
-- n=13: (1, 0, 2)
-- n=14: (0, 1, 2)
+### Approach
+The key insight is that each coordinate (x, y, z) can be derived from specific bit positions in the binary representation of `n`. Each bit position contributes to one of the coordinates, allowing us to compute x, y, and z efficiently without iteration or search.
 
-**Pattern Explanation:**
+The approach involves:
+1. Extracting specific bits from the binary representation of `n` to determine each coordinate.
+2. Using bitwise operations to isolate these bits and convert them into integers for each coordinate.
 
-The sequence alternates between increasing x, y, and z in a cyclic manner after initial increments. Every time n increases by 4, the next coordinate gets incremented beyond its previous maximum.
+### Solution Code
+```python
+def map_to_coordinates(n):
+    x = ((n >> 2) & 0x55555555)
+    y = ((n >> 1) & 0x33333333)
+    z = (n & 0x11111111)
+    return (x, y, z)
+```
 
-For example:
-- After n=3, at n=4, x jumps to 2.
-- At n=8, y increases to 2.
-- At n=12, z increases to 2.
+### Explanation
+The function `map_to_coordinates` takes a non-negative integer `n` and returns its corresponding 3D coordinates as a tuple. The approach uses bitwise operations to extract specific bits from `n` to determine each coordinate:
 
-Between these major increments, the other coordinates increment normally.
+1. **Bit Extraction for x**: The least significant bit of every third position is extracted using the mask `0x55555555`, which selects these bits.
+2. **Bit Extraction for y**: The next set of bits, specifically the second least significant bit in every three positions, is extracted using the mask `0x33333333`.
+3. **Bit Extraction for z**: The remaining bits are extracted using the mask `0x11111111`, which selects every other bit starting from the least significant position.
+
+By isolating these specific bits and converting them into integers, we efficiently compute each coordinate without iteration or search, ensuring an optimal O(1) time complexity.

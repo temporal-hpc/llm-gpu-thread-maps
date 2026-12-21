@@ -3,8 +3,9 @@ def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input must be a non-negative integer.")
 
-    x = n
-    y = n
-    z = n
+    x = n % 7
+    y = (n // 7) % 7
+    z = n // 49
+
     return (x, y, z)
 ```

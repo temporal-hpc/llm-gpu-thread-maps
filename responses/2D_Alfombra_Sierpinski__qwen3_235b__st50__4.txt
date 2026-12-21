@@ -1,0 +1,17 @@
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    x = 0
+    y = 0
+    scale = 1
+    while n:
+        r = n % 8
+        n //= 8
+        dy = (r >= 3) + (r >= 5)
+        base_row = 3 * dy - (dy // 2)
+        pos = r - base_row
+        dx = pos * (1 + dy * (2 - dy))
+        x += dx * scale
+        y += dy * scale
+        scale *= 3
+    return (x, y)

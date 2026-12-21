@@ -2,14 +2,100 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input must be a non-negative integer.")
+    
+    x = (n % 3)
+    z = (n // 3) // 3
+    y = (n // 3) % 3
+    
+    if z == 1:
+        x = (n % 3)
+        y = (n // 3) % 3
+        if y == 0:
+          x = 0
+        elif y == 1:
+          x = 2
+        else:
+          x = 0
+        
+    elif z == 2:
+        x = (n % 3)
+        y = (n // 3) % 3
+        if y == 0:
+            x = 0
+        elif y == 1:
+            x = 2
+        else:
+            x = 0
 
-    grid_size = 3
-    x = (n % grid_size)
-    y = (n // grid_size) % grid_size
-    z = (n // (grid_size * grid_size)) 
+    elif z == 3:
+      x = (n % 3)
+      y = (n // 3) % 3
+      if y == 0:
+        x = 0
+      elif y == 1:
+        x = 2
+      else:
+        x = 0
+    
+    elif z == 4:
+      x = (n % 3)
+      y = (n // 3) % 3
+      if y == 0:
+        x = 0
+      elif y == 1:
+        x = 2
+      else:
+        x = 0
+    
+    elif z == 5:
+        x = (n % 3)
+        y = (n // 3) % 3
+        if y == 0:
+            x = 0
+        elif y == 1:
+            x = 2
+        else:
+            x = 0
 
-    if z % 2 == 0:
-        return (x, y)
-    else:
-        return (x, y)
+    elif z == 6:
+        x = (n % 3)
+        y = (n // 3) % 3
+        if y == 0:
+            x = 0
+        elif y == 1:
+            x = 2
+        else:
+            x = 0
+        
+    
+    if z == 0:
+      x = n % 3
+      y = (n // 3) % 3
+    elif z == 1:
+      x = (n % 3)
+      y = (n // 3) % 3
+
+    if z > 1:
+        x = (n % 3)
+        y = (n // 3) % 3
+        if y == 0:
+          x = 0
+        elif y == 1:
+          x = 2
+        else:
+          x = 0
+
+    if z > 5:
+        x = (n % 3)
+        y = (n // 3) % 3
+        if y == 0:
+          x = 0
+        elif y == 1:
+          x = 2
+        else:
+          x = 0
+
+    
+    
+    return (x, y)
 ```

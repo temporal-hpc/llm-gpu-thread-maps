@@ -4,10 +4,19 @@ def map_to_coordinates(n):
         raise ValueError("Input must be a non-negative integer.")
 
     z = n // 9
-    remainder = n % 9
+    rem = n % 9
 
-    x = remainder // 3
-    y = remainder % 3
+    x = rem // 3
+    y = (rem % 3)
+    
+    if z % 2 == 0:
+      x_coord = x
+      y_coord = y
+      z_coord = z // 2
+    else:
+      x_coord = 2 - x
+      y_coord = 2 - y
+      z_coord = z // 2
 
-    return (x, y, z)
+    return (x_coord, y_coord, z_coord)
 ```

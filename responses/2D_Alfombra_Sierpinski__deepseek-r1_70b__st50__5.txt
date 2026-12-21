@@ -1,48 +1,52 @@
-To determine the coordinates (x, y) for a given index `n` based on the described pattern:
+To solve this problem, we need to determine a mathematical algorithm that maps a given non-negative integer `n` to its corresponding coordinates `(x, y)` based on the provided mapping data. The function must compute the result in constant time and without using hardcoded values or long conditional chains.
 
-1. **Determine the Section**: Calculate which section `s` the index `n` falls into by dividing `n` by 8 (`s = n // 8`).
+### Approach
+The approach involves analyzing the pattern in which thread IDs map to their respective coordinates. By examining the provided data, we can observe that the threads are grouped into blocks of 8 numbers each, where each block corresponds to a specific structure in terms of `x` and `y` values:
 
-2. **Determine Position within Section**: Find the position within the current section using `within_section_n = n % 8`.
+1. **Blocks and Layers**: Each block of 8 numbers is divided into three layers based on the value of `m = n % 8`:
+   - For `m <= 2`, the layer corresponds to `y = 0`.
+   - For `3 <= m < 5`, the layer corresponds to `y = 1`.
+   - For `m >= 5`, the layer corresponds to `y = 2`.
 
-3. **First Part of Section (y=0)**: If `within_section_n` is 0, 1, or 2:
-   - Set `y` to 0.
-   - Calculate `x` as `3 * s + within_section_n`.
+2. **X Coordinate Calculation**: Within each layer, the `x` coordinate is determined based on the block number `k = n // 8` and the position within the block:
+   - If `y = 0`, `x = 3 * k + m`.
+   - If `y = 1`, `x` alternates between `3 * k` for odd `m` and `3 * k + 2` for even `m`.
+   - If `y = 2`, `x = 3 * k + (m - 5)`.
 
-4. **Second Part of Section (y=1 and y=2)**: If `within_section_n` is 3, 4, 5, 6, or 7:
-   - Compute the offset as `offset = within_section_n - 3`.
-   - For `offset` values:
-     - 0 or 1: Set `y` to 1 and determine `x` based on whether the offset is 0 or 1.
-     - 2, 3, or 4: Set `y` to 2 and calculate `x` accordingly.
+This approach efficiently maps each thread ID to its coordinates using basic arithmetic operations, ensuring the solution runs in constant time.
 
-Here's the Python function implementing this logic:
-
+### Solution Code
 ```python
-def get_coordinates(n):
-    s = n // 8
-    within = n % 8
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
     
-    if within <= 2:
+    k = n // 8
+    m = n % 8
+    
+    if m <= 2:
         y = 0
-        x = 3 * s + within
-    else:
-        offset = within - 3
-        
-        if offset == 0 or offset == 1:
-            y = 1
-            if offset == 0:
-                x = 3 * s + 0
-            else:
-                x = 3 * s + 2
-        else:  # offset is 2, 3, or 4
-            y = 2
-            if offset == 2:
-                x = 3 * s + 0
-            elif offset == 3:
-                x = 3 * s + 1
-            else:  # offset ==4
-                x = 3 * s + 2
-                
+        x = 3 * k + m
+    elif m <= 4:
+        y = 1
+        if (m % 2) == 1:  # m is odd (3)
+            x = 3 * k
+        else:             # m is even (4)
+            x = 3 * k + 2
+    else:                 # m >=5 and <=7
+        y = 2
+        offset = m - 5
+        x = 3 * k + offset
+    
     return (x, y)
 ```
 
-This function efficiently computes the coordinates by leveraging integer division and modulo operations to break down the problem into manageable parts.
+### Explanation
+1. **Input Validation**: The function first checks if the input `n` is a non-negative integer and raises a `ValueError` if not.
+2. **Block and Layer Calculation**: Using integer division and modulo operations, the block number `k` and position within the block `m` are calculated.
+3. **Coordinate Determination**:
+   - For `y = 0`, `x` is directly computed using `k` and `m`.
+   - For `y = 1`, `x` is determined based on whether `m` is odd or even.
+   - For `y = 2`, `x` is calculated by offsetting `m` within the layer.
+
+This method ensures that each thread ID is efficiently mapped to its corresponding coordinates in constant time, adhering to the problem constraints and requirements.

@@ -1,0 +1,22 @@
+def map_to_coordinates(n):
+    if n < 0:
+        raise ValueError
+    if n == 0:
+        return (0, 0, 0)
+    x = y = z = 0
+    current = n
+    while current:
+        b = current.bit_length()
+        k = (b + 1) // 2
+        offset = 1 << (k - 1)
+        n0 = offset * offset
+        i = current - n0
+        block = i // n0
+        current = i % n0
+        if block == 0:
+            x += offset
+        elif block == 1:
+            y += offset
+        else:
+            z += offset
+    return (x, y, z)

@@ -1,10 +1,18 @@
 ```python
+import math
+
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("n must be a non-negative integer")
-    y = int(( (8 * n + 1)**0.5 - 1 ) // 2 )
-    s_y = y * (y + 1) // 2
-    p = n - s_y
-    x = p
+    
+    discriminant = 8 * (n + 1) + 1
+    sqrt_discriminant = math.sqrt(discriminant)
+    m = (sqrt_discriminant - 1) / 2
+    m_ceil = math.ceil(m)
+    y = m_ceil - 1
+    
+    s_y_minus_1 = (y * (y + 1)) // 2
+    x = n - s_y_minus_1
+    
     return (x, y)
 ```

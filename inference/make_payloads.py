@@ -7,7 +7,8 @@ model, plus one greedy pass (temperature = 0): 1,188 requests in total.
 
 The prompt is prompt_template.txt with the first m lines of the domain file
 in place of __MAPPING_DATA_HERE__. The same prompt is used for the six
-requests of a cell.
+requests of a cell. Every request sets a context window of 32,768 tokens and
+a limit of 30,000 generated tokens.
 
 Usage: python3 inference/make_payloads.py [--domains domains] [--out payloads]
 Requests whose response already exists in responses/ are skipped, so the
@@ -20,6 +21,9 @@ MODELS = ["gpt-oss:120b", "gpt-oss:20b", "qwen3:32b", "deepseek-r1:70b",
           "nemotron:70b", "qwen3:235b"]
 SAMPLES = [20, 50, 100]
 REPS = ["1", "2", "3", "4", "5", "greedy"]
+# Context window and limit of generated tokens. Without them Ollama 0.12.6 uses a
+# context of 4,096 tokens (8,192 for gpt-oss), which the reasoning models exceed.
+OPTIONS = {"num_ctx": 32768, "num_predict": 30000}
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ap = argparse.ArgumentParser()
@@ -49,9 +53,10 @@ for model in MODELS:
                 done = os.path.join(a.responses, base + ".txt")
                 if not a.all and os.path.exists(done) and os.path.getsize(done) > 0:
                     continue
-                body = {"model": model, "prompt": prompt, "stream": False}
+                body = {"model": model, "prompt": prompt, "stream": False,
+                        "options": dict(OPTIONS)}
                 if rep == "greedy":
-                    body["options"] = {"temperature": 0}
+                    body["options"] = {"temperature": 0, **OPTIONS}
                 with open(os.path.join(a.out, base + ".json"), "w") as f:
                     json.dump(body, f)
                 n += 1

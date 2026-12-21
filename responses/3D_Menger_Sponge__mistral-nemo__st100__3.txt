@@ -1,7 +1,5 @@
 def map_to_coordinates(n):
-    if n < 0:
-        raise ValueError("Input must be a non-negative integer")
-    x = n % 3
-    y = (n // 9) % 3
-    z = n // 27
+    x = int((n % 20) ** (1/3))
+    y = int((n // 20 % 5) ** (1/3))
+    z = int(n // 100)
     return x, y, z

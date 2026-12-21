@@ -2,7 +2,47 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input must be a non-negative integer.")
+
     x = n % 3
     y = n // 3
+
+    if y < 2 and x == 0 and n < 9:
+      return (0,n)
+    elif y < 2 and x == 2 and n < 9:
+      return (2, n - 9)
+
+    if n < 9:
+        return (x, n)
+
+    if n >= 9 and n < 18:
+        return (x, n - 9)
+    
+    if n >= 18 and n < 27:
+        return (x+3, n - 18)
+
+    if n >= 27 and n < 36:
+      return (x + 6, n - 27)
+    
+    if n >= 36 and n < 45:
+      return (x + 9, n - 36)
+    
+    if n >= 45 and n < 54:
+        return (x + 12, n - 45)
+    
+    if n >= 54 and n < 63:
+      return (x + 15, n - 54)
+    
+    if n >= 63 and n < 72:
+        return (x + 18, n - 63)
+    
+    if n >= 72 and n < 81:
+      return (x + 21, n - 72)
+    
+    if n >= 81 and n < 90:
+        return (x + 3, n - 81)
+    
+    
+    x = (n % 6)
+    y = (n // 6)
     return (x, y)
 ```

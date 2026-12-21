@@ -1,25 +1,35 @@
-To determine the value of `y` for a given `n`, observe the following pattern in the sequence:
+To solve the problem of mapping a given thread number 'n' to its corresponding coordinates (x, y), we can analyze the provided data and identify an underlying mathematical pattern. The key insight is that each thread's position follows a specific diagonal traversal in a grid where x ≤ y.
 
-1. **Initial Values**:
-   - When `n = 0`, `y = 0`.
+The approach involves:
+1. Calculating the sum of points up to a certain layer using triangular numbers.
+2. Determining the appropriate layer (s) based on 'n'.
+3. Finding the exact coordinates within that layer.
 
-2. **Pattern Recognition**:
-   - For each increment in `y`, the starting value of `n` increases, but not in a straightforward arithmetic progression.
-   - Observing the sequence, it appears that `y` increases by 1 at specific intervals which seem to follow a pattern related to triangular numbers or other figurate numbers.
+Here is the Python function implementing this:
 
-3. **Formula Derivation**:
-   - After analyzing the intervals where `y` changes, we can approximate that for each `k`, `y = k` starts near `n = k(k-1)/2 + 1`.
-
-4. **Verification with Given Data**:
-   - For `y=1`, it starts at `n=1`.
-   - For `y=2`, it starts around `n=3`.
-   - For `y=3`, it starts around `n=5`.
-   - This pattern continues, confirming the formula.
-
-Thus, the general formula to determine `y` for any given `n` is:
-
-\[
-y = \left\lfloor \frac{\sqrt{8n + 1} - 1}{2} \right\rfloor
-\]
-
-**Answer**: The value of \( y \) when \( n = 5 \) is \(\boxed{3}\).
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("Invalid non-negative integer")
+    
+    if n == 0:
+        return (0, 0)
+    
+    s = 0
+    total = 0
+    
+    while True:
+        m = (s + 2) // 2
+        next_total = total + m
+        if next_total > n:
+            break
+        total += m
+        s += 1
+    
+    p = n - total
+    max_x_in_s = s // 2
+    x = max_x_in_s - p
+    y = s - x
+    
+    return (x, y)
+```

@@ -1,0 +1,9 @@
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non‑negative integer")
+    k, offset = divmod(n, 8)
+    x_offset = (offset + (offset >> 2)) % 3
+    y = (offset >= 3) + (offset >= 5)
+    return (3 * k + x_offset, y)
+```

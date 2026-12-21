@@ -2,20 +2,20 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input must be a non-negative integer.")
-
+    
     z = 0
-    y = 0
-    x = 0
-
-    while n >= 4:
+    while (z + 1)**3 <= n:
         z += 1
-        n -= 4
-
-    while n >= 2:
+    
+    n_minus_z_cubed = n - z**3
+    
+    y = 0
+    while (y + 1)**2 <= n_minus_z_cubed:
         y += 1
-        n -= 2
-
-    x = n
-
+    
+    n_minus_z_cubed_minus_y_squared = n_minus_z_cubed - y**2
+    
+    x = n_minus_z_cubed_minus_y_squared
+    
     return (x, y, z)
 ```

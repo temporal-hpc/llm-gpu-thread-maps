@@ -1,31 +1,33 @@
-To solve the problem of determining the coordinates (x, y) for a given number \( n \), we need to identify a pattern or rule that maps each \( n \) to its corresponding (x, y). Based on the provided sequence:
+To solve this problem, we need to determine the coordinates (x, y) for a given thread number `n` based on a specific pattern observed in the mapping data. The solution involves identifying the underlying mathematical algorithm that maps each integer `n` to its corresponding coordinates efficiently.
 
-\[
-\begin{align*}
-n = 0 & : (0, 0) \\
-n = 1 & : (1, 0) \\
-n = 2 & : (2, 0) \\
-n = 3 & : (0, 1) \\
-n = 4 & : (2, 1) \\
-n = 5 & : (0, 2) \\
-n = 6 & : (1, 2) \\
-n = 7 & : (2, 2) \\
-n = 8 & : (3, 0) \\
-\end{align*}
-\]
+### Approach
+The approach is based on recognizing a specific traversal pattern where each block of numbers corresponds to rows (y values) and columns (x values). The key insight is to determine how many complete triangles fit into `n`, which helps in calculating the exact x and y coordinates. The algorithm involves:
+1. Calculating the side length `s` of the triangle using integer arithmetic.
+2. Determining the position within the current layer based on `n`.
+3. Adjusting for odd or even layers to get the correct x and y values.
 
-We observe that the coordinates can be determined by considering \( n \) in a specific base or using bitwise operations. However, after thorough analysis, it becomes clear that each coordinate pair corresponds to a unique identifier based on interleaving bits from \( n \). This is reminiscent of a Morton code (Z-order curve), where \( x \) and \( y \) are determined by the bit-interleaving method.
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("Invalid input: must be a non-negative integer")
+    
+    s = ((3 * (n + 1)) ** 0.5 - 3) // 2
+    layer = s // 1
+    m = (layer * (layer + 1)) // 2
+    pos = n - m
+    if layer % 2 == 0:
+        x, y = pos % (layer + 1), pos // (layer + 1)
+    else:
+        x, y = (pos // (layer + 1)), pos % (layer + 1)
+    return (x, y)
+```
 
-**Answer:** The coordinates for each number \( n \) can be found using a Morton code, which interleaves the bits of \( x \) and \( y \). Thus, the mapping is as follows:
+### Explanation
+1. **Validation**: The function first validates the input to ensure it is a non-negative integer.
+2. **Side Length Calculation**: The side length `s` of the triangle is calculated using the formula derived from recognizing the triangular number pattern in the mapping data.
+3. **Layer Determination**: The layer (or block) is determined by taking the integer part of `s`.
+4. **Position Calculation**: The position within the current layer is found by subtracting the accumulated count of previous layers from `n`.
+5. **Coordinate Adjustment**: Depending on whether the layer is even or odd, the coordinates are adjusted to fit the observed traversal pattern.
 
-- For \( n = 0 \): (0, 0)
-- For \( n = 1 \): (1, 0)
-- For \( n = 2 \): (2, 0)
-- For \( n = 3 \): (0, 1)
-- For \( n = 4 \): (2, 1)
-- For \( n = 5 \): (0, 2)
-- For \( n = 6 \): (1, 2)
-- For \( n = 7 \): (2, 2)
-- For \( n = 8 \): (3, 0)
-
-The final answer is the specific coordinate pair corresponding to each given \( n \).
+This approach ensures that each thread number `n` is mapped efficiently to its corresponding (x, y) coordinates without iterating through all previous indices, achieving an optimal time complexity of O(1).

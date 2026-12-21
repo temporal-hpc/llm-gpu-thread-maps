@@ -1,12 +1,34 @@
-To determine the role (y) for a given integer (n), observe the following pattern:
+To solve this problem, we need to determine the mathematical algorithm that maps a given thread index `n` to its corresponding coordinates `(x, y)`. The goal is to find a direct formula without using iterations or lookup tables, ensuring an efficient solution with a time complexity of O(1).
 
-- **Group 0**: n = 0 → y = 0
-- **Group 1**: n = 1, 2 → y = 1
-- **Group 2**: n = 3, 4 → y = 2
-- **Group 3**: n = 5, 6, 7, 8 → y = 3
-- **Group 4**: n = 9, 10 → y = 4
-- **Group 5**: n = 11, 12, 13, 14 → y = 5
-- **Group 6**: n = 15, 16, 17, 18 → y = 6
-- **Group 7**: n = 19 to 26 → y = 7
+### Approach
+The approach involves identifying the underlying pattern in how the thread indices map to their respective coordinates. Through analysis, we observe that the mapping can be broken down into layers where each layer starts at a specific index and contains a predictable number of elements.
 
-**Answer:** For a given integer \( n \), the role \( y \) is determined by the group it belongs to as outlined above.
+1. **Identify Layer (k):** The layer `k` for a given `n` is determined by finding the largest integer such that the sum of the first `k` natural numbers minus 1 is less than or equal to `n`. This is computed using the formula derived from triangular numbers.
+2. **Compute Offset within Layer:** Once the layer is identified, compute the offset `m` which represents how far `n` is into the current layer.
+3. **Determine Coordinates (x, y):** Based on whether the offset `m` is even or odd, determine the coordinates `(x, y)` using specific formulas for each case.
+
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    k = int(( (2 * n + 1)**0.5 - 1 ) // 2)
+    m = n - (k * (k + 1) // 2 - 1)
+    
+    if m % 2 == 0:
+        x = m // 2
+        y = k - x
+    else:
+        x = k
+        y = (m - 1) // 2
+    
+    return (x, y)
+```
+
+### Explanation
+- **Layer Identification:** The formula `k = int(((2 * n + 1)**0.5 - 1) // 2)` computes the layer `k` by solving the inequality derived from triangular numbers.
+- **Offset Calculation:** The offset `m` within the layer is calculated as `m = n - (k * (k + 1) // 2 - 1)`, indicating how far `n` is into the current layer.
+- **Coordinate Determination:** Depending on whether `m` is even or odd, the coordinates `(x, y)` are computed. If `m` is even, `x = m // 2` and `y = k - x`. If `m` is odd, `x = k` and `y = (m - 1) // 2`.
+
+This approach efficiently maps each thread index to its coordinates in O(1) time complexity without iterations or lookups, ensuring optimal performance even for large values of `n`.

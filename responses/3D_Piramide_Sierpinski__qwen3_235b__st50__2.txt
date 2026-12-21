@@ -1,7 +1,16 @@
-The input consists solely of the symbol "<". Given the context and the instruction to provide a final answer if applicable, it is reasonable to interpret the query as asking for the ASCII value of the character "<".
-
-In the ASCII character encoding standard, the less-than symbol "<" corresponds to the decimal value 60.
-
-Thus, the final answer is 60.
-
-\boxed{60}
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    x, y, z = 0, 0, 0
+    base = 1
+    while n:
+        r = n % 4
+        n //= 4
+        if r == 1:
+            x += base
+        elif r == 2:
+            y += base
+        elif r == 3:
+            z += base
+        base *= 2
+    return (x, y, z)

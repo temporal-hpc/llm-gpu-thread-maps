@@ -1,43 +1,58 @@
-To solve this problem, we need to determine the coordinates (x, y, z) corresponding to a given integer N in a 3D grid. The grid is structured such that each layer `z` contains triangular numbers of points starting from the origin and expanding outward.
+To solve this problem, we need to map a given thread index `n` to its corresponding 3D coordinates based on a specific pattern observed in the provided data. The goal is to determine an efficient mathematical algorithm that can compute these coordinates without iterating through previous indices or using lookup tables.
 
 ### Approach
-1. **Identify the Layer**: Each layer `z` starts with a specific number of points determined by triangular numbers. We need to find the smallest layer `z` such that the cumulative sum of points up to that layer is at least N.
-2. **Determine Position within Layer**: Once the correct layer is identified, compute the position of N within that layer.
-3. **Calculate Coordinates**: Within the identified layer, determine the exact coordinates (x, y) by iterating through the triangular numbers.
+The approach involves breaking down the problem into several steps:
+
+1. **Input Validation**: Ensure the input `n` is a non-negative integer.
+2. **Determine Layer (z)**: Identify which layer `z` the given index `n` falls into. This is done by finding the largest `z` such that the cumulative count of points up to `z-1` is less than or equal to `n`.
+3. **Calculate Position within Layer**: Compute the position within the identified layer.
+4. **Determine Sum (s)**: Find the sum `s = x + y` for the given position within the layer by accumulating counts until the cumulative exceeds the position.
+5. **Compute Coordinates (x, y)**: Using the determined sum `s`, compute the exact coordinates `x` and `y`.
 
 ### Solution Code
 ```python
-def get_coordinates(N):
-    if N == 1:
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    if n == 0:
         return (0, 0, 0)
     
-    sum_layers = 0
-    z = 0
+    # Find z such that S(z-1) <= n < S(z), where S(k) = (k+1)(k+2)(k+3)//6
+    def S(k):
+        return (k + 1) * (k + 2) * (k + 3) // 6
     
+    z = 0
     while True:
-        next_sum = sum_layers + ((z + 1) * (z + 2)) // 2
-        if N <= next_sum:
+        if S(z - 1) <= n < S(z):
             break
-        sum_layers = next_sum
         z += 1
     
-    pos_in_layer = N - sum_layers
+    pos = n - S(z - 1)
     
-    S = 0
-    y = 0
+    # Find s such that sum_{s'=0}^{s-1} floor((s' + 1)/2) <= pos < sum up to s
+    s = 0
+    cumulative = 0
     while True:
-        if S + (y + 1) >= pos_in_layer:
+        count = (s + 1) // 2
+        if cumulative + count > pos:
             break
-        S += (y + 1)
-        y += 1
+        cumulative += count
+        s += 1
     
-    x = pos_in_layer - S - 1
+    pos_in_s = pos - cumulative
+    
+    x = pos_in_s
+    y = s - x
+    
     return (x, y, z)
 ```
 
 ### Explanation
-1. **Identify the Layer**: The code iteratively calculates the cumulative sum of triangular numbers to determine which layer `z` contains the point N.
-2. **Determine Position within Layer**: After identifying the correct layer, it computes the position of N within that layer by subtracting the cumulative sum up to the previous layers from N.
-3. **Calculate Coordinates**: Using a nested loop, the code calculates the exact coordinates (x, y) within the identified layer by iterating through triangular numbers until the correct position is found.
+1. **Input Validation**: The function starts by validating the input to ensure it is a non-negative integer.
+2. **Layer Determination**: Using a while loop, we determine the layer `z` where `n` falls. This is done by calculating the cumulative count of points up to each layer using the formula \( S(k) = \frac{(k+1)(k+2)(k+3)}{6} \).
+3. **Position Calculation**: Once the correct layer is found, we compute the position within that layer.
+4. **Sum Determination**: We then determine the sum `s` by accumulating counts until the cumulative exceeds the computed position within the layer.
+5. **Coordinate Calculation**: Finally, using the determined sum `s`, we compute the exact coordinates `x` and `y`.
 
-This approach efficiently narrows down the layer and then the exact position within that layer, ensuring optimal performance even for large values of N.
+This approach ensures efficient computation with a time complexity of O(1) for each step, making it suitable for parallel execution on GPU threads.

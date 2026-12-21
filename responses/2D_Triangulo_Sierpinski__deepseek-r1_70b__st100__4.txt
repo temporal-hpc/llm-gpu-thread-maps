@@ -1,19 +1,37 @@
-To determine the values of \( x \) and \( y \) for a given index \( n \), follow these steps:
+To solve this problem, we need to map each thread number `n` to its corresponding coordinates `(x, y)` based on the given data. The goal is to derive a mathematical formula that allows us to compute the coordinates directly without iterating or searching through previous values.
 
-1. **Identify \( y \) using cumulative sums:**
-   - Calculate the cumulative number of points up to each \( y \) level until you find the smallest \( y \) where the sum exceeds \( n+1 \).
+### Approach
+The key insight is to recognize that the mapping follows a specific pattern where each layer of the grid is filled in an alternating manner. Each layer corresponds to points `(x, y)` where `y` increases until it reaches a certain value, after which `x` starts increasing while `y` decreases or stays the same.
 
-2. **Determine the offset within \( y \):**
-   - Compute how far \( n \) is from the start of its respective \( y \) level.
+To achieve this efficiently, we can use mathematical operations to determine the coordinates without iteration. The approach involves:
+1. Calculating the largest integer `m` such that `m(m+1)/2 ≤ n`. This helps in identifying the layer within which the thread number `n` falls.
+2. Using `m` and the position within the layer to determine whether we are in an even or odd layer, which dictates the direction of traversal (left-to-right or right-to-left).
 
-3. **Calculate \( x \) based on the number of points in \( y \):**
-   - For each \( y \), depending on whether it has 2, 4, 8, etc., points, assign \( x \) accordingly by distributing the offset across possible values.
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    m = int((sqrt(8 * n + 1) - 1) // 2)
+    d = n - (m * (m + 1)) // 2
+    
+    if m % 2 == 0:
+        x = d
+        y = m - x
+    else:
+        y = d
+        x = m - y
+    
+    return (x, y)
+```
 
-**Answer:**
+### Explanation
+1. **Validation**: The function first checks if `n` is a non-negative integer and raises a `ValueError` if not.
+2. **Layer Calculation**: Using the quadratic formula, we compute `m`, which represents the layer in which `n` falls. This is done by solving `m(m+1)/2 ≤ n`.
+3. **Position within Layer**: The variable `d` represents the position of `n` within its layer.
+4. **Direction Determination**: Depending on whether `m` is even or odd, we determine the direction in which to traverse the grid:
+   - For even `m`, we fill from left to right (`x` increases while `y` decreases).
+   - For odd `m`, we fill from right to left (`y` increases while `x` decreases).
 
-For a given index \( n \):
-
-- \( y = \boxed{\text{[value based on cumulative sum]}} \)
-- \( x = \boxed{\text{[calculated value within } y\text{ level]}} \)
-
-(Note: Replace [value based on cumulative sum] and [calculated value within y level] with the specific values determined through the steps above.)
+This approach ensures that each thread number `n` is mapped to its coordinates `(x, y)` efficiently in constant time, O(1), making it suitable for parallel execution on a GPU.

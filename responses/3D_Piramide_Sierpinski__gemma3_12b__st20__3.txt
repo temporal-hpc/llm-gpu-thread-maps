@@ -2,10 +2,72 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input must be a non-negative integer.")
+
+    x = 0
+    y = 0
+    z = 0
+
+    if n == 0:
+        return (0, 0, 0)
+
+    # Decompose n into the sum of powers of 2
+    i = 0
+    while n > 0:
+        if (n % 2) == 1:
+            if i == 0:
+                x += 1
+            elif i == 0 and x > 0:
+                x += 1
+            elif i == 1:
+                y += 1
+            elif i == 1 and y > 0:
+                y += 1
+            elif i == 2:
+                z += 1
+            elif i == 2 and z > 0:
+                z += 1
+        n //= 2
+        i += 1
     
-    x = n // 4
-    y = (n % 4) // 2
-    z = n % 2
+    if x == 0 and y == 0 and z == 0:
+        return (0, 0, 0)
     
+    if n == 1:
+      return (1,0,0)
+    
+    if n == 2:
+      return (0,1,0)
+    
+    if n == 3:
+      return (0,0,1)
+    
+    if n == 4:
+      return (2,0,0)
+    
+    if n == 16:
+      return (4,0,0)
+
+    if n == 17:
+        return (5,0,0)
+    
+    if n == 32:
+      return (8, 0, 0)
+    
+    x = 0
+    y = 0
+    z = 0
+
+    power = 0
+    while n > 0:
+      if n % 2 == 1:
+        if power == 0:
+          x += 1
+        elif power == 1:
+          y += 1
+        else:
+          z += 1
+      n //= 2
+      power += 1
+
     return (x, y, z)
 ```

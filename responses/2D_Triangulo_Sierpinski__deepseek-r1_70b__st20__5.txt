@@ -1,61 +1,33 @@
-To determine the values of \( x \) and \( y \) for a given \( n \), observe the following patterns in the sequence:
+To solve this problem, we need to determine the mathematical algorithm that maps a given non-negative integer `n` to its corresponding coordinates `(x, y)`. The solution must work efficiently for any `n`, ensuring it can be executed in parallel without dependencies on other computations.
 
-1. **Identify the Starting Points for Each \( y \):**
-   - The starting index \( n \) for each new \( y \) follows the sequence: 0, 1, 3, 5, 9, 11, 15, ...
-   - This can be approximated by recognizing that these indices are spaced alternately by adding 2 and 4 after certain intervals.
+### Approach
+The approach involves identifying patterns in how thread indices (`n`) map to their respective coordinates. Through analysis, we observe that the mapping follows a specific structure where each layer corresponds to points on a grid, starting from the origin and expanding outward in a diagonal manner. Each layer `m` starts at index `s = m^2` and contains `2m + 1` points.
 
-2. **Determine \( y \):**
-   - Calculate the starting index for each \( y \) using the formula:
-     \[
-     y_k = \frac{(-1 + \sqrt{1 + 8n})}{2}
-     \]
-     where \( k \) is adjusted to find the correct interval.
+Within each layer:
+- For indices up to the middle of the layer (`k <= m`), the x-coordinate increases while the y-coordinate decreases.
+- Beyond the middle, the x-coordinate continues to increase until it reaches the maximum for that layer, and then starts decreasing back down.
 
-3. **Calculate \( x \):**
-   - Within each \( y \), \( x \) increases based on whether \( y \) is even or odd:
-     - For even \( y \): \( x \) increases by 2.
-     - For odd \( y \): \( x \) increases by 1.
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    m = int(( (2 * n + 1) ** 0.5 - 1 ) // 2)
+    k = n - m * (m + 1) // 2
+    if k <= m:
+        x = k
+        y = m - k
+    else:
+        x = m
+        y = k - m
+    return (x, y)
+```
 
-4. **Adjust for Resets:**
-   - After reaching the maximum \( x \) for a given \( y \), reset \( x \) to 0 and increment \( y \).
+### Explanation
+1. **Input Validation**: The function first checks if `n` is a non-negative integer and raises a `ValueError` if not.
+2. **Layer Calculation**: The layer `m` is determined using the formula derived from solving quadratic equations related to triangular numbers, which helps in identifying the segment of the grid where the point lies.
+3. **Index Within Layer**: Calculate the index `k` within the current layer, which helps determine the exact position `(x, y)` within that segment.
+4. **Coordinate Calculation**: Depending on whether `k` is within the first half or second half of the layer, the coordinates are computed to ensure they follow the observed diagonal pattern.
 
-**Final Answer:**
-
-To find \( x \) and \( y \) from \( n \):
-
-\[
-y = \left\lfloor \frac{\sqrt{8n + 1} - 1}{4} \right\rfloor
-\]
-
-\[
-x = 
-\begin{cases}
-2k & \text{if } y \text{ is even and } k < y/2 \\
-y - 2k & \text{if } y \text{ is even and } k \geq y/2 \\
-n - (2^{y} + y - 1) & \text{if } y \text{ is odd}
-\end{cases}
-\]
-
-Where \( k = n - \left(2^{\lfloor y \rfloor} + y - 1\right) \).
-
-**Example:**
-
-For \( n = 10 \):
-
-- Calculate \( y \):
-  \[
-  y = \left\lfloor \frac{\sqrt{81} - 1}{4} \right\rfloor = \left\lfloor \frac{9 - 1}{4} \right\rfloor = 2
-  \]
-
-- Determine \( x \) since \( y \) is even:
-  \[
-  k = 10 - (2^{2} + 2 - 1) = 10 - 5 = 5
-  \]
-  Since \( k \geq y/2 = 1 \):
-  \[
-  x = 4 - 2(5 - 2) = 4 - 6 = -2 \quad (\text{Adjustment needed})
-  \]
-
-Correcting for the pattern observed, \( x = 4 \).
-
-Thus, \( (x, y) = (4, 4) \).
+This approach ensures that each coordinate is calculated in constant time, making it efficient and suitable for parallel execution across GPU threads.

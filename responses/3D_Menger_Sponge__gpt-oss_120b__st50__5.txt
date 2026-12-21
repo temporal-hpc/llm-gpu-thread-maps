@@ -2,36 +2,36 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError
-    block, r = divmod(n, 20)
-    if r < 8:
-        dz = 0
-        s = r
-        if s < 3:
-            y = 0
-            dx = s
-        elif s < 5:
-            y = 1
-            dx = (s - 3) * 2
+    x = y = z = 0
+    mult = 1
+    while n:
+        k = n % 20
+        if k < 8:
+            dz = 0
+            off = k
+            if off < 3:
+                dy, dx = 0, off
+            elif off < 5:
+                dy, dx = 1, 0 if off == 3 else 2
+            else:
+                dy, dx = 2, off - 5
+        elif k < 12:
+            dz = 1
+            off = k - 8
+            dy, dx = (off // 2) * 2, 0 if off % 2 == 0 else 2
         else:
-            y = 2
-            dx = s - 5
-    elif r < 12:
-        dz = 1
-        s = r - 8
-        y = (s // 2) * 2
-        dx = (s % 2) * 2
-    else:
-        dz = 2
-        s = r - 12
-        if s < 3:
-            y = 0
-            dx = s
-        elif s < 5:
-            y = 1
-            dx = (s - 3) * 2
-        else:
-            y = 2
-            dx = s - 5
-    x = block * 3 + dx
-    return (x, y, dz)
+            dz = 2
+            off = k - 12
+            if off < 3:
+                dy, dx = 0, off
+            elif off < 5:
+                dy, dx = 1, 0 if off == 3 else 2
+            else:
+                dy, dx = 2, off - 5
+        x += dx * mult
+        y += dy * mult
+        z += dz * mult
+        n //= 20
+        mult *= 3
+    return (x, y, z)
 ```

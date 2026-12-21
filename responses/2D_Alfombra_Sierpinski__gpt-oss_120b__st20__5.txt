@@ -2,8 +2,17 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError
-    block, offset = divmod(n, 8)
-    dx = (0, 1, 2, 0, 2, 0, 1, 2)[offset]
-    dy = (0, 0, 0, 1, 1, 2, 2, 2)[offset]
-    return (block * 3 + dx, dy)
+    table = [(0, 0), (1, 0), (2, 0), (0, 1), (2, 1), (0, 2), (1, 2), (2, 2)]
+    x = y = 0
+    pow3 = 1
+    while True:
+        d = n % 8
+        ox, oy = table[d]
+        x += ox * pow3
+        y += oy * pow3
+        n //= 8
+        if n == 0:
+            break
+        pow3 *= 3
+    return (x, y)
 ```

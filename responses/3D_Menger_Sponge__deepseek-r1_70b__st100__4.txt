@@ -1,26 +1,34 @@
-To determine the (x, y, z) coordinates for a given index `n`, follow these steps:
+To solve this problem, we need to determine a mathematical algorithm that maps a given thread number `n` to its corresponding 3D coordinates (x, y, z). The function must efficiently compute these coordinates without using loops or conditionals, ensuring it runs in O(1) time.
 
-1. **Calculate z**:
-   \[
-   z = \left\lfloor \frac{n}{8} \right\rfloor
-   \]
-   
-2. **Find m**:
-   \[
-   m = n \mod 8
-   \]
-   
-3. **Determine x and y using the following table based on m**:
+### Approach
+The approach involves analyzing the pattern in which thread numbers are mapped to their respective coordinates. We observe that each layer in the z-dimension contains a specific arrangement of x and y coordinates. By breaking down `n` into components that determine each coordinate, we can derive formulas for x, y, and z.
 
-| m | x | y |
-|---|---|---|
-| 0 | 0 | 0 |
-| 1 | 1 | 0 |
-| 2 | 2 | 0 |
-| 3 | 0 | 1 |
-| 4 | 2 | 1 |
-| 5 | 0 | 2 |
-| 6 | 1 | 2 |
-| 7 | 2 | 2 |
+1. **Determine z**: The z-coordinate is determined by dividing `n` by 9, as each layer in z contains 9 elements.
+2. **Compute m**: This is the remainder when `n` is divided by 9, which helps determine the position within the current z-layer.
+3. **Determine y**: Based on the value of `m`, we compute y using thresholds to identify ranges within the z-layer.
+4. **Determine x**: Using the values of `m` and `y`, we compute x with specific formulas for different ranges within the z-layer.
 
-**Answer**: The coordinates for index `n` are \((x, y, z)\) where \(z = \left\lfloor \frac{n}{8} \right\rfloor\) and \(m = n \mod 8\) determines \(x\) and \(y\) from the table.
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    z = n // 9
+    m = n % 9
+    
+    y = (m >= 3) + (m >= 5)
+    
+    x = m * (y == 0) + ((m - 3) * 2) * (y == 1) + (m - 5) * (y == 2)
+    
+    return (x, y, z)
+```
+
+### Explanation
+- **Validation**: The function first checks if `n` is a non-negative integer and raises an error if not.
+- **z Calculation**: The z-coordinate is determined by integer division of `n` by 9. This works because each layer in z contains exactly 9 elements.
+- **m Calculation**: The remainder when `n` is divided by 9 gives the position within the current z-layer.
+- **y Calculation**: Using boolean checks, y is determined based on whether `m` falls into specific ranges (0-2, 3-4, 5-7).
+- **x Calculation**: Depending on the value of y, x is computed using different formulas for each range within the z-layer.
+
+This approach ensures that each coordinate is computed efficiently in constant time without any loops or conditionals beyond simple arithmetic and boolean checks.

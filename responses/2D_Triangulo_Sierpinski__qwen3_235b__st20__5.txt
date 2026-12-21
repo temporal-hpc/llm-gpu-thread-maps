@@ -1,0 +1,23 @@
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    if n == 0:
+        return (0, 0)
+    k = 0
+    power3 = 1
+    while power3 <= n // 3:
+        power3 *= 3
+        k += 1
+    x = 0
+    y = 0
+    current_power3 = power3
+    for exponent in range(k, -1, -1):
+        digit = n // current_power3
+        n = n % current_power3
+        if digit == 1:
+            y += (1 << exponent)
+        elif digit == 2:
+            x += (1 << exponent)
+            y += (1 << exponent)
+        current_power3 //= 3
+    return (x, y)

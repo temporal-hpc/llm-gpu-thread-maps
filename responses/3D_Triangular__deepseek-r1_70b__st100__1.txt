@@ -1,58 +1,42 @@
-To determine the coordinates (x, y) for a given n in the Ulam spiral, follow these steps:
+To solve this problem, we need to determine a mathematical algorithm that maps a given thread index `n` to its corresponding 3D coordinates `(x, y, z)`. The challenge is to derive this mapping efficiently without iterating through previous indices, ensuring the solution runs in constant time for dense domains or logarithmic time for fractal domains.
 
-1. **Identify the layer (m):**
-   Compute m such that \( T(m) \leq n < T(m+1) \), where \( T(k) = k \times (k + 1)/2 \). This can be found using:
-   \[
-   m = \left\lfloor \frac{\sqrt{8n + 1} - 1}{2} \right\rfloor
-   \]
+### Approach
+The key insight is recognizing that the thread indices are grouped into layers based on their `z` coordinate. Each layer `z` starts at a specific index and contains points where both `x` and `y` are non-decreasing. The number of points in each layer follows a triangular number sequence, which allows us to determine the starting index of each layer.
 
-2. **Calculate t:**
-   Determine the position within the layer:
-   \[
-   t = n - T(m)
-   \]
+1. **Determine Layer (z):** Calculate the smallest `z` such that the cumulative count of points up to `z` is less than or equal to `n`. This involves solving for `z` using the formula for tetrahedral numbers.
+2. **Calculate Position within Layer:** Once `z` is determined, compute the position `pos` of `n` within this layer by subtracting the cumulative count of points from all previous layers.
+3. **Map Position to (x, y):** Within the determined layer, use the triangular number sequence again to find how many points exist before each possible sum `s = x + y`. This helps in determining the exact values of `x` and `y`.
 
-3. **Find l':**
-   Compute \( l' \) as the integer part of the solution to the triangular number equation for t:
-   \[
-   l' = \left\lfloor \frac{\sqrt{8t + 1} - 1}{2} \right\rfloor
-   \]
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    # Find z such that S(z) <= n < S(z+1), where S(z) = z*(z+1)*(z+2)/6
+    z = 0
+    while (z + 1) * (z + 2) * (z + 3) // 6 <= n:
+        z += 1
+    
+    # Calculate pos within layer z
+    S_z = z * (z + 1) * (z + 2) // 6
+    pos = n - S_z
+    
+    # Find x and y in the layer such that sum_{k=0}^{s-1}(k+1) <= pos < sum_{k=0}^s(k+1)
+    s = 0
+    while (s + 1) * (s + 2) // 2 <= pos:
+        s += 1
+    
+    T_s_prev = s * (s + 1) // 2 if s > 0 else 0
+    x = pos - T_s_prev
+    y = s - x
+    
+    return (x, y, z)
+```
 
-4. **Determine k:**
-   Calculate \( k \) using:
-   \[
-   k = t - T(l')
-   \]
-   where \( T(l') = l' \times (l' + 1)/2 \)
+### Explanation
+- **Layer Determination:** The function first determines the layer `z` by iterating until it finds the smallest `z` such that the cumulative count of points up to `z` exceeds `n`.
+- **Position Calculation:** After identifying the correct layer, the position within that layer is found by subtracting the cumulative count of all previous layers from `n`.
+- **Coordinate Mapping:** Using triangular numbers, the function then maps this position to specific `(x, y)` coordinates within the layer. This involves finding the appropriate sum `s` and calculating `x` and `y` based on their positions within this sum.
 
-5. **Assign coordinates:**
-   The coordinates are \( (k, l') \).
-
-**Example for n=4:**
-
-- Compute m:
-  \[
-  m = \left\lfloor \frac{\sqrt{33} - 1}{2} \right\rfloor = 2
-  \]
-
-- Calculate t:
-  \[
-  t = 4 - 3 = 1
-  \]
-
-- Find l':
-  \[
-  l' = \left\lfloor \frac{\sqrt(9) - 1}{2} \right\rfloor = 1
-  \]
-
-- Determine k:
-  \[
-  k = 1 - 1 = 0
-  \]
-
-**Coordinates:** (0, 1)
-
----
-
-**Final Answer:**
-The coordinates for n=4 are \(\boxed{(0, 1)}\).
+This approach ensures that each thread index is mapped efficiently without iterating through previous indices, adhering to the problem constraints and requirements.

@@ -1,18 +1,50 @@
-To determine the position \( N \) of a pair \( (a, b) \) in an enumeration where all pairs are ordered first by increasing maximum value and then within each maximum value as described:
-
-1. Compute \( m = \max(a, b) \).
-2. If \( a \geq b \):
-   \[
-   N = m^2 + b + 1
-   \]
-3. Else (if \( a < b \)):
-   \[
-   N = m^2 + m + a + 2
-   \]
-
-**Answer:**  
-The position \( N \) is given by the formula above, so the final answer is:
-
-\boxed{N = m^2 + b + 1} if \( a \geq b \), and
-
-\boxed{N = m^2 + m + a + 2} if \( a < b \).
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    if n == 0:
+        return (0, 0, 0)
+    
+    # Find z such that s(z) <=n <s(z+1), where s(z)=z*(z+1)*(z+2)//6
+    low = 0
+    high = 2
+    while True:
+        s_high = high * (high + 1) * (high + 2) // 6
+        if s_high > n:
+            break
+        low, high = high, high * 2
+    
+    # Binary search to find exact z
+    while low < high:
+        mid = (low + high) // 2
+        s_mid = mid * (mid + 1) * (mid + 2) // 6
+        if s_mid > n:
+            high = mid
+        else:
+            low = mid + 1
+    
+    z = low - 1 if low !=0 and (low-1)*(low)*(low+1)//6 <=n else low
+    
+    # Now compute p =n -s(z)
+    s_z = z * (z + 1) * (z + 2) // 6
+    p = n - s_z
+    
+    # Find k such that T(k)=k*(k+1)//2 <=p <T(k+1)
+    low_k = 0
+    high_k = z
+    while low_k < high_k:
+        mid_k = (low_k + high_k) // 2
+        t_mid = mid_k * (mid_k + 1) // 2
+        if t_mid > p:
+            high_k = mid_k
+        else:
+            low_k = mid_k + 1
+    
+    k = low_k - 1
+    t_k = k * (k + 1) // 2
+    x = p - t_k
+    y = k
+    
+    return (x, y, z)
+```

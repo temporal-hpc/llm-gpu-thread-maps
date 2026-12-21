@@ -1,6 +1,6 @@
-```python
 def map_to_coordinates(n):
-    if n < 0:
-        raise ValueError("Input must be a non-negative integer.")
-    return (n // 16, n % 16)
-```
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("Input must be a non-negative integer")
+    x = (n % 32) // 4
+    y = n // 16
+    return x, y

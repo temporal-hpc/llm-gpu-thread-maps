@@ -1,18 +1,46 @@
-To determine the coordinates (x, y) from a given n in this specific grid traversal pattern:
+To solve this problem, we need to determine the mathematical algorithm that maps a given thread number `n` to its corresponding (x, y) coordinates based on the provided data. The goal is to generate a Python function that efficiently computes these coordinates for any non-negative integer `n`.
 
-1. **Identify Cycles**: Each cycle consists of 9 steps covering x values in increments of 3 for y=0 and y=2, and x values alternating between even numbers for y=1.
-   
-2. **Determine Cycle Number (k)**: Calculate the number of complete cycles passed with \( k = \left\lfloor \frac{n}{9} \right\rfloor \). This gives the base x value as \( 3k \).
+### Approach
+The approach involves analyzing the pattern in which threads are mapped to their respective coordinates. Through detailed analysis, we observe that each group of 9 threads forms a kind of 3x3 grid where x starts at a base value and increments within that grid. The key steps are:
 
-3. **Calculate Position in Cycle (m)**: Find the position within the current cycle using \( m = n - 9k \).
+1. **Group Identification**: Determine the group `k` that the thread number `n` belongs to. Each group consists of 9 threads, so `k = n // 9`.
+2. **Offset Calculation**: Calculate the offset `m` within the group as `m = n % 9`.
+3. **Sub-group Determination**: Determine the sub-group `s` within the group using `s = m // 3`.
+4. **Coordinate Calculation**:
+   - If `s` is even, both x and y are calculated directly based on `m`.
+   - If `s` is odd, adjust the calculation of x and y to fit the observed pattern.
 
-4. **Assign y and Adjust x**:
-   - If \( m < 3 \): y=0, x = base_x + m.
-   - If \( 3 \leq m <5 \): y=1, x alternates between even numbers starting from base_x.
-   - If \( m \geq5 \): y=2, x continues incrementing by 1 from the last x in y=0.
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    k = n // 9
+    m = n % 9
+    s = m // 3
+    
+    x, y = 0, 0
+    
+    if s % 2 == 0:
+        x = 3 * k + (m % 3)
+        y = s
+    else:
+        remainder = m % 3
+        if remainder == 0 or remainder == 1:
+            x = 3 * k + 0
+        elif remainder == 2:
+            x = 3 * k + 2
+        
+        y = s
+    
+    return (x, y)
+```
 
-**Example Calculation for n=8**:
-- \( k = 0 \) (since 8 <9), so base_x=0.
-- \( m=8 \). Since this is beyond the initial cycle, it's part of the next cycle with k=1, leading to x=3, y=0.
+### Explanation
+- **Group Identification (`k`)**: Each group of 9 threads is identified by `k`, which determines the base offset for both x and y coordinates.
+- **Offset Calculation (`m`)**: This gives the position within the current group, allowing us to determine the sub-group and specific coordinates.
+- **Sub-group Determination (`s`)**: Sub-groups divide each group into smaller blocks of 3 threads, influencing how x and y are computed.
+- **Coordinate Calculation**: Depending on whether `s` is even or odd, x and y are adjusted to fit the observed pattern. For even `s`, coordinates follow a straightforward increment. For odd `s`, specific adjustments ensure the correct placement within the grid.
 
-Thus, for n=8, the coordinates are **(3, 0)**.
+This approach ensures that each thread number `n` is efficiently mapped to its (x, y) coordinates using simple arithmetic operations, making the function both efficient and scalable for large values of `n`.

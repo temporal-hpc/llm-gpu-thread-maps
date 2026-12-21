@@ -1,13 +1,14 @@
 ```python
+import math
+
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input 'n' must be a non-negative integer")
-    layer = int(((-1 + (1 + 8 * n) ** 0.5)) / 2)
-    pos_in_layer = n - (layer * (layer - 1)) // 2
-    if layer == 0:
-        return (0, 0)
-    elif pos_in_layer < layer:
-        return (pos_in_layer, layer)
-    else:
-        return (layer, layer + pos_in_layer - layer)
+
+    layer = math.floor((math.sqrt(8 * n + 1) - 1) / 2)
+    index_in_layer = n - (layer ** 2 + layer) // 2
+    row = min(index_in_layer, layer)
+    col = layer if row == index_in_layer else index_in_layer
+
+    return int(row), int(col)
 ```

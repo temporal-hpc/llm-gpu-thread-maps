@@ -1,19 +1,25 @@
 ```python
-def map_to_coordinates(n):
+def map_to_coordinates(n: int) -> tuple:
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input 'n' must be a non-negative integer")
-    
+
     z = n // 9
     remainder = n % 9
-    
-    if remainder in [0, 3, 6]:
-        x_values = [0, 3, 6]
+    y = remainder // 3
+    x = remainder % 3
+
+    # Adjust for patterns observed in the mapping data
+    if x == 2:
+        x = (z % 2) * 2 + (y % 2)
     else:
-        x_values = [1, 2, 4, 5, 7, 8]
-    
-    for offset in range(3):
-        x = x_values[(remainder + offset) % len(x_values)]
-        y = (n - (x + z * 9)) // 3
-        if y >= 0 and x + y * 3 + z * 9 == n:
-            return (x, y, z)
+        x += z * 3
+
+    y += z * 3
+
+    # Handle overflow for x beyond initial pattern observation
+    if x >= 9 and z > 1:
+        offset = ((z - 1) // 2) * 6 if z % 2 == 0 else (((z - 1) // 2) + 1) * 3
+        x += offset
+
+    return (x, y, z)
 ```

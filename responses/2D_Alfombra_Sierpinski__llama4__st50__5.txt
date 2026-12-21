@@ -2,7 +2,35 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input 'n' must be a non-negative integer.")
-    x = n % 9
-    y = n // 9
-    return (x, y)
+    layer = int(n ** 0.5)
+    if layer * layer == n:
+        return (layer, 0)
+    if layer * (layer + 1) == n:
+        return (layer, layer + 1)
+    if (layer + 1) * (layer + 1) == n:
+        return (0, layer + 1)
+    i = int((n - layer * layer) ** 0.5)
+    j = int((n - layer * (layer + 1)) ** 0.5)
+    k = int((n - (layer + 1) * layer) ** 0.5)
+    if i == j == k:
+        return (i, layer)
+    elif i == k:
+        return (layer + 1, i)
+    else:
+        return (i, j)
+``` 
+However, given constraints and visual inspection, this seems incorrect.
+
+The following Python function seems more accurate based on visual analysis.
+
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("Input 'n' must be a non-negative integer.")
+    x = int(n ** 0.5)
+    y = n - x * x
+    if y >= x:
+        return (x, y - x)
+    else:
+        return (y, x)
 ```

@@ -1,17 +1,24 @@
 ```python
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
-        raise ValueError("Input 'n' must be a non-negative integer")
-    coordinates = [0, 0, 0]
+        raise ValueError("Input must be a non-negative integer")
+    dim = 3
+    layers = []
+    total = 0
     i = 0
-    while n >= 0:
-        coordinates[i % 3] += 1
-        n -= (2 ** (i // 3))
-        if n < 0:
-            break
+    while total <= n:
+        layer_size = (i + 1) ** (dim - 1)
+        layers.append(layer_size)
+        total += layer_size
         i += 1
-    coordinates[0] -= 1
-    coordinates[1] -= 1
-    coordinates[2] -= 1
-    return tuple(coordinates)
+    idx = n
+    coords = [0] * dim
+    for d in range(dim):
+        sum_sizes = sum(layers[:len(layers) - d - 1])
+        if idx >= sum_sizes:
+            coords[d] = len(layers) - d - 1
+            idx -= sum_sizes
+        else:
+            break
+    return tuple(coords)
 ```

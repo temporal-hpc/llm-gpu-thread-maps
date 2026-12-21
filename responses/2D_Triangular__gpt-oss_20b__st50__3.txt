@@ -1,10 +1,13 @@
 ```python
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
-        raise ValueError("n must be a non‑negative integer")
+        raise ValueError("n must be a non-negative integer")
     import math
-    y = (math.isqrt(1 + 8 * n) - 1) // 2
-    start = y * (y + 1) // 2
-    x = n - start
-    return (x, y)
+    d = 8 * n + 1
+    sqrt_d = math.isqrt(d)
+    k = (sqrt_d - 1) // 2
+    if k * (k + 1) // 2 > n:
+        k -= 1
+    m = n - k * (k + 1) // 2
+    return (m, k)
 ```

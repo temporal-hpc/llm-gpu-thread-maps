@@ -1,6 +1,5 @@
 def map_to_coordinates(n):
-    if n < 0:
-        raise ValueError("Input must be a non-negative integer.")
-    x = n % 9
-    y = n // 9
-    return (x, y)
+  import math
+  if n < 0:
+    raise ValueError("n must be a non-negative integer")
+  return (math.isqrt(n), math.fmod(n, math.isqrt(n) + 1))

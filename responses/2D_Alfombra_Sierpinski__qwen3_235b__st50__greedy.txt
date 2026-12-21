@@ -1,0 +1,19 @@
+def map_to_coordinates(n):
+    if not (isinstance(n, int) and n >= 0):
+        raise ValueError
+    x = 0
+    y = 0
+    scale = 1
+    while n:
+        n, r = divmod(n, 8)
+        gt2 = r > 2
+        gt4 = r > 4
+        dy = gt2 + gt4
+        offset = 3 * gt2 + 2 * gt4
+        index_in_row = r - offset
+        factor = 1 + gt2 * (1 - gt4)
+        dx = index_in_row * factor
+        x = dx * scale + x
+        y = dy * scale + y
+        scale *= 3
+    return (x, y)

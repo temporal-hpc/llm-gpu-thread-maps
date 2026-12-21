@@ -1,0 +1,45 @@
+To solve this problem, we need to determine a mathematical algorithm that maps a given thread number 'n' to its corresponding 3D coordinates (x, y, z). The mapping data provided shows a specific pattern in how each thread is assigned its coordinates. 
+
+### Approach
+The approach involves breaking down the problem into manageable steps:
+
+1. **Identify Layers**: Each layer corresponds to a certain range of thread numbers. Specifically, every 8 threads form a layer along the z-axis.
+2. **Determine Coordinates within Layer**: Within each layer, the x and y coordinates are determined based on the position of the thread within that layer. The pattern observed suggests that for even layers (z is even), the x and y coordinates follow one pattern, while for odd layers (z is odd), they follow another.
+
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    z = n // 8
+    m = n % 8
+    
+    y = m // 3
+    m_prime = m % 3
+    
+    if z % 2 == 0:
+        if y == 0:
+            x = m_prime
+        elif y == 1:
+            x = 2 * (m_prime % 2)
+        else:  # y == 2
+            x = 1 + (m_prime % 2)
+    else:
+        if m_prime in (0, 2):
+            x = 0
+        else:
+            x = 2
+    
+    return (x, y, z)
+```
+
+### Explanation
+1. **Layer Identification**: The z-coordinate is determined by dividing the thread number 'n' by 8. This gives us the layer index.
+2. **Position within Layer**: The position within the layer is found using the modulus operation with 8, giving a value from 0 to 7.
+3. **Determine y-coordinate**: The y-coordinate is determined by integer division of the position within the layer by 3.
+4. **Determine x-coordinate**: Depending on whether the layer index (z) is even or odd, the x-coordinate is calculated differently:
+   - For even layers, the x-coordinate follows a pattern based on the remainder when divided by 3 and the value of y.
+   - For odd layers, the x-coordinate alternates between 0 and 2 based on the position within the layer.
+
+This approach efficiently maps each thread number to its corresponding 3D coordinates without iterating through all previous threads, ensuring an optimal solution.

@@ -2,33 +2,17 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError
-    block_idx, within = divmod(n, 20)
-    x_block = (block_idx % 3) * 3
-    y_block = (block_idx // 3) * 3
-    if within < 8:
-        dz = 0
-        idx = within
-        count = 0
-        for dy in range(3):
-            xs = (0, 1, 2) if dy != 1 else (0, 2)
-            for dx in xs:
-                if count == idx:
-                    return (x_block + dx, y_block + dy, dz)
-                count += 1
-    elif within < 12:
-        dz = 1
-        idx = within - 8
-        dy = 0 if idx < 2 else 2
-        dx = 0 if idx % 2 == 0 else 2
-        return (x_block + dx, y_block + dy, dz)
-    else:
-        dz = 2
-        idx = within - 12
-        count = 0
-        for dy in range(3):
-            xs = (0, 1, 2) if dy != 1 else (0, 2)
-            for dx in xs:
-                if count == idx:
-                    return (x_block + dx, y_block + dy, dz)
-                count += 1
+    block, pos = divmod(n, 20)
+    bx = block % 3
+    by = (block // 3) % 3
+    bz = block // 9
+    cnt = 0
+    for oz in range(3):
+        for oy in range(3):
+            for ox in range(3):
+                if (ox == 1) + (oy == 1) + (oz == 1) <= 1:
+                    if cnt == pos:
+                        return (bx * 3 + ox, by * 3 + oy, bz * 3 + oz)
+                    cnt += 1
+    raise RuntimeError
 ```

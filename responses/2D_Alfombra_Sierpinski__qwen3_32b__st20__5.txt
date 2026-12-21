@@ -1,93 +1,24 @@
-To determine the coordinates `(x, y)` corresponding to an integer `n` based on the observed pattern, we can break the problem into the following logical steps:
-
----
-
-### ✅ **Understanding the Pattern**
-
-The pattern is based on dividing the integers into groups of size 8. Within each group, we observe a specific mapping of the local index to `(x, y)` coordinates.
-
-For example, for the group starting at `n = 0` (i.e., `n = 0` to `7`), the coordinates are:
-
-| n | x | y |
-|---|---|---|
-| 0 | 0 | 0 |
-| 1 | 1 | 0 |
-| 2 | 2 | 0 |
-| 3 | 0 | 1 |
-| 4 | 2 | 1 |
-| 5 | 0 | 2 |
-| 6 | 1 | 2 |
-| 7 | 2 | 2 |
-
-This pattern is consistent across all groups of 8 numbers.
-
----
-
-### 🧠 **Key Observations**
-
-1. **Group Identification**:
-   - Each group is 8 numbers long.
-   - Group number `k` = `n // 8`
-   - Local index within the group `m` = `n % 8`
-
-2. **Determine `y`**:
-   - If `m < 3` → `y = 0`
-   - If `3 ≤ m < 5` → `y = 1`
-   - If `m ≥ 5` → `y = 2`
-
-3. **Compute `x`**:
-   - If `y == 0` → `x = 3 * k + m`
-   - If `y == 1`:
-     - If `m == 3` → `x = 3 * k`
-     - If `m == 4` → `x = 3 * k + 2`
-   - If `y == 2` → `x = 3 * k + (m - 5)`
-
----
-
-### 🧾 **Python Implementation**
-
 ```python
-def get_coordinates(n):
-    k = n // 8
-    m = n % 8
-
-    if m < 3:
-        y = 0
-    elif m < 5:
-        y = 1
-    else:
-        y = 2
-
-    if y == 0:
-        x = 3 * k + m
-    elif y == 1:
-        x = 3 * k + (0 if m == 3 else 2)
-    else:
-        x = 3 * k + (m - 5)
-
+def map_to_coordinates(n):
+    if n < 0 or not isinstance(n, int):
+        raise ValueError("n must be a non-negative integer")
+    group_i = n // 3
+    pos_in_group = n % 3
+    starting_y = group_i % 3
+    if starting_y == 0:
+        if pos_in_group < 2:
+            x = group_i + pos_in_group
+        else:
+            x = group_i
+        y = starting_y if pos_in_group < 2 else (starting_y + 1) % 3
+    elif starting_y == 1:
+        if pos_in_group == 0:
+            x = group_i - 1
+        else:
+            x = group_i + 1
+        y = starting_y if pos_in_group < 2 else (starting_y + 1) % 3
+    else:  # starting_y == 2
+        x = (group_i - 1) + pos_in_group
+        y = starting_y if pos_in_group < 2 else (starting_y + 1) % 3
     return (x, y)
 ```
-
----
-
-### ✅ **Example Usage**
-
-```python
-print(get_coordinates(0))   # (0, 0)
-print(get_coordinates(3))   # (0, 1)
-print(get_coordinates(5))   # (0, 2)
-print(get_coordinates(11))  # (3, 1)
-print(get_coordinates(16))  # (6, 0)
-print(get_coordinates(19))  # (6, 1)
-```
-
----
-
-### 📌 **Summary**
-
-This function accurately computes the `(x, y)` coordinates for any integer `n` by:
-- Grouping numbers into blocks of 8
-- Identifying the local index within the block
-- Applying the derived pattern to calculate the coordinates
-
-It's efficient, clean, and follows the observed logic precisely.

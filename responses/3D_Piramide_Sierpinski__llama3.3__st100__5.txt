@@ -2,31 +2,28 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input must be a non-negative integer")
-    x = 0
-    y = 0
-    z = 0
-    i = 1
-    while True:
-        max_val = (i * (i + 1)) // 2 - 1
-        if n <= max_val:
-            break
-        n -= max_val + 1
+    dim = 3
+    layers = []
+    total = 0
+    i = 0
+    while total <= n:
+        layer_size = (i + 1) ** (dim - 1)
+        layers.append(layer_size)
+        total += layer_size
         i += 1
-    layer_size = i
-    offset = (layer_size * (layer_size - 1)) // 2
-    n += offset
-    side_length = layer_size
-    while True:
-        if n < side_length:
-            x = n
-            break
-        n -= side_length
-        side_length -= 1
-        if n < side_length:
-            y = n
-            break
-        n -= side_length
-        side_length -= 1
-        z = n
-    return (x, y, z)
+    idx = n
+    coords = [0] * dim
+    for d in range(dim):
+        coord_sum = sum(layers[i] for i in range(len(layers) - 1))
+        if idx >= coord_sum:
+            idx -= coord_sum
+            coords[d] = len(layers) - 2
+        else:
+            layer_idx = next(i for i, size in enumerate(layers) if idx < sum(layers[:i+1]))
+            base = sum(layers[:layer_idx])
+            rel_idx = idx - base
+            side_len = layer_idx + 1
+            coord_val = (rel_idx // (side_len ** (d - 1))) % side_len if d > 0 else rel_idx % side_len
+            coords[d] = coord_val
+    return tuple(coords)
 ```

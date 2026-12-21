@@ -3,11 +3,40 @@ def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input must be a non-negative integer.")
 
-    z = n // 16
-    rem = n % 16
+    z = 0
+    y = 0
+    x = 0
 
-    y = rem // 4
-    x = rem % 4
+    if n == 0:
+        return (0, 0, 0)
+
+    z = n // 8
+    rem = n % 8
+
+    if rem == 0:
+        x = 0
+        y = 0
+    elif rem == 1:
+        x = 1
+        y = 0
+    elif rem == 2:
+        x = 0
+        y = 1
+    elif rem == 3:
+        x = 0
+        y = 0
+    elif rem == 4:
+        x = 2
+        y = 0
+    elif rem == 5:
+        x = 3
+        y = 0
+    elif rem == 6:
+        x = 2
+        y = 1
+    else:
+        x = 2
+        y = 0
 
     return (x, y, z)
 ```

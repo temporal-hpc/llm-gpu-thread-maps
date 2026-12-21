@@ -1,31 +1,33 @@
-To determine the values of \( x \), \( y \), and \( z \) for higher values of \( n \), we observe that each coordinate increases in turn up to certain limits before resetting or adjusting. After analyzing the sequence up to \( n = 19 \), the pattern suggests:
+To solve this problem, we need to determine a mathematical algorithm that maps a given thread number `n` to its corresponding 3D coordinates based on the provided data. The key insight is recognizing that each coordinate corresponds to the count of specific digits in the ternary (base-3) representation of `n`.
 
-1. **Incrementing \( x \)**: \( x \) increases until it reaches a new maximum.
-2. **Adjusting after maxima**: Upon reaching a new maximum, the next step reduces \( x \) by 1 and starts increasing another coordinate (\( y \) or \( z \)).
-3. **Cycling through coordinates**: The process cycles through prioritizing \( x \), then \( y \), and then \( z \).
+### Approach
+The approach involves converting the integer `n` into its ternary representation and then counting the occurrences of each digit (0, 1, 2). Each coordinate (x, y, z) is determined by these counts:
+- The x-coordinate is the count of digit '1'.
+- The y-coordinate is the count of digit '2'.
+- The z-coordinate is the count of digit '0'.
 
-**Predictions for subsequent values:**
+This method ensures that each thread number maps to a unique set of coordinates efficiently without iterating or searching, adhering to the constraints provided.
 
-- **\( n = 20 \)**:
-  - Following the pattern, after \( n = 19 \) where \( (x, y, z) = (4, 0, 1) \), we might increase \( y \) to 2 while keeping \( x \) at 4.
-  - **Result**: \( (4, 2, 1) \)
-
-- **\( n = 21 \)**:
-  - Continue by increasing \( z \) to 2 while keeping \( x \) and \( y \) as they are.
-  - **Result**: \( (4, 2, 2) \)
-
-- **\( n = 22 \)**:
-  - Increase \( y \) further to 3.
-  - **Result**: \( (4, 3, 2) \)
-
-- **\( n = 23 \)**:
-  - Increase \( z \) to 3.
-  - **Result**: \( (4, 3, 3) \)
-
-These predictions align with the observed pattern where each coordinate is incremented up to its maximum value before adjusting others.
-
-**Answer:**
-
-For \( n = 20 \), the values are \( x = 4 \), \( y = 2 \), and \( z = 1 \).
-
-\boxed{(4, 2, 1)}
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("Input must be a non-negative integer.")
+    
+    x = 0
+    y = 0
+    z = 0
+    
+    while n > 0:
+        remainder = n % 3
+        if remainder == 1:
+            x += 1
+        elif remainder == 2:
+            y += 1
+        else:  # remainder == 0
+            z += 1
+        
+        n = n // 3
+    
+    return (x, y, z)
+```

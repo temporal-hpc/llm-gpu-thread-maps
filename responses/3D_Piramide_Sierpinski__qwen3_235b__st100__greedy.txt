@@ -1,0 +1,29 @@
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    if n == 0:
+        return (0, 0, 0)
+    l = 0
+    power4 = 1
+    while power4 * 4 <= n:
+        l += 1
+        power4 *= 4
+    x = 0
+    y = 0
+    z = 0
+    current_base = 1 << l
+    current_power4 = power4
+    for _ in range(l + 1):
+        digit = n // current_power4
+        n %= current_power4
+        if digit > 0:
+            segment = digit - 1
+            if segment == 0:
+                x += current_base
+            elif segment == 1:
+                y += current_base
+            else:
+                z += current_base
+        current_base //= 2
+        current_power4 //= 4
+    return (x, y, z)

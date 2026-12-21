@@ -1,26 +1,35 @@
-To determine the coordinates (x, y) for each value of `m` (where `m` ranges from 0 to 7), we observe that there is no immediately apparent arithmetic or bitwise pattern. Therefore, we can create a direct mapping based on the observed data:
+To solve this problem, we need to determine a mathematical algorithm that maps a given thread number 'n' to its corresponding 3D coordinates (x, y, z) efficiently. The solution must work for any non-negative integer 'n' without using iteration or lookup tables.
 
-- For `m = 0`, the coordinates are `(0, 0)`
-- For `m = 1`, the coordinates are `(1, 0)`
-- For `m = 2`, the coordinates are `(2, 0)`
-- For `m = 3`, the coordinates are `(0, 1)`
-- For `m = 4`, the coordinates are `(2, 1)`
-- For `m = 5`, the coordinates are `(0, 2)`
-- For `m = 6`, the coordinates are `(1, 2)`
-- For `m = 7`, the coordinates are `(2, 2)`
+### Approach
+The key insight is to recognize the pattern in which the thread numbers are mapped to 3D coordinates. By analyzing the given data, we observe that:
+1. The coordinate system is divided into layers along the z-axis.
+2. Each layer contains a specific number of threads, and the transition from one layer to the next occurs at regular intervals.
 
-Since a direct formula isn't evident, using a lookup table or switch-case structure is appropriate for mapping each `m` to its corresponding (x, y) pair.
+The approach involves:
+1. Determining the z-coordinate by dividing the thread number 'n' by the size of each layer.
+2. Calculating the position within the current layer to determine the x and y coordinates using bitwise operations.
 
-**Answer:**  
-For each value of `m` from 0 to 7, use a predefined lookup to find the corresponding (x, y) coordinates as follows:
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    z = (n + 1) // 9
+    m = n % 9
+    
+    x = ((m >> 1) & 2) | (m & 1)
+    y = (m >> 2)
+    
+    return (x, y, z)
+```
 
-- m=0 → (0, 0)
-- m=1 → (1, 0)
-- m=2 → (2, 0)
-- m=3 → (0, 1)
-- m=4 → (2, 1)
-- m=5 → (0, 2)
-- m=6 → (1, 2)
-- m=7 → (2, 2)
+### Explanation
+1. **Validation**: The function first checks if the input 'n' is a non-negative integer and raises a `ValueError` if not.
+2. **Z-coordinate Calculation**: The z-coordinate is determined by dividing `(n + 1)` by 9 using integer division. This accounts for the layer transition every 9 threads.
+3. **Position within Layer (m)**: The position within the current layer is found using `n % 9`.
+4. **X and Y Coordinates Calculation**: 
+   - The x-coordinate is derived from bitwise operations on 'm'. Specifically, it uses the higher bits to determine the base value and the lower bit for fine adjustment.
+   - The y-coordinate is determined by shifting 'm' right by two positions, which effectively divides 'm' by 4.
 
-Implement this mapping in your code using a lookup table or similar structure.
+This approach ensures that each thread number 'n' is efficiently mapped to its corresponding 3D coordinates in constant time, O(1), making it suitable for parallel execution on a GPU.

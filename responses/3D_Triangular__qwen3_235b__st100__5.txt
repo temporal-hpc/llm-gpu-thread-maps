@@ -1,0 +1,25 @@
+import math
+
+def map_to_coordinates(n):
+    if n < 0:
+        raise ValueError
+    if n == 0:
+        return (0, 0, 0)
+    low, high = 0, 1
+    while high * (high + 1) * (high + 2) <= 6 * n:
+        low = high
+        high *= 2
+    while low < high:
+        mid = (low + high + 1) // 2
+        product = mid * (mid + 1) * (mid + 2)
+        if product <= 6 * n:
+            low = mid
+        else:
+            high = mid - 1
+    k = low
+    base = k * (k + 1) * (k + 2) // 6
+    m = n - base
+    root = math.isqrt(1 + 8 * m)
+    y = (root - 1) // 2
+    x = m - y * (y + 1) // 2
+    return (x, y, k)

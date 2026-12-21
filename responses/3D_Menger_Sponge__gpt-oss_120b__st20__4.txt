@@ -1,15 +1,17 @@
 ```python
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
-        raise ValueError("n must be a non‑negative integer")
-    idx = -1
-    for z in range(3):
-        for y in range(3):
-            for x in range(3):
-                if sum(c == 1 for c in (x, y, z)) >= 2:
-                    continue
-                idx += 1
-                if idx == n:
-                    return (x, y, z)
-    raise ValueError("n is out of the valid range")
+        raise ValueError
+    block, rem = divmod(n, 12)
+    if rem < 8:
+        z = block * 2
+        idx = rem
+        raw = idx + 1 if idx >= 4 else idx
+        x, y = raw % 3, raw // 3
+    else:
+        z = block * 2 + 1
+        idx = rem - 8
+        x = (idx % 2) * 2
+        y = (idx // 2) * 2
+    return (x, y, z)
 ```

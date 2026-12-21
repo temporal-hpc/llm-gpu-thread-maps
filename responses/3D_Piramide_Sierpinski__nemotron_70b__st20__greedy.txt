@@ -2,25 +2,14 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input 'n' must be a non-negative integer")
-
-    def cantor_pairing(x, y):
-        return ((x + y) * (x + y + 1)) // 2 + y
-
-    z = 0
-    while True:
-        max_cantor = ((3 * n) * (3 * n + 1)) // 2 - 1
-        if cantor_pairing(n, 0) <= max_cantor:
-            break
-        n -= max_cantor + 1
-        z += 1
-
-    def inverse_cantor_pairing(v):
-        w = int(((8 * v + 1) ** 0.5 - 1) / 2)
-        t = (w * w + w) // 2
-        y = v - t
-        x = w - y
-        return x, y
-
-    x, y = inverse_cantor_pairing(n)
+    
+    z = (n // 3 ** ((n.bit_length() - 1) // 2)) % 3 ** (((n.bit_length() - 1) + 1) // 2)
+    y = (n // 3 ** ((z.bit_length() - 1) // 2)) % 3 ** (((z.bit_length() - 1) + 1) // 2)
+    x = n - (y * 3 ** ((z.bit_length() - 1) // 2)) - z
+    
+    while x >= 3 ** ((y.bit_length() - 1) // 2):
+        x -= 3 ** ((y.bit_length() - 1) // 2)
+        y += 1
+    
     return (x, y, z)
 ```

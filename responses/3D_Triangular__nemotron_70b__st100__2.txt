@@ -1,10 +1,21 @@
 ```python
-def map_to_coordinates(n):
+def map_to_coordinates(n: int) -> tuple:
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input 'n' must be a non-negative integer")
     
-    z = int((3 * (n ** 2) + n) ** 0.5) // 3 - while (z * (z + 1) * (z + 2)) // 6 > n: z -= 1
-    q, r = divmod(n - (z * (z + 1) * (z + 2)) // 6, z + 1)
-    if r > q: q, r = r, q
-    return (q, r, z)
+    z = int((3 * (n ** (1/2))) ** (2/3))
+    while ((z + 1) * (z + 2) * (z + 3)) // 6 - 1 <= n:
+        z += 1
+    z -= 1
+    
+    layer_size = (z * (z + 1) * (z + 2)) // 6
+    offset = n - layer_size
+    
+    x, y = 0, z
+    while offset >= (y + 1):
+        offset -= (y + 1)
+        x += 1
+        y -= 1
+    
+    return (x, y, z)
 ```

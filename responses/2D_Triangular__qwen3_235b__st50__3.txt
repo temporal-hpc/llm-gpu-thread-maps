@@ -1,0 +1,14 @@
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    m = 1 + 8 * n
+    x = m
+    y = (x + 1) // 2
+    while y < x:
+        x = y
+        y = (x + m // x) // 2
+    r = x
+    k = (r - 1) // 2
+    T = k * (k + 1) // 2
+    offset = n - T
+    return (offset, k)

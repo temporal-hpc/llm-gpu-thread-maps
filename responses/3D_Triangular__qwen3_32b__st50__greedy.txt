@@ -1,34 +1,18 @@
-The sequence provided is:  
-**0, 4, 10, 20, 34, ?**
-
-### Step-by-Step Analysis:
-1. **First Differences (differences between consecutive terms):**  
-   $ 4 - 0 = 4 $  
-   $ 10 - 4 = 6 $  
-   $ 20 - 10 = 10 $  
-   $ 34 - 20 = 14 $  
-   → First differences: **4, 6, 10, 14**
-
-2. **Second Differences (differences of the first differences):**  
-   $ 6 - 4 = 2 $  
-   $ 10 - 6 = 4 $  
-   $ 14 - 10 = 4 $  
-   → Second differences: **2, 4, 4**
-
-3. **Pattern in Second Differences:**  
-   The second differences appear to increase by 2 every two steps:  
-   - $ 2 $, $ 4 $, $ 4 $, **6**, **6**, **8**, **8**, ...  
-   This suggests the next second difference is **6**.
-
-4. **Next First Difference:**  
-   Add the next second difference to the last first difference:  
-   $ 14 + 6 = 20 $.
-
-5. **Next Term in the Sequence:**  
-   Add the next first difference to the last term:  
-   $ 34 + 20 = 54 $.
-
-### Final Answer:
-$$
-\boxed{54}
-$$
+```python
+def map_to_coordinates(n):
+    if n < 0:
+        raise ValueError("n must be a non-negative integer")
+    if n == 0:
+        return (0, 0, 0)
+    z_initial = int((6 * n) ** (1/3) - 1e-9)
+    if z_initial * (z_initial + 1) * (z_initial + 2) > 6 * n:
+        z = z_initial - 1
+    else:
+        z = z_initial
+    m = n - z * (z + 1) * (z + 2) // 6
+    y = int(((8 * m + 1) ** 0.5 - 1) / 2)
+    if y * (y + 1) // 2 > m:
+        y -= 1
+    x = m - y * (y + 1) // 2
+    return (x, y, z)
+```

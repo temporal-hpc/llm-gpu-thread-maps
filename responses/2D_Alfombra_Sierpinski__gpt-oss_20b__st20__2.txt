@@ -1,1 +1,9 @@
-300
+_offsets = [(0, 0), (1, 0), (2, 0), (0, 1), (2, 1), (0, 2), (1, 2), (2, 2)]
+
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    block = n // 8
+    offset = n % 8
+    x0, y0 = _offsets[offset]
+    return (block * 3 + x0, y0)

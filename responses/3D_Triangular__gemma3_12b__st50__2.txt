@@ -1,11 +1,12 @@
 ```python
 def map_to_coordinates(n):
+    """Maps a non-negative integer 'n' to a coordinate tuple (x, y, z)."""
     if not isinstance(n, int) or n < 0:
-        raise ValueError("Input must be a non-negative integer.")
-    
-    x = n
-    y = n
-    z = n
-    
+        raise ValueError("Input 'n' must be a non-negative integer.")
+
+    max_coord = int(n**(1/3))
+    x = n % (max_coord + 4)
+    y = (n // (max_coord + 4)) % (max_coord + 4)
+    z = n // ((max_coord + 4)**2)
     return (x, y, z)
 ```

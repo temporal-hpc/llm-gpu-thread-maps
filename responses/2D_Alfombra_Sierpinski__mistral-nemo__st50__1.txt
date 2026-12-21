@@ -1,4 +1,15 @@
 def map_to_coordinates(n):
-    if not isinstance(n, int) or n < 0:
-        raise ValueError("Input must be a non-negative integer")
-    return divmod(n, 9), (n % 3)
+    x = n // 3
+    y = ((n % 3) * 2) // 1 + (n % 2)
+    return int(x), int(y)
+
+# Tests with given data:
+assert map_to_coordinates(0) == (0, 0)
+assert map_to_coordinates(1) == (1, 0)
+assert map_to_coordinates(8) == (3, 2)
+assert map_to_coordinates(9) == (4, 0)
+assert map_to_coordinates(16) == (6, 1)
+assert map_to_coordinates(17) == (7, 0)
+assert map_to_coordinates(35) == (8, 3)
+assert map_to_coordinates(48) == (3, 6)
+assert map_to_coordinates(49) == (4, 6)

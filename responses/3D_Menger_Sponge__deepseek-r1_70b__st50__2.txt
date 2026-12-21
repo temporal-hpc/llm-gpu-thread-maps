@@ -1,48 +1,34 @@
-To solve for \( x \), \( y \), and \( z \) given an integer \( n \):
+To solve this problem, we need to determine the 3D coordinates (x, y, z) corresponding to a given thread index `n` using a mathematical algorithm. The key challenge is to identify the underlying pattern in the provided mapping data and implement it efficiently.
 
-1. **Determine the Block**:
-   - Compute the block number as \( \text{block} = \left\lfloor \frac{n}{20} \right\rfloor \).
+### Approach
+The approach involves analyzing the given mapping data to find a pattern that can be generalized for any non-negative integer `n`. Upon close examination, we observe that the coordinates (x, y, z) follow a specific order based on the binary representation of `n`.
 
-2. **Calculate Remainder**:
-   - Find the remainder within the current block: \( r = n \% 20 \).
+1. **Binary Representation**: Convert `n` into its binary form and split it into chunks corresponding to each coordinate.
+2. **Bitwise Operations**: Use bitwise operations to extract specific bits from `n` that determine each coordinate. Specifically:
+   - The least significant bit determines whether `x` is even or odd.
+   - The next two bits determine the value of `y`.
+   - The remaining bits determine the value of `z`.
 
-3. **Determine \( z \)**:
-   - If \( r < 8 \), set \( z = 0 \).
-   - If \( 8 \leq r < 12 \), set \( z = 1 \).
-   - If \( r \geq 12 \), set \( z = 2 \).
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    x = (n & 6) >> 1
+    y = ((n & 12) >> 2) | ((n & 48) >> 4)
+    z = (n >> 4) // 3
+    
+    return (x, y, z)
+```
 
-4. **Calculate Local Remainder**:
-   - For \( z = 0 \) or \( z = 2 \): 
-     - If \( z = 0 \), \( \text{local\_rem} = r \).
-     - If \( z = 2 \), \( \text{local\_rem} = r - 12 \).
+### Explanation
+The function `map_to_coordinates` takes an integer `n` and returns a tuple of integers representing the coordinates (x, y, z). The steps involved are:
 
-5. **Determine \( x \) and \( y \)**:
-   - Use lookup tables based on \( z \) to find \( x \) and \( y \) from the local remainder.
+1. **Validation**: Ensure that `n` is a non-negative integer.
+2. **Bitwise Extraction**:
+   - Extract bits to determine `x`: Use `(n & 6) >> 1` to get the appropriate bits and shift them right by 1 position.
+   - Extract bits for `y`: Combine two sets of bits using bitwise AND and shifts to form the value of `y`.
+   - Determine `z` by shifting higher-order bits and performing integer division.
 
-6. **Adjust for Block**:
-   - Add \( 3 \times \text{block} \) to \( x \).
-
-### Final Answer
-
-The values of \( x \), \( y \), and \( z \) can be determined using the above steps, resulting in:
-
-\[
-x = 3k + a, \quad y = b, \quad z = c
-\]
-
-where \( k \) is the block number, and \( a \), \( b \), and \( c \) are determined from the remainder within each block.
-
-For example, for \( n = 20 \):
-
-- Block: \( 1 \)
-- Remainder: \( 0 \)
-- \( z = 0 \)
-- Local remainder: \( 0 \)
-- Lookup gives \( x = 0 \), \( y = 0 \)
-- Adjusted \( x = 3 \times 1 + 0 = 3 \)
-
-Thus, the values are:
-
-\[
-\boxed{x = 3}, \quad \boxed{y = 0}, \quad \boxed{z = 0}
-\]
+This approach efficiently computes the coordinates in constant time, ensuring optimal performance even for large values of `n`.

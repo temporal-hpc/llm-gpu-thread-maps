@@ -1,15 +1,23 @@
 ```python
+import math
+
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError
-    c = 0
-    while (c + 3) * (c + 2) * (c + 1) // 6 <= n:
-        c += 1
-    prev_total = (c + 2) * (c + 1) * c // 6 if c else 0
-    offset = n - prev_total
-    b = 0
-    while (b + 1) * (b + 2) // 2 <= offset:
-        b += 1
-    a = offset - b * (b + 1) // 2
-    return (a, b, c)
+    target = 6 * n
+    low, high = 0, 1
+    while (high + 1) * (high + 2) * (high + 3) <= target:
+        high <<= 1
+    while low < high:
+        mid = (low + high) // 2
+        if (mid + 1) * (mid + 2) * (mid + 3) > target:
+            high = mid
+        else:
+            low = mid + 1
+    k = low
+    prev = k * (k + 1) * (k + 2) // 6
+    m = n - prev
+    j = (math.isqrt(1 + 8 * m) - 1) // 2
+    i = m - j * (j + 1) // 2
+    return (i, j, k)
 ```

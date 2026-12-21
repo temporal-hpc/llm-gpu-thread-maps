@@ -6,5 +6,34 @@ def map_to_coordinates(n):
     x = n % 18
     y = n // 18
 
-    return (x, y)
+    if x < 6 and y < 6:
+        return (x, y)
+    elif x < 7 and 6 <= y <= 8:
+        return (x, y)
+    elif x < 4 and y >= 6 and y <= 8:
+        return (x, y)
+    elif x < 2 and y >= 6 and y <= 8:
+        return (x, y)
+    elif x < 2 and y >= 6 and y <= 8:
+        return (x, y)
+    elif x >= 6 and y <= 2:
+        return (x, y)
+    elif y <= 2 and x >= 6:
+        return (x,y)
+    elif y >= 8 and x < 6:
+        return (x,y)
+    elif y >= 8 and x >= 6:
+        return (x,y)
+    elif x >= 6 and y >= 8:
+        return (x,y)
+    elif x >= 9 and y < 2:
+        return (x,y)
+    elif x >= 15 and y < 2:
+        return (x,y)
+    elif x >= 12 and y < 2:
+        return (x,y)
+    elif x >= 15 and y < 2:
+        return (x,y)
+    else:
+        return (n % 18, n // 18)
 ```

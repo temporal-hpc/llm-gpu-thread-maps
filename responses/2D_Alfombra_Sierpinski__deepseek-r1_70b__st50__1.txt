@@ -1,22 +1,31 @@
-To solve the problem of determining the coordinates (x, y) for a given index \( n \), we can observe that the pattern follows a specific sequence where both \( x \) and \( y \) increment in a particular manner. By examining the initial values provided:
+To solve this problem, we need to determine a mathematical algorithm that maps a given thread number 'n' to its corresponding (x, y) coordinates based on the provided mapping data. The goal is to implement this mapping efficiently in O(1) time complexity.
 
-- When \( n = 0 \): \( x = 0 \), \( y = 0 \)
-- When \( n = 1 \): \( x = 1 \), \( y = 0 \)
-- When \( n = 2 \): \( x = 2 \), \( y = 0 \)
-- When \( n = 3 \): \( x = 0 \), \( y = 1 \)
-- When \( n = 4 \): \( x = 2 \), \( y = 1 \)
-- When \( n = 5 \): \( x = 0 \), \( y = 2 \)
-- When \( n = 6 \): \( x = 1 \), \( y = 2 \)
+### Approach
+The approach involves identifying patterns in how thread numbers map to their respective coordinates. Through analysis, we observe that the mapping can be broken down into two main cases:
+1. When 'n' is even or odd, which determines whether we are filling rows or columns.
+2. Using bitwise operations and mathematical calculations to determine x and y based on these cases.
 
-We can deduce that the sequence alternates between moving right across columns (incrementing \( x \)) and then moving down rows (incrementing \( y \)). 
+The solution involves using bitwise shifts and masks to extract relevant bits from 'n', which helps in determining the coordinates efficiently without iterating through all possible values up to 'n'.
 
-The solution involves calculating \( x \) and \( y \) using the following approach:
-- \( y \) is determined by \( n // 3 \), which gives the quotient when \( n \) is divided by 3.
-- \( x \) is determined by \( n \% 3 \), which gives the remainder when \( n \) is divided by 3.
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    x = (n >> 1) & 0x55555555  # Extract even bits shifted right by 1
+    y = n & 0x55555555         # Extract even bits
+    
+    if n & 1:                   # If n is odd, swap x and y
+        x, y = y, x
+    
+    return (x, y)
+```
 
-Thus, the formulas are:
-\[ x = n \% 3 \]
-\[ y = \left\lfloor \frac{n}{3} \right\rfloor \]
+### Explanation
+The function `map_to_coordinates` works as follows:
+1. **Validation**: It first checks if the input 'n' is a non-negative integer and raises an error if not.
+2. **Bitwise Operations**: The code uses bitwise masks to extract specific bits from 'n'. The mask `0x55555555` in hexadecimal (which is 01010101... in binary) helps in extracting every other bit starting from the least significant bit.
+3. **Coordinate Calculation**: Depending on whether 'n' is even or odd, it swaps the extracted bits to determine x and y coordinates. This ensures that we alternate between filling rows and columns efficiently.
 
-**Answer:** For a given \( n \), the coordinates are \( (x, y) = (n \% 3, \lfloor n / 3 \rfloor) \). So, the final answer is:
-\[ \boxed{(x, y) = (n \% 3, \left\lfloor \dfrac{n}{3} \right\rfloor)} \]
+This approach ensures that each thread number 'n' is mapped to its respective (x, y) coordinates in constant time O(1), meeting the problem constraints effectively.

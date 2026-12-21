@@ -1,22 +1,18 @@
+```python
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
-        raise ValueError
+        raise ValueError("n must be a non-negative integer")
+    ox = [0, 0, 1, 0, 0, 1, 2, 2, 3]
+    oy = [0, 1, 1, 2, 3, 3, 2, 3, 3]
+    x = 0
     y = 0
-    cum = 0
-    while True:
-        count = 1 << y.bit_count()
-        if cum + count > n:
-            break
-        cum += count
-        y += 1
-    m = n - cum
-    counter = 0
-    sub = 0
-    while sub <= y:
-        if (sub & y) == sub:
-            if counter == m:
-                return (sub, y)
-            counter += 1
-        sub += 1
-    raise RuntimeError
-
+    digits = []
+    temp = n
+    while temp:
+        digits.append(temp % 9)
+        temp //= 9
+    for d in reversed(digits):
+        x = x * 4 + ox[d]
+        y = y * 4 + oy[d]
+    return (x, y)
+```

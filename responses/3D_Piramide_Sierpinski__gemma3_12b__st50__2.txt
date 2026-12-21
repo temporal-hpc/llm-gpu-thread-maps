@@ -1,11 +1,14 @@
 ```python
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
-        raise ValueError("Input must be a non-negative integer.")
+        raise ValueError("Input 'n' must be a non-negative integer.")
+
+    x = (int(n**0.5) - 1) // 2
+    y = (int(n**0.5) - 1) % 2
+    z = n - (x*x) - (y*y)
     
-    x = n // 10
-    y = (n % 10) // 2
-    z = n % 2
-    
-    return (x, y, z)
+    if z < 0:
+        z = 0
+        
+    return (x, y, int(z**0.5))
 ```

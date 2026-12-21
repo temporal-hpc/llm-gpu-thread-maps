@@ -3,7 +3,11 @@ def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input 'n' must be a non-negative integer")
     
-    col = n % 3
-    row = (n // 3) % 3 + (n // 9) * 3
-    return (col + (n // 27) * 3, row)
+    x = (3 * (n // 3) + (n % 3)) // 3
+    y = (n // 3) % 3
+    
+    width = max(3, ((n + 1) ** (1/2) + 2) // 3 * 3)
+    x = x - ((width * (y // (width // 3))) // 3)
+    
+    return (int(x), int(y))
 ```

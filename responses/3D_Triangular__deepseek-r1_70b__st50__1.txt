@@ -1,13 +1,67 @@
-To solve the problem of finding non-negative integers \(a\) and \(b\) such that \(a + b = n\) and \(a \times b\) is maximized, we can follow these steps:
+To solve this problem, we need to determine the mathematical algorithm that maps a given non-negative integer `n` to specific 3D coordinates `(x, y, z)`. The mapping must be efficient and work for any non-negative integer `n`.
 
-1. **Understand the Problem**: We need to split the integer \(n\) into two parts \(a\) and \(b\) such that their sum equals \(n\), and their product is as large as possible.
+### Approach
+The approach involves two main steps:
+1. **Identify the layer (z)**: Determine which layer the given index `n` falls into. Each layer is defined such that the number of points in each subsequent layer follows a specific pattern.
+2. **Determine coordinates within the layer**: Once the layer is identified, compute the exact `(x, y)` coordinates within that layer.
 
-2. **Mathematical Insight**: The product \(ab\) is maximized when \(a\) and \(b\) are as close to each other as possible. This can be derived from the properties of quadratic functions or by using calculus.
+The key steps are as follows:
+1. **Layer Identification (z)**: Use a binary search to find the largest layer `z` such that the sum of points up to that layer is less than or equal to `n`.
+2. **Coordinate Calculation**: Within the identified layer, use another binary search to determine the specific `(x, y)` coordinates based on the position within the layer.
 
-3. **Solution**:
-   - If \(n\) is even, then both \(a\) and \(b\) should be equal to \(\frac{n}{2}\).
-   - If \(n\) is odd, one part will be \(\frac{n-1}{2}\) and the other \(\frac{n+1}{2}\).
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    if n == 0:
+        return (0, 0, 0)
+    
+    def compute_S(z):
+        return (z + 1) * (z + 2) * (z + 3) // 6
+    
+    low = 0
+    high = 2000000
+    actual_z = 0
+    while low <= high:
+        mid = (low + high) // 2
+        if mid == 0:
+            s_mid_prev = 0
+        else:
+            s_mid_prev = compute_S(mid - 1)
+        if s_mid_prev <= n:
+            actual_z = mid
+            low = mid + 1
+        else:
+            high = mid - 1
+    
+    m = n - (compute_S(actual_z - 1) if actual_z > 0 else 0)
+    
+    def compute_T(y):
+        return (y + 1) * (y + 2) // 2
+    
+    low_y = 0
+    high_y = actual_z
+    best_y = -1
+    while low_y <= high_y:
+        mid_y = (low_y + high_y) // 2
+        if mid_y == 0:
+            t_mid_prev = 0
+        else:
+            t_mid_prev = compute_T(mid_y - 1)
+        if t_mid_prev <= m:
+            best_y = mid_y
+            low_y = mid_y + 1
+        else:
+            high_y = mid_y - 1
+    
+    y = best_y
+    x = m - (y * (y + 1) // 2) if y > 0 else m
+    return (x, y, actual_z)
+```
 
-4. **Conclusion**: The maximum product is achieved by setting \(a = \left\lfloor \frac{n}{2} \right\rfloor\) and \(b = \left\lceil \frac{n}{2} \right\rceil\).
+### Explanation
+1. **Layer Identification**: The function `compute_S(z)` calculates the sum of points up to layer `z`. Using binary search, we determine the largest layer `z` such that the sum of points up to `z-1` is less than or equal to `n`.
+2. **Coordinate Calculation**: Within the identified layer, another helper function `compute_T(y)` computes the number of points up to row `y`. Another binary search determines the specific row `y` and calculates the corresponding column `x`.
 
-**Answer**: The pair of non-negative integers that maximizes the product is \(\boxed{\left( \left\lfloor \frac{n}{2} \right\rfloor, \left\lceil \frac{n}{2} \right\rceil \right)}\).
+This approach efficiently maps any given index `n` to its respective 3D coordinates without iterating through all previous indices, ensuring optimal performance.

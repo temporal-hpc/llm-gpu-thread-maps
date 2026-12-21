@@ -1,11 +1,10 @@
 ```python
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
-        raise ValueError("Input 'n' must be a non-negative integer")
-    z = 0
-    while (z + 1) ** 3 <= n + 1:
-        z += 1
-    n -= sum(i ** 2 for i in range(z))
-    y, x = divmod(n, z)
-    return x, y, z
+        raise ValueError("Input must be a non-negative integer")
+    layer = int((n ** (1/3)) + 0.5)
+    remainder = n - (layer * (layer + 1) * (layer + 2)) // 6
+    row = int(((12 * remainder + 9) ** 0.5 - 3) / 6 + 0.5)
+    col = remainder - ((row * (row + 1) * 3) // 2) - row * layer
+    return (col, row, layer)
 ```

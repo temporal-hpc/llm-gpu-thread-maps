@@ -1,6 +1,9 @@
 // Power trace of the bounding box against the efficient map on the 2D
-// triangular domain. Phases: idle -> bounding box -> idle -> map -> idle,
-// with NVML sampled every 20 ms. Writes power_trace.csv (ms, watts, phase).
+// triangular domain, at the size of bench.cu: side 31,616 = 1,976 blocks of
+// 16 x 16, a complete triangle of 1,976 x 1,977 / 2 = 1,953,276 blocks in the
+// map and 1,976^2 blocks in the bounding box. Phases: idle -> bounding box ->
+// idle -> map -> idle, with NVML sampled every 20 ms. Writes power_trace.csv
+// (ms, watts, phase).
 #include <stdio.h>
 #include <cuda_runtime.h>
 #include <nvml.h>
@@ -8,7 +11,6 @@
 #include <atomic>
 #include <chrono>
 
-#define NUM_POINTS 500000000
 #define TILE_DIM   16
 // Both kernel phases do THE SAME WORK (same number of launches), so the
 // width of each phase in the trace is proportional to the time of one launch.
@@ -80,7 +82,7 @@ int main(){
     char pci[64]; CK(cudaDeviceGetPCIBusId(pci,sizeof(pci),cudaDev));
     NK(nvmlDeviceGetHandleByPciBusId(pci,&dev));
     printf("measuring GPU %s\n", pci);
-    SIDE=(int)sqrt(2.0*NUM_POINTS)+128; NB=(NUM_POINTS+255)/256;
+    SIDE=31616; { int T=SIDE/TILE_DIM; NB=T*(T+1)/2; }
     CK(cudaMalloc(&d_img,(size_t)SIDE*SIDE*sizeof(int)));
     CK(cudaMemset(d_img,0,(size_t)SIDE*SIDE*sizeof(int)));
     out=fopen("power_trace.csv","w"); fprintf(out,"ms,watts,phase\n");

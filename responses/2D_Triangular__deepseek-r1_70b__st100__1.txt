@@ -1,25 +1,38 @@
-To solve this problem, we need to determine the coordinates (x, y) in a grid based on a given index n. The grid is structured such that each layer y starts at a specific index and contains an increasing number of points as y increases. 
+To solve this problem, we need to determine the mathematical relationship between a given thread number `n` and its corresponding coordinates `(x, y)` based on the provided mapping data. The goal is to derive an efficient algorithm that can compute the coordinates in constant time for any non-negative integer `n`.
 
 ### Approach
-1. **Identify Layers**: Each layer y starts at index `T(y) = y*(y+1)/2`, where T(y) is the triangular number for y. This means layer 0 starts at index 0, layer 1 starts at index 1, layer 2 starts at index 3, and so on.
-2. **Determine Layer (y)**: For a given n, determine which layer it falls into by solving the quadratic equation derived from triangular numbers. This is done using the formula `y = int((sqrt(8n + 1) - 1) / 2)`.
-3. **Calculate Position within Layer**: Once the layer y is determined, compute the position x within that layer as `x = n - T(y)`.
+The approach involves analyzing the pattern in which threads are mapped to their respective coordinates. By examining the data, we observe that each thread number `n` corresponds to a coordinate `(x, y)` such that:
+
+1. The coordinates follow a specific layering structure where each layer `y` contains exactly `y + 1` points.
+2. The starting index of each layer `y` can be determined using triangular numbers.
+
+To find the coordinates for a given `n`, we:
+1. Compute the layer `y` such that `n` falls within the bounds defined by the triangular numbers corresponding to `y`.
+2. Calculate the x-coordinate as the difference between `n` and the starting index of layer `y`.
 
 ### Solution Code
 ```python
-import math
-
-def find_point(n):
-    if n < 0:
-        return None  # Assuming n is a non-negative integer
-    y = int((math.sqrt(8 * n + 1) - 1) // 2)
-    x = n - (y * (y + 1)) // 2
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("Invalid input: non-negative integer expected")
+    m = (8 * n + 1) ** 0.5
+    y = int((m - 1) // 2)
+    s_y = y * (y + 1) // 2
+    x = n - s_y
     return (x, y)
 ```
 
 ### Explanation
-1. **Layer Identification**: Each layer y starts at index `T(y)` which is the sum of all integers from 0 to y. This triangular number helps in identifying where each new layer begins.
-2. **Quadratic Solution for Layer**: Using the formula derived from solving the quadratic equation, we efficiently determine the layer y without iterating through possible values, making the solution optimal even for large n.
-3. **Position Calculation**: Once the layer is known, the position within that layer (x) is simply the difference between n and the starting index of the layer.
+1. **Input Validation**: The function first checks if the input `n` is a non-negative integer. If not, it raises a `ValueError`.
 
-This approach ensures that we can quickly and accurately find the coordinates in constant time, O(1), using mathematical properties rather than iterative search.
+2. **Compute Layer `y`**:
+   - Calculate `m` as the square root of `(8 * n + 1)`.
+   - Determine the layer `y` using integer division: `y = int((m - 1) // 2)`.
+
+3. **Calculate Starting Index of Layer `y`**:
+   - Compute `s_y`, which is the starting index of layer `y`, using triangular numbers: `s_y = y * (y + 1) // 2`.
+
+4. **Determine x-coordinate**:
+   - The x-coordinate is found by subtracting the starting index `s_y` from `n`: `x = n - s_y`.
+
+This approach efficiently maps any given thread number `n` to its corresponding coordinates `(x, y)` in constant time, ensuring optimal performance even for large values of `n`.

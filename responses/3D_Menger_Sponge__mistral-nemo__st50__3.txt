@@ -1,7 +1,4 @@
 def map_to_coordinates(n):
-    x = n % 6
-    y = ((n // 6) * 3) % 3
-    z = (n // 18) * 2
-    if n >= 42:
-        raise ValueError("Input exceeds maximum value")
-    return (x, y, z)
+    if n < 0:
+        raise ValueError("Input must be a non-negative integer")
+    return (int((n**3)%6), int((n//6)**2%4), int((n//144))

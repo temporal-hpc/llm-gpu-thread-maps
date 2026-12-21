@@ -1,29 +1,49 @@
-To determine the coordinates (x, y) corresponding to each number n, we observe the following pattern:
+To solve the problem of mapping a given thread number `n` to its corresponding coordinates `(x, y)`, we analyze the provided data to identify patterns that can be generalized into a mathematical formula.
 
-1. The numbers are traversed in rows where even-numbered rows are filled left to right, and odd-numbered rows alternate direction but reset after certain steps.
+### Approach
+Upon examining the data, we observe that each thread number `n` maps to a coordinate pair `(x, y)` following a specific pattern. The key insights are:
 
-2. Each row contains three numbers before moving to the next row.
+1. **Block Structure**: The mapping is divided into blocks of 6 threads each.
+2. **Position within Block**: The position of `n` within its block determines the values of `x` and `y`.
+3. **Coordinate Calculation**:
+   - For positions within the first three indices of a block (`0`, `1`, `2`), `(x, y)` is determined by increasing `x` while keeping `y` at 0.
+   - For positions beyond the third index (`3`, `4`, `5`), the coordinates are derived based on specific offsets for both `x` and `y`.
 
-3. For each group of three consecutive numbers, the first number starts at x=0 and increases by 1 for each subsequent number in that group.
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    block = n // 6
+    remainder = n % 6
+    
+    if remainder <= 2:
+        x = block * 3 + remainder
+        y = 0
+    else:
+        offset = remainder - 3
+        if offset == 0 or offset == 2:
+            x = block * 3
+        elif offset == 1 or offset == 3:
+            x = block * 3 + 1
+        
+        if offset <= 1:
+            y = 1
+        else:
+            y = 2
+    
+    return (x, y)
+```
 
-Applying this pattern:
+### Explanation
+The function `map_to_coordinates(n)` computes the coordinates `(x, y)` for a given thread number `n` using the following steps:
 
-- **n = 0:** (0, 0)
-- **n = 1:** (1, 0)
-- **n = 2:** (2, 0)
+1. **Validation**: Ensures that `n` is a non-negative integer.
+2. **Block Calculation**: Determines which block of 6 threads `n` falls into using integer division.
+3. **Position within Block**: Uses modulo operation to find the position of `n` within its block.
+4. **Coordinate Determination**:
+   - For positions `0`, `1`, and `2`: `x` is computed as a function of the block number and position, while `y` remains 0.
+   - For positions `3`, `4`, and `5`: Adjusts `x` based on specific offsets and determines `y` values accordingly.
 
-Continuing this logic, the coordinates for n up to 23 are as provided in the thought process.
-
-**Final Answer:**
-
-The coordinates corresponding to each number n follow a specific traversal pattern across rows and columns. For example:
-
-- \( n = 0 \rightarrow (x, y) = (0, 0) \)
-- \( n = 1 \rightarrow (1, 0) \)
-- \( n = 2 \rightarrow (2, 0) \)
-- \( n = 3 \rightarrow (0, 1) \)
-- And so on up to \( n = 23 \).
-
-Each step increments x until the end of a row is reached, then y increases and x resets accordingly.
-
-\boxed{(x, y)}
+This approach efficiently maps each thread number to its corresponding coordinates without iterating or searching, ensuring an optimal O(1) time complexity.

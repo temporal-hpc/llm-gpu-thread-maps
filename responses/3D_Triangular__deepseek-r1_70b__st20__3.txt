@@ -1,28 +1,54 @@
-To determine the coordinates \((x, y)\) from a given number \(n\), we can use the following steps:
+The function `map_to_coordinates(n)` computes the 3D coordinates for a given thread ID `n` based on the observed mapping pattern. The algorithm efficiently determines the layer and position within that layer using mathematical formulas and binary search to ensure optimal performance.
 
-1. **Identify the highest power of 2 less than or equal to \(n\):** Let \(z\) be such that \(2^z\) is the largest power of 2 where \(2^z \leq n < 2^{z+1}\). This gives us \(z = \lfloor \log_2(n) \rfloor\).
-
-2. **Calculate \(l\):** Subtract this power from \(n\) to get \(l = n - 2^z\).
-
-3. **Determine coordinates:**
-   - If \(l < 2^{z-1}\), then set \(x = l\) and \(y = 0\).
-   - Otherwise, set \(x = l - 2^{z-1}\) and \(y = 1\).
-
-**Example Calculations:**
-
-- For \(n = 5\):
-  - \(z = 2\) since \(2^2 = 4 \leq 5 < 8 = 2^3\).
-  - \(l = 5 - 4 = 1\).
-  - Since \(1 < 2^{1} = 2\), set \(x = 1\) and \(y = 0\). Thus, coordinates are \((1, 0)\).
-
-- For \(n = 6\):
-  - \(z = 2\), so \(l = 6 - 4 = 2\).
-  - Since \(2 \geq 2^{1} = 2\), set \(x = 2 - 2 = 0\) and \(y = 1\). Thus, coordinates are \((0, 1)\).
-
-**Final Answer:**
-
-The coordinates for a given number \(n\) can be found using the above method. For example, \(n = 5\) results in \((1, 0)\) and \(n = 6\) results in \((0, 1)\). 
-
-\[
-\boxed{(x, y)}
-\]
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    if n == 0:
+        return (0, 0, 0)
+    
+    low = 1
+    high = 2
+    
+    while True:
+        s_high = high * (high + 1) * (high + 2) // 6
+        if s_high > n:
+            break
+        else:
+            low = high
+            high *= 2
+    
+    while low < high:
+        mid = (low + high) // 2
+        s_mid = mid * (mid + 1) * (mid + 2) // 6
+        if s_mid > n:
+            high = mid
+        else:
+            low = mid + 1
+    
+    k = low
+    z_prime = k - 1
+    m = n - (z_prime * (z_prime + 1) * (z_prime + 2) // 6)
+    
+    low_y = 0
+    high_y = z_prime + 1
+    
+    while low_y < high_y:
+        mid = (low_y + high_y) // 2
+        s_mid = (mid + 1) * (2 * z_prime - mid) // 2
+        if s_mid > m:
+            high_y = mid
+        else:
+            low_y = mid + 1
+    
+    y = low_y if low_y <= z_prime else z_prime
+    
+    if y == 0:
+        x = m
+    else:
+        s_prev = (y) * (2 * z_prime - (y - 1)) // 2
+        x = m - s_prev
+    
+    return (x, y, z_prime)
+```

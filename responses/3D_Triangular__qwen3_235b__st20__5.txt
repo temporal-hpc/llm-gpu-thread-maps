@@ -1,0 +1,15 @@
+import math
+def map_to_coordinates(n):
+    if n < 0 or not isinstance(n, int):
+        raise ValueError
+    six_n = 6 * n
+    k0 = int(six_n ** (1/3))
+    if k0 * (k0 + 1) * (k0 + 2) <= six_n:
+        k = k0
+    else:
+        k = k0 - 1
+    m = n - k * (k + 1) * (k + 2) // 6
+    s = 8 * m + 1
+    i_val = (math.isqrt(s) - 1) // 2
+    j_val = m - i_val * (i_val + 1) // 2
+    return (j_val, i_val, k)

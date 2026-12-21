@@ -1,18 +1,18 @@
 ```python
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
-        raise ValueError
+        raise ValueError("n must be a non‑negative integer")
     x = y = z = 0
-    factor = 1
+    k = 0
     while n:
         d = n & 3
         if d == 1:
-            x += factor
+            x |= 1 << k
         elif d == 2:
-            y += factor
+            y |= 1 << k
         elif d == 3:
-            z += factor
+            z |= 1 << k
         n >>= 2
-        factor <<= 1
+        k += 1
     return (x, y, z)
 ```

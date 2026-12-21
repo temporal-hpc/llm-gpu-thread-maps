@@ -2,15 +2,15 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError
-    offsets = [(0,0),(1,0),(2,0),(0,1),(2,1),(0,2),(1,2),(2,2)]
+    dx = (0, 1, 2, 0, 2, 0, 1, 2)
+    dy = (0, 0, 0, 1, 1, 2, 2, 2)
     x = y = 0
     power = 1
     while n:
-        d = n % 8
-        ox, oy = offsets[d]
-        x += ox * power
-        y += oy * power
-        n //= 8
+        d = n & 7
+        x += dx[d] * power
+        y += dy[d] * power
+        n >>= 3
         power *= 3
-    return (x, y)
+    return x, y
 ```

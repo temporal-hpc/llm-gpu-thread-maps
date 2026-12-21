@@ -1,48 +1,29 @@
-To determine the coordinates \((x, y)\) for a given \(n\), we can follow these steps:
+The mapping function can be determined by observing the pattern in how 'n' maps to the coordinates. Each thread ID 'n' is mapped into a 3D grid where each dimension ranges from 0 to 2. The algorithm involves:
 
-1. **Calculate \(z\):**
-   \[
-   z = \left\lfloor \frac{n}{8} \right\rfloor
-   \]
-   
-2. **Determine the position within the layer:**
-   \[
-   k = n \mod 8
-   \]
+1. Calculating 'z' as integer division of 'n' by8.
+2. Determining 'm' as the remainder when 'n' is divided by8.
+3. Depending on whether 'z' is even or odd, compute 'x' and 'y' from 'm'.
 
-3. **Map \(k\) to \((x, y)\) using a predefined lookup table based on observations from layers \(z=0\) and \(z=1\):**
+Here's the Python code implementing this logic:
 
-| \(k\) | \(x\) | \(y\) |
-|------|------|------|
-| 0    | 0    | 0    |
-| 1    | 1    | 0    |
-| 2    | 2    | 0    |
-| 3    | 0    | 1    |
-| 4    | 2    | 1    |
-| 5    | 0    | 2    |
-| 6    | 1    | 2    |
-| 7    | 2    | 2    |
-
-Thus, for any given \(n\), the coordinates \((x, y)\) can be found using this table after determining \(k = n \% 8\).
-
-**Answer:**
-
-For a given integer \(n\), the coordinates \((x, y)\) are determined by:
-
-- Compute \(z = \left\lfloor \frac{n}{8} \right\rfloor\).
-- Find \(k = n \mod 8\).
-- Use the lookup table to get \((x, y)\).
-
-Thus,
-
-- When \(n = 0\), \(k = 0\) → \((x, y) = (0, 0)\).
-- When \(n = 1\), \(k = 1\) → \((x, y) = (1, 0)\).
-- And so on based on the table.
-
-The final coordinates can be expressed as:
-
-\[
-(x, y) = \text{{lookup_table}[k]}
-\]
-
-Where `lookup_table` is defined as above.
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    z = n // 8
+    m = n % 8
+    if z % 2 == 0:
+        if m < 3:
+            x = m
+            y = 0
+        elif m < 5:
+            x = 0 if m == 3 else 2
+            y = 1
+        else:
+            x = m - 5
+            y = 2
+    else:
+        y = (m + 1) // 2
+        x = 0 if m % 2 == 0 else 2
+    return (x, y, z)
+```

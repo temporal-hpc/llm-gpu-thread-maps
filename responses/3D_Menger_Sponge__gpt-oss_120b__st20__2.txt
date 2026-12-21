@@ -2,16 +2,24 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError
-    p, r = divmod(n, 12)
-    base_z = 2 * p
-    if r < 8:
-        z = base_z
-        offset = r
-        seq = [(x, y) for y in range(3) for x in range(3) if not (y == 1 and x == 1)]
-    else:
-        z = base_z + 1
-        offset = r - 8
-        seq = [(x, y) for y in (0, 2) for x in (0, 2)]
-    x, y = seq[offset]
+    def digit_to_coord(d):
+        cnt = -1
+        for z in range(3):
+            for y in range(3):
+                for x in range(3):
+                    if (x == 1) + (y == 1) + (z == 1) <= 1:
+                        cnt += 1
+                        if cnt == d:
+                            return x, y, z
+    x = y = z = 0
+    factor = 1
+    while n:
+        d = n % 20
+        dx, dy, dz = digit_to_coord(d)
+        x += dx * factor
+        y += dy * factor
+        z += dz * factor
+        n //= 20
+        factor *= 3
     return (x, y, z)
 ```

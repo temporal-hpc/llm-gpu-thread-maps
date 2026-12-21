@@ -2,9 +2,14 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError
-    tile, pos = divmod(n, 8)
-    tx, ty = tile % 3, tile // 3
-    xs = (0, 1, 2, 0, 2, 0, 1, 2)
-    ys = (0, 0, 0, 1, 1, 2, 2, 2)
-    return tx * 3 + xs[pos], ty * 3 + ys[pos]
+    offsets = [(0,0),(1,0),(2,0),(0,1),(2,1),(0,2),(1,2),(2,2)]
+    x = y = 0
+    power = 1
+    while n:
+        n, d = divmod(n, 8)
+        dx, dy = offsets[d]
+        x += dx * power
+        y += dy * power
+        power *= 3
+    return (x, y)
 ```

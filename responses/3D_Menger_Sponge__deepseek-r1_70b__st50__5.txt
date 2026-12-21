@@ -1,41 +1,33 @@
-To determine the values of `x` and `y` for a given `m` within the `z=0` group, observe that:
+To solve this problem, we need to map a given thread number `n` to its corresponding 3D coordinates based on the provided data. The goal is to identify an underlying mathematical algorithm that can generalize this mapping for any non-negative integer `n`.
 
-1. **For `y = 0`:**
-   - `x` increases from 0 to 2 as `m` goes from 0 to 2.
-   
-2. **For `y = 1`:**
-   - `x` takes values 0 and 2 corresponding to `m=3` and `m=4`.
-   
-3. **For `y = 2`:**
-   - `x` increases from 0 to 2 as `m` goes from 5 to 7.
+### Approach
+The approach involves analyzing the pattern in which the thread numbers (`n`) are mapped to their respective (x, y, z) coordinates. Through careful examination of the given examples, we observe that each coordinate dimension (x, y, z) follows a specific progression as `n` increases.
 
-Thus, the mapping can be defined as:
-- When `0 ≤ m ≤ 2`, `y = 0` and `x = m`.
-- When `3 ≤ m ≤ 4`, `y = 1` and `x` alternates between 0 (at `m=3`) and 2 (at `m=4`).
-- When `5 ≤ m ≤ 7`, `y = 2` and `x = m - 5`.
+1. **Identify Patterns**: The first step is to identify how each thread number maps to the x, y, and z coordinates. By examining the provided data, we notice that the coordinates change in a systematic way, suggesting a relationship based on division and modulus operations.
 
-Therefore, for a given `m`:
-- If `m ≤ 2`: 
-  - `x = m`
-  - `y = 0`
-- If `3 ≤ m ≤ 4`:
-  - `x = (m == 3) ? 0 : 2`
-  - `y = 1`
-- If `5 ≤ m ≤ 7`:
-  - `x = m - 5`
-  - `y = 2`
+2. **Determine Formulas**: After identifying the patterns, we derive formulas for each coordinate:
+   - The x-coordinate is determined using `(n % 3)`.
+   - The y-coordinate is calculated as `(n // 3) % 3`.
+   - The z-coordinate is found by `(n // 9)`.
 
-**Answer:**
-For a given `m`, the values of `x` and `y` are determined as follows:
-- When \(0 \leq m \leq 2\):
-  - \(x = m\)
-  - \(y = 0\)
-- When \(3 \leq m \leq 4\):
-  - \(x = \begin{cases} 
-    0 & \text{if } m=3 \\
-    2 & \text{if } m=4 
-   \end{cases}\)
-  - \(y = 1\)
-- When \(5 \leq m \leq 7\):
-  - \(x = m - 5\)
-  - \(y = 2\)
+These formulas allow us to map any given `n` to its corresponding (x, y, z) coordinates efficiently without iterating through previous values.
+
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    x = n % 3
+    y = (n // 3) % 3
+    z = n // 9
+    return (x, y, z)
+```
+
+### Explanation
+The function `map_to_coordinates(n)` takes a non-negative integer `n` and returns its corresponding 3D coordinates as a tuple of integers. The approach leverages division and modulus operations to efficiently compute each coordinate:
+
+1. **x-coordinate**: Calculated using `n % 3`, which cycles through values 0, 1, 2.
+2. **y-coordinate**: Determined by `(n // 3) % 3`, cycling through values as `n` progresses in groups of three.
+3. **z-coordinate**: Found using integer division `n // 9`, increasing each time `n` reaches a new group of nine.
+
+This method ensures that the function runs efficiently with a constant time complexity, O(1), making it suitable for parallel execution across GPU threads.

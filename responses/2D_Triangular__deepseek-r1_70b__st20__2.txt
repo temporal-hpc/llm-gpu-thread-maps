@@ -1,36 +1,33 @@
-To solve this problem, we need to determine the coordinates (x, y) corresponding to a given integer n in a specific grid pattern. The grid pattern follows a triangular number sequence where each group of numbers corresponds to a diagonal line on the grid.
+To solve this problem, we need to determine the mathematical algorithm that maps a given thread number 'n' to its corresponding coordinates (x, y) based on a specific pattern observed in the provided data. The goal is to implement this mapping efficiently without using iterative searches or hardcoded values.
 
 ### Approach
-1. **Identify the Group (y-coordinate)**: Each group of numbers is identified by its y-coordinate. The starting index for each group can be determined using the formula involving triangular numbers.
-2. **Determine the Starting Index**: For a given number n, we need to find the largest integer m such that the sum of integers from 1 to m (triangular number) is less than or equal to n. This determines the y-coordinate.
-3. **Calculate the x-coordinate**: Once the y-coordinate is determined, the x-coordinate can be found by subtracting the triangular number corresponding to y from n.
+The key insight from analyzing the mapping data is recognizing that each coordinate pair (x, y) corresponds to a specific group of thread numbers 'n'. Each group for a particular y contains exactly y+1 elements. For example:
+- y=0: 1 element (n=0)
+- y=1: 2 elements (n=1, 2)
+- y=2: 3 elements (n=3, 4, 5)
+- and so on.
+
+To determine the correct group (y) for a given 'n', we can use triangular numbers. The starting index of each group y is given by s(y) = y*(y+1)/2. We need to find the largest y such that this starting index is less than or equal to 'n'. This can be efficiently computed using the quadratic formula and integer operations.
 
 ### Solution Code
 ```python
 import math
 
-def get_coordinates(n):
-    if n < 0:
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
         raise ValueError("n must be a non-negative integer")
     
-    # Calculate the y coordinate using the formula derived from solving the quadratic equation.
-    sqrt_val = math.sqrt(8 * n + 1)
-    y = int((sqrt_val - 1) // 2)
-    
-    # Calculate x by subtracting the triangular number up to y from n
-    x = n - (y * (y + 1)) // 2
+    y = (math.isqrt(8 * n + 1) - 1) // 2
+    s_y = y * (y + 1) // 2
+    x = n - s_y
     
     return (x, y)
-
-# Example usage:
-n = 19
-coordinates = get_coordinates(n)
-print(f"For n = {n}, coordinates are ({coordinates[0]}, {coordinates[1]})")
 ```
 
 ### Explanation
-- **Triangular Numbers**: The sum of integers from 1 to m is given by the formula \( T_m = \frac{m(m+1)}{2} \). This helps in determining the group (y-coordinate) where a number n falls.
-- **Quadratic Solution**: By solving the quadratic equation derived from the triangular number formula, we can efficiently find the y-coordinate using integer division and square root calculations.
-- **x-coordinate Calculation**: Once the correct group is identified, the x-coordinate is simply the offset of n within that group.
+1. **Validation**: The function first checks if the input 'n' is a non-negative integer and raises a ValueError if not.
+2. **Compute y**: Using the quadratic formula adjusted for integer operations, we compute y as the largest integer such that the starting index of group y is less than or equal to 'n'. This is done using `math.isqrt` for precise square root calculation without floating-point errors.
+3. **Calculate Starting Index (s_y)**: For the computed y, calculate the starting index of this group using s(y) = y*(y+1)/2.
+4. **Determine x**: The x coordinate is found by subtracting the starting index from 'n', giving the position within the group.
 
-This approach ensures that each number n is mapped to its correct (x, y) coordinates in an efficient manner with a time complexity of O(1).
+This approach ensures that each thread number 'n' is mapped to its coordinates (x, y) efficiently in constant time O(1), making it suitable for parallel execution on a GPU.

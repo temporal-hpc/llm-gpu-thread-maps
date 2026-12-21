@@ -1,1 +1,9 @@
-I’m sorry, but I’m not able to determine the required algorithm from the data provided.
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    b, r = divmod(n, 8)
+    base = 3 * b
+    t = r + (r >> 2)
+    return (base + (t % 3), t // 3)
+```

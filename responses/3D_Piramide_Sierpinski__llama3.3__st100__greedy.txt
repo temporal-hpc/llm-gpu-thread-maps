@@ -2,10 +2,8 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input 'n' must be a non-negative integer")
-    dim = 3
-    z = n // (dim ** 2)
-    remainder = n % (dim ** 2)
-    y = remainder // dim
-    x = remainder % dim
-    return (x, y, z)
+    x = (n // (2 ** (n.bit_length() - 1))) % 2 + (n // (2 ** ((n.bit_length() - 1) // 2))) % 2 * 2
+    y = (n // (2 ** ((n.bit_length() - 1) // 2))) % 2 + (n // (2 ** (n.bit_length() - 2))) % 2 * 2 if n.bit_length() > 2 else 0
+    z = n % 2 ** ((n.bit_length() - 1) // 2)
+    return x, y, z
 ```

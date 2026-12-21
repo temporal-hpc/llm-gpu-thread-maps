@@ -1,11 +1,16 @@
-0 0 1 2 1 2
-0 2 0 1 2 0
-2 0 1 2 0 1
-0 1 2 0 2 1
-1 0 2 0 2 1
-2 2 0 1 0 2
-Block Verification:
-1 1 1
-1 1 1
-1 1 1
-1 1 1
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non‑negative integer")
+    mapping = ((0, 0), (1, 0), (2, 0), (0, 1), (2, 1), (0, 2), (1, 2), (2, 2))
+    x = y = 0
+    power = 1
+    while n:
+        d = n & 7
+        rx, ry = mapping[d]
+        x += rx * power
+        y += ry * power
+        power *= 3
+        n >>= 3
+    return (x, y)
+```

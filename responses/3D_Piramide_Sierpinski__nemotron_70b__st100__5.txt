@@ -5,29 +5,41 @@ def map_to_coordinates(n):
 
     x, y, z = 0, 0, 0
     s = 1
-    while n >= s:
-        n -= s
+    while n >= (s * (s + 1)) // 2:
+        n -= (s * (s + 1)) // 2
         s += 1
-        if s == 4: 
-            s = 1
-            if z == 0: 
-                y += 1
-            else: 
-                x += 1; z = 0
 
-    offset = (s - 1) // 2
-    if s % 2 == 1:
-        x += n + offset
-        if n < offset: 
-            y -= (offset - n)
-        else: 
-            z += (n - offset)
+    layer_size = (s * (s - 1)) // 2
+    offset = (s * (s - 1) * (s - 2)) // 6
+
+    if n < layer_size:
+        x, y, z = triangle_to_xy(n, s)
     else:
-        x -= (offset - n)
-        if n < offset: 
-            y += (offset - n)
-        else: 
-            z += (n - offset)
+        n -= layer_size
+        z = s - 1
+        if n < s:
+            x, y = s - 1, n
+        elif n < 2 * s - 1:
+            x, y = (s - 1) - (n - (s - 1)), s - 1
+        else:
+            x, y = 0, (3 * s - 4) - (n - (2 * s - 2))
 
     return (x, y, z)
+
+
+def triangle_to_xy(n, size):
+    row_size = 1
+    while n >= (row_size * (row_size + 1)) // 2:
+        n -= (row_size * (row_size + 1)) // 2
+        row_size += 1
+
+    x = row_size - 1
+    y = n
+    if row_size % 3 == 1:  # right-down
+        pass
+    elif row_size % 3 == 2:  # left-down
+        x, y = (row_size - 1) - y, row_size - 1
+    else:  # up-left
+        x, y = 0, (2 * row_size - 3) - (x + y)
+    return (x, y)
 ```

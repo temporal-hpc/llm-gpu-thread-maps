@@ -1,17 +1,20 @@
 ```python
 def map_to_coordinates(n):
-    if not isinstance(n, int) or n < 0:
-        raise ValueError("Input 'n' must be a non-negative integer")
-    row = 0
+    layer = int(((-1 + (1 + 8 * n)**0.5) / 2) ** 0.5)
     while True:
-        max_val_in_row = (row * (row + 1)) // 2 + row
-        if n < max_val_in_row:
+        max_idx = (layer * (layer + 1)) // 2 + layer
+        if max_idx >= n:
             break
-        row += 1
-    idx_in_row = n - ((row * (row - 1)) // 2)
-    col = row
-    while idx_in_row > 0:
-        col -= 1
-        idx_in_row -= 1
-    return (col, row)
+        layer += 1
+    offset = (layer * (layer - 1)) // 2
+    local_n = n - offset
+    local_layer_size = layer + 1
+    x = layer
+    y = local_n
+    while local_n >= local_layer_size - 1:
+        local_n -= local_layer_size - 1
+        local_layer_size -= 1
+        x -= 1
+        y += 1
+    return (x, y)
 ```

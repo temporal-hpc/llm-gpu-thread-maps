@@ -1,22 +1,21 @@
 ```python
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
-        raise ValueError("n must be a non‑negative integer")
-    block_index = n // 20
-    offset_in_block = n % 20
-    x_offset = block_index * 3
-    count = 0
-    for z in range(3):
-        for y in range(3):
-            for x in range(3):
-                if z % 2 == 0:          # even z: all points except the center (1,1)
-                    if x == 1 and y == 1:
-                        continue
-                else:                  # odd z: only corners (x and y are 0 or 2)
-                    if (x & 1) or (y & 1):
-                        continue
-                if count == offset_in_block:
-                    return (x_offset + x, y, z)
-                count += 1
-    raise ValueError("n out of range")
+        raise ValueError("n must be a non-negative integer")
+    block = n // 20
+    r = n % 20
+    if r < 8:
+        idx, z = r, 0
+    elif r < 12:
+        idx, z = r - 8, 1
+    else:
+        idx, z = r - 12, 2
+    even_offsets = ((0, 0), (1, 0), (2, 0), (0, 1), (2, 1), (0, 2), (1, 2), (2, 2))
+    corner_offsets = ((0, 0), (2, 0), (0, 2), (2, 2))
+    if z % 2 == 0:
+        x_offset, y = even_offsets[idx]
+    else:
+        x_offset, y = corner_offsets[idx]
+    x = 3 * block + x_offset
+    return (x, y, z)
 ```

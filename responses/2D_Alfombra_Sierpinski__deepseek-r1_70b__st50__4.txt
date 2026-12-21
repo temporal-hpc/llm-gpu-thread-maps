@@ -1,25 +1,49 @@
-To determine the position (x, y) of the number 5 in the Ulam spiral:
+To solve this problem, we need to determine a mathematical algorithm that maps a non-negative integer `n` to a tuple of coordinates `(x, y)`. The goal is to find an efficient function that works for any `n`, adhering to specific constraints such as O(1) or O(log L) complexity.
 
-1. The Ulam spiral starts at the center (0,0) with n=1.
-2. Moving east, the next numbers are placed to the right: 2 at (1,0), and 3 at (1,1).
-3. Then moving north, 4 is placed at (0,1).
-4. Continuing west, 5 is placed at (-1,1).
+### Approach
+The mapping appears to follow a pattern where the numbers are grouped into cycles. Each cycle consists of 9 numbers and is structured in a way where:
+- The first 3 numbers map to y=0.
+- The next 2 numbers map to y=1.
+- The last 4 numbers map to y=2.
 
-However, upon re-evaluating the correct movement directions:
+Within each cycle, the x-coordinate alternates based on whether `y` is even or odd. For even `y`, x increases normally from left to right, while for odd `y`, x increases in steps of 2. 
 
-- After n=3 at (1,1), we move west to n=4 at (0,1) and then south to n=5 at (0,0), which is already occupied. This suggests a misstep in direction.
+To determine the coordinates:
+1. Calculate the cycle number `m` as `floor(n / 9)`.
+2. Determine the position within the cycle using `n % 9`.
+3. Based on the position and whether `y` is even or odd, compute the x-coordinate.
 
-Correcting this, after n=3 at (1,1):
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    m = n // 9
+    local_n = n % 9
+    
+    if local_n <= 2:
+        y = 0
+        x = local_n + 3 * m
+    elif local_n <= 4:  # 3,4
+        y = 1
+        offset = (local_n - 3) // 2
+        x = 3 * m + 2 * offset if (local_n - 3) % 2 == 0 else 3 * m + 1 + 2 * offset
+    else:  # 5,6,7,8
+        y = 2
+        local_offset = local_n - 5
+        x = m + local_offset
+    
+    return (x, y)
+```
 
-- Move west to n=4 at (0,1).
-- Then move south to n=5 at (-1,1).
+### Explanation
+1. **Input Validation**: The function first checks if `n` is a non-negative integer and raises an error if not.
+2. **Cycle Calculation**: It calculates the cycle number `m` by dividing `n` by 9, as each cycle contains 9 numbers.
+3. **Position within Cycle**: Using `local_n = n % 9`, it determines the position within the current cycle.
+4. **Determine y and x**:
+   - For positions 0-2 (inclusive), `y=0` and `x` is computed as `local_n + 3 * m`.
+   - For positions 3-4, `y=1`. The x-coordinate alternates between even steps based on the position.
+   - For positions 5-8, `y=2` and `x` increments normally within the cycle.
 
-Wait, no. Actually, after reaching n=3 at (1,1), the next step is to continue north but since that's already done, perhaps a different approach.
-
-Upon further consideration, it appears that for n=5, following the correct spiral path leads to the coordinates:
-
-**x = -1, y = 0.**
-
-Thus, the final answer is:
-
-$\boxed{(-1, 0)}$
+This approach efficiently maps each thread number to its corresponding coordinates without iterating or searching, adhering to the required complexity constraints.

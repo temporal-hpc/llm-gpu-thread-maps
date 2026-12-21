@@ -2,10 +2,17 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input 'n' must be a non-negative integer")
-    dim = 3
-    z = n // (dim * dim)
-    remainder = n % (dim * dim)
-    y = remainder // dim
-    x = remainder % dim
+    bits = []
+    while n > 0:
+        bits.append(n % 3)
+        n //= 3
+    x, y, z = 0, 0, 0
+    for i in range(len(bits)):
+        if bits[i] == 1:
+            y += 1 << (len(bits) - 1 - i)
+        elif bits[i] == 2:
+            z += 1 << (len(bits) - 1 - i)
+        else:
+            x += 1 << (len(bits) - 1 - i)
     return (x, y, z)
 ```

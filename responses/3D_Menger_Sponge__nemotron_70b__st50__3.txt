@@ -1,11 +1,18 @@
 ```python
-def map_to_coordinates(n):
+def map_to_coordinates(n: int) -> tuple:
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input 'n' must be a non-negative integer")
 
-    x = (n % 9) % 3 + (n // 9) % 2 * 3
-    y = ((n % 9) // 3) % 3 + (n // 27) % 2 * 3
-    z = (n // 81) % 3 + (n // 243) % 2 * 3
+    z = n // 9
+    remainder = n % 9
+    y = remainder // 3
+    x = remainder % 3
+
+    # Adjust for the pattern observed in the mapping data
+    # where every third set of coordinates increments x by 1, 
+    # then resets, while also incrementing z appropriately
+    x += (z // 3) * 3
+    z %= 3
 
     return (x, y, z)
 ```

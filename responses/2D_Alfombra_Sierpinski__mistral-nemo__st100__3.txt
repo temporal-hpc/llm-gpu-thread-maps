@@ -1,2 +1,2 @@
 def map_to_coordinates(n):
-    return n % 18, n // 18
+    return int(n // 3), n % 3

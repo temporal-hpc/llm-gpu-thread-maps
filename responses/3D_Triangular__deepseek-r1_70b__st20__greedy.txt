@@ -1,59 +1,77 @@
-To solve this problem, we need to determine the triplet (a, b, c) corresponding to a given index n in a sequence where each number appears exactly once. The sequence is constructed such that numbers are grouped by their highest power of 3. Each group k contains numbers with exactly k digits when written in base 3.
+To solve this problem, we need to determine a mathematical algorithm that maps a given non-negative integer `n` to its corresponding 3D coordinates. The mapping must be efficient and work for any non-negative integer `n`.
 
 ### Approach
-1. **Identify the Group (c):** Determine which group the given index n falls into. This is done by finding the smallest c such that the sum of combinations up to c+2 choose 3 exceeds n.
-2. **Calculate the Position within the Group (m):** Once the group c is identified, compute the position m within this group by subtracting the sum of all previous groups from n.
-3. **Determine the Subgroup (b):** Within the identified group, find the subgroup b such that the sum of combinations up to b+1 choose 2 exceeds m.
-4. **Find the Exact Position (a):** Calculate the exact position a within the subgroup by subtracting the sum of all previous subgroups from m.
+The approach involves determining the layer `z` in which the number `n` resides, then finding the exact position within that layer. Here's a detailed breakdown:
+
+1. **Identify the Layer (z):**
+   - Each layer `z` contains points arranged such that their coordinates sum up to a specific value.
+   - The number of points in each layer follows triangular numbers. Specifically, layer `z` contains `(z+1)(z+2)/2` points.
+   - To find the correct layer for `n`, we use binary search to efficiently determine the largest `z` such that the cumulative sum of points up to layer `z` is less than or equal to `n`.
+
+2. **Determine Position within Layer (x, y):**
+   - Once the layer `z` is identified, compute the position `m` within this layer.
+   - Use another binary search to find the largest `k` such that the cumulative sum of points up to `k` within the layer is less than or equal to `m`.
+   - Calculate the exact coordinates `(x, y)` using the position `p = m - T_k`, where `T_k` is the k-th triangular number.
 
 ### Solution Code
 ```python
-def get_triplet(n):
-    def comb3(x):
-        if x < 3:
-            return 0
-        return x * (x - 1) * (x - 2) // 6
-
-    def comb2(x):
-        if x < 2:
-            return 0
-        return x * (x - 1) // 2
-
-    # Handle the case where n is 0 separately
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
     if n == 0:
         return (0, 0, 0)
-
-    # Find c such that comb3(c + 3) > n and comb3(c + 2) <= n
-    c = 0
+    
+    # Binary search to find z where s_z <= n < s_{z+1}
+    low = 0
+    high = 2
+    
     while True:
-        current = comb3(c + 3)
-        if current > n:
+        s_high = high * (high + 1) * (high + 2) // 6
+        if s_high > n:
             break
-        c += 1
-
-    m = n - comb3(c + 2)
-
-    # Find b such that comb2(b + 2) > m and comb2(b + 1) <= m
-    b = 0
-    while True:
-        current_b = comb2(b + 2)
-        if current_b > m:
+        else:
+            high *= 2
+    
+    z = 0
+    while low <= high:
+        mid = (low + high) // 2
+        s_mid = mid * (mid + 1) * (mid + 2) // 6
+        if s_mid == n:
+            z = mid
             break
-        b += 1
-
-    a = m - comb2(b + 1)
-
-    return (a, b, c)
-
-# Example usage:
-n = 5
-print(get_triplet(n))  # Output: (0, 1, 2)
+        elif s_mid < n:
+            low = mid + 1
+        else:
+            high = mid - 1
+    
+    z = high
+    s_z = z * (z + 1) * (z + 2) // 6
+    m = n - s_z
+    
+    # Binary search to find k where T_k <= m < T_{k+1}
+    low_k, high_k = 0, z
+    while low_k <= high_k:
+        mid_k = (low_k + high_k) // 2
+        t_mid = mid_k * (mid_k + 1) // 2
+        if t_mid == m:
+            k = mid_k
+            break
+        elif t_mid < m:
+            low_k = mid_k + 1
+        else:
+            high_k = mid_k - 1
+    
+    k = high_k
+    t_k = k * (k + 1) // 2
+    p = m - t_k
+    
+    return (p, k, z)
 ```
 
 ### Explanation
-- **Group Identification (c):** The function `comb3` calculates the sum of combinations up to a given number. We increment c until this sum exceeds n, ensuring we find the correct group.
-- **Position within Group (m):** After determining the group, we compute m by subtracting the sum of all previous groups from n.
-- **Subgroup Identification (b):** Using `comb2`, we find the subgroup where the sum of combinations up to b+1 choose 2 exceeds m.
-- **Exact Position (a):** Finally, a is calculated by adjusting m for the sum of all previous subgroups.
+- **Layer Identification:** The code uses binary search to efficiently determine the layer `z` where `n` resides. This avoids iterating through all possible layers and ensures an efficient solution.
+- **Position Calculation:** Within each layer, another binary search is used to find the exact position `(x, y)` by leveraging triangular numbers, ensuring that the solution remains efficient even for large values of `n`.
+- **Efficiency:** The approach ensures that both the layer identification and position calculation are done in logarithmic time relative to the input size, making it suitable for very large inputs.
 
-This approach efficiently narrows down the position of n through hierarchical grouping, ensuring each step logically progresses towards the solution.
+This method efficiently maps any non-negative integer `n` to its corresponding 3D coordinates without iterating through all previous indices, ensuring optimal performance.

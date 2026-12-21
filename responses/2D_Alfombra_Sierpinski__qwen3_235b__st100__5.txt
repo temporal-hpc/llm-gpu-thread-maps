@@ -1,0 +1,18 @@
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    x = y = 0
+    power = 1
+    while n:
+        d = n % 8
+        n //= 8
+        if d < 3:
+            ix, iy = d, 0
+        elif d < 5:
+            ix, iy = 2 * (d - 3), 1
+        else:
+            ix, iy = d - 5, 2
+        x += ix * power
+        y += iy * power
+        power *= 3
+    return (x, y)

@@ -1,49 +1,75 @@
-To solve this problem, we need to map a given integer `n` to its corresponding 3D coordinates `(x, y, z)`. The approach involves determining the layer `z` in which `n` resides and then finding the exact position `(x, y)` within that layer.
+To solve this problem, we need to map a given integer `n` to its corresponding 3D coordinates based on a specific pattern observed in the provided data. The goal is to derive an efficient algorithm that works for any non-negative integer `n`.
 
 ### Approach
-1. **Identify the Layer (z-coordinate)**: 
-   - Compute the tetrahedral number for each possible `k` until we find the largest `k` such that the tetrahedral number is less than or equal to `n`. The tetrahedral number is given by \( T(k) = \frac{k(k+1)(k+2)}{6} \).
-   
-2. **Determine Position within Layer (x and y coordinates)**:
-   - Once the layer `z` is determined, compute the position `m` of `n` within that layer as `m = n - T(z)`.
-   - Find the x-coordinate using the formula derived from triangular numbers: \( x = \left\lfloor \frac{\sqrt{8m + 1} - 1}{2} \right\rfloor \).
-   - Compute the y-coordinate as `y = m - (x * (x + 1)) // 2`.
+The approach involves several key steps:
+
+1. **Understanding the Pattern**: By analyzing the given mapping data, we observe that each thread ID `n` corresponds to a 3D coordinate `(x, y, z)`. The coordinates follow a specific pattern where the value of `z` increases as `n` progresses.
+
+2. **Mathematical Formulation**:
+   - Each layer `z` contains points `(x, y)` such that `0 <= x <= y <= z`.
+   - The number of points in each layer follows triangular numbers. Specifically, the number of points for layer `z` is given by the formula `(z+1)(z+2)/2`.
+
+3. **Finding Layer `z`**:
+   - Compute the cumulative sum `S(z)` which represents the total number of points up to and including layer `z`. This helps in determining which layer `n` falls into.
+
+4. **Mapping within Layer**:
+   - Once the correct layer `z` is identified, compute the position `p` within that layer.
+   - Use this position `p` to determine the coordinates `(x, y)` by iterating through possible values of `x` and computing `y` based on the remaining count.
 
 ### Solution Code
 ```python
-import math
-
-def get_coords(n):
-    if n < 0:
-        return None
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
     
-    def tetra(k):
-        return k * (k + 1) * (k + 2) // 6
+    def S(z):
+        return (z + 1) * (z + 2) * (z + 3) // 6
     
-    # Find the appropriate layer z
-    z = 0
-    while True:
-        t = tetra(z)
-        if t > n:
-            z -= 1
+    if n == 0:
+        return (0, 0, 0)
+    
+    # Binary search to find z
+    low = 0
+    high = 1
+    while S(high) < n:
+        high *= 2
+    
+    z_found = -1
+    while low <= high:
+        mid = (low + high) // 2
+        s_mid_prev = S(mid - 1)
+        if s_mid_prev < n <= S(mid):
+            z_found = mid
             break
+        elif n > S(mid):
+            low = mid + 1
         else:
-            z += 1
-    if z < 0:
-        z = 0  # Ensure z is non-negative
+            high = mid - 1
     
-    m = n - tetra(z)
+    z = z_found
+    p = n - S(z - 1) if z >= 0 else 0
     
-    sqrt_val = math.sqrt(8 * m + 1)
-    x = int((sqrt_val - 1) // 2)
+    cumsum = 0
+    x = 0
+    while True:
+        term = z - x + 1
+        next_sum = cumsum + term
+        if next_sum > p:
+            break
+        cumsum += term
+        x += 1
     
-    y = m - (x * (x + 1)) // 2
-    
-    return (x, y, z)
+    y = x + (p - cumsum)
+    return (y, z - x, z)
 ```
 
 ### Explanation
-- **Layer Identification**: The function `tetra(k)` calculates the tetrahedral number for a given `k`. We increment `k` until we exceed `n`, then adjust to find the correct layer `z`.
-- **Position Calculation**: Using the position within the layer `m`, we determine `x` by solving a quadratic equation derived from triangular numbers. The y-coordinate is found by subtracting the sum of integers up to `x` from `m`.
+1. **Validation**: The function first checks if `n` is a non-negative integer and raises an error if not.
 
-This approach efficiently maps an integer `n` to its 3D coordinates, ensuring correct positioning within the identified layer using mathematical properties and efficient search techniques.
+2. **Cumulative Sum Calculation**: The helper function `S(z)` computes the cumulative sum of points up to layer `z`.
+
+3. **Binary Search for Layer `z`**: Using binary search, we efficiently determine which layer `z` the given `n` falls into by comparing against the cumulative sums.
+
+4. **Position within Layer**: Calculate the position `p` within the identified layer and use it to find the exact `(x, y)` coordinates by iterating through possible values of `x` and computing `y`.
+
+This approach ensures that we can map any non-negative integer `n` to its corresponding 3D coordinate efficiently without iteration over all previous indices, making it suitable for parallel execution in a GPU context.

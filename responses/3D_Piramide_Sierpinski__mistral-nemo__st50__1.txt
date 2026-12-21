@@ -1,4 +1,7 @@
 def map_to_coordinates(n):
-  if n < 0:
-    raise ValueError("Input must be a non-negative integer.")
-  return (n // 16, (n % 16) // 4, n % 4)
+    import math
+    return (
+        int(math.floor(math.sqrt(n + 1))),
+        int((n % (math.ceil(math.sqrt(n)))) if n < math.pow(7,3) else ((n - math.pow(7,3)) // (math.pow(64,2)))),
+        int((n % math.ceil(math.sqrt(n))) if n < math.pow(81,2) else ((n - math.pow(81,2)) // (math.pow(7,5))))
+    )

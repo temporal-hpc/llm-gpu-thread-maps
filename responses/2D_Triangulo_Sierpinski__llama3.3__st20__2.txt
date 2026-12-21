@@ -2,10 +2,9 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input 'n' must be a non-negative integer")
-    row = int((2 * n + 1) ** 0.5 - 1) // 2
-    col = n - (row * (row + 1)) // 2
-    if row % 2 == 0:
-        return (col, row)
-    else:
-        return (row, col)
+    layer = int((1 + (1 + 8 * n) ** 0.5) / 2)
+    pos_in_layer = n - ((layer - 1) * layer) // 2
+    x = layer - 1 if pos_in_layer < layer else layer - 1 - (pos_in_layer - layer + 1)
+    y = pos_in_layer if pos_in_layer <= layer else layer - 1
+    return (x, y)
 ```

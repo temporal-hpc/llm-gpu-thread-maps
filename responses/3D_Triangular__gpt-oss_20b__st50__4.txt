@@ -1,26 +1,25 @@
 ```python
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
-        raise ValueError("n must be a non‑negative integer")
-    def tetra(z):
+        raise ValueError("n must be non-negative integer")
+    import math
+    def total(z):
         return (z + 1) * (z + 2) * (z + 3) // 6
-    # find smallest z such that tetra(z) > n
-    low, high = 0, 1
-    while tetra(high) <= n:
-        high <<= 1
-    while low < high:
-        mid = (low + high) // 2
-        if tetra(mid) <= n:
-            low = mid + 1
+    lo = 0
+    hi = 1
+    while total(hi) <= n:
+        hi <<= 1
+    while lo < hi:
+        mid = (lo + hi) >> 1
+        if total(mid) > n:
+            hi = mid
         else:
-            high = mid
-    z = low
-    prev = tetra(z - 1) if z > 0 else 0
-    offset = n - prev
-    # find y such that (y+1)(y+2)/2 > offset
-    y = 0
-    while (y + 1) * (y + 2) // 2 <= offset:
-        y += 1
-    x = offset - y * (y + 1) // 2
+            lo = mid + 1
+    z = lo
+    total_before = total(z - 1) if z > 0 else 0
+    offset = n - total_before
+    p = (-3 + math.isqrt(1 + 8 * offset)) // 2
+    y = p + 1
+    x = offset - ((p + 1) * (p + 2) // 2)
     return (x, y, z)
 ```

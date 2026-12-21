@@ -1,21 +1,41 @@
-To determine the values of \(a\), \(b\), and \(c\) for a given \(n\), observe that each coordinate increments based on a pattern where each digit cycles through values in a specific order. The sequence suggests that each digit increases by 1 after certain intervals, influenced by the other coordinates reaching their maximums.
+To solve this problem, we need to determine a mathematical algorithm that maps a given thread index `n` to its corresponding 3D coordinates (x, y, z). The solution must be efficient and work for any non-negative integer `n`.
 
-**Answer:**
+### Approach
+The approach is based on the observation that each coordinate can be determined by analyzing the binary representation of `n+1`. Specifically, each bit in the binary representation corresponds to whether we add 1 to one of the coordinates. Here's a step-by-step breakdown:
 
-The values of \(a\), \(b\), and \(c\) for any integer \(n\) follow a pattern where each coordinate increments based on cycles of the other two. Specifically:
+1. **Binary Representation**: Convert `n + 1` to its binary form.
+2. **Bit Counting**: For each bit position (starting from the least significant bit), count how many times each bit has been set across all numbers up to `n`.
+3. **Coordinate Calculation**: Each coordinate (x, y, z) is determined by counting the number of times a specific bit position was set in the binary representations of numbers from 0 to `n`.
 
-- \(a = \left\lfloor \frac{n}{4} \right\rfloor + 1\)
-- \(b = \left\lfloor \frac{(n - a) + 3}{4} \right\rfloor\)
-- \(c = (n - a) \% 4\)
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    def count_set_bits_up_to(bit_position):
+        # Number of complete groups
+        complete_groups = (n + 1) // (2 ** (bit_position + 1))
+        remainder = (n + 1) % (2 ** (bit_position + 1))
+        
+        return complete_groups * (2 ** bit_position) + max(0, remainder - (2 ** bit_position))
+    
+    x = count_set_bits_up_to(0)
+    y = count_set_bits_up_to(1)
+    z = count_set_bits_up_to(2)
+    
+    return (x, y, z)
+```
 
-This formula captures the observed pattern in the sequence, allowing you to compute each coordinate based on \(n\).
+### Explanation
+The function `map_to_coordinates(n)` works as follows:
 
-For example:
-- For \(n = 6\), \(a = \left\lfloor \frac{6}{4} \right\rfloor + 1 = 2\), \(b = \left\lfloor \frac{(6 - 2) + 3}{4} \right\rfloor = 1\), and \(c = (6 - 2) \% 4 = 0\). Thus, \((a, b, c) = (2, 1, 0)\).
+1. **Validation**: It first checks if the input `n` is a non-negative integer and raises a `ValueError` if not.
+2. **Helper Function**: The helper function `count_set_bits_up_to(bit_position)` calculates how many times a bit at a given position was set in all numbers from 0 to `n`.
+3. **Coordinate Calculation**:
+   - `x` is determined by counting the number of times the least significant bit (bit 0) was set.
+   - `y` counts the number of times bit 1 was set.
+   - `z` counts the number of times bit 2 was set.
+4. **Return**: The function returns a tuple `(x, y, z)` representing the coordinates.
 
-**Final Answer:**  
-For any integer \(n\), the values of \(a\), \(b\), and \(c\) are determined by:
-\[
-a = \left\lfloor \frac{n}{4} \right\rfloor + 1, \quad b = \left\lfloor \frac{(n - a) + 3}{4} \right\rfloor, \quad c = (n - a) \% 4
-\]
-Thus, the coordinates are \(\boxed{(a, b, c)}\) as calculated using these formulas.
+This approach efficiently computes the coordinates in O(1) time for each coordinate calculation, making the overall complexity O(1).

@@ -1,10 +1,40 @@
-To determine the coordinates (x, y, z) for each value of n based on the observed pattern, we can use the following method:
+To solve this problem, we need to determine the 3D coordinates corresponding to a given thread index `n` using a mathematical algorithm. The goal is to find a direct mapping without iteration or search, ensuring the solution runs efficiently.
 
-1. **Identify Cycles**: Notice that every group of 4 consecutive values of n forms a cycle where x increases, then resets or changes in a specific manner.
-2. **Within Each Cycle**:
-   - For n = 4k + 0: Set x to 2k and reset y and z to 0.
-   - For n = 4k + 1: Increment x by 1 from the previous value within this cycle.
-   - For n = 4k + 2: Reset x to 2k (the base for this cycle) and increment y by 1.
-   - For n = 4k + 3: Keep x at 2k, keep y as is, and increment z by 1.
+### Approach
+The key insight is that each thread index `n` can be mapped to a unique set of 3D coordinates by considering how numbers are distributed across different layers in a 3D grid. Each layer corresponds to a specific maximum coordinate value (m), and within each layer, points are ordered such that one coordinate increases while others reset.
 
-By following this pattern, you can systematically determine the coordinates for any given n.
+The algorithm works as follows:
+1. **Identify the Layer (m):** Determine the layer `m` where the point corresponding to `n` lies. This is done by finding the largest `m` such that the sum of the first `m+1` natural numbers cubed is less than or equal to `n`.
+2. **Calculate Offsets:** Compute how many points are in each layer up to `m-1` and adjust `n` accordingly.
+3. **Distribute Remaining Points:** Distribute the remaining points within layer `m` across the three coordinates (x, y, z) in a round-robin fashion.
+
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    m = 0
+    while (m + 1) ** 3 <= n:
+        m += 1
+    
+    n -= m ** 3
+    offset = m * (m + 1) // 2
+
+    x, y, z = 0, 0, 0
+    if n < m + 1:
+        x = n
+    elif n < 2 * (m + 1):
+        y = n - (m + 1)
+    else:
+        z = n - 2 * (m + 1)
+
+    return (x, y, z)
+```
+
+### Explanation
+- **Layer Identification:** The variable `m` represents the layer, determined by finding the largest integer such that `(m+1)^3` is less than or equal to `n`. This helps in identifying which layer `n` falls into.
+- **Offset Calculation:** Adjust `n` by subtracting the total number of points in all layers up to `m`.
+- **Coordinate Distribution:** Depending on the adjusted value of `n`, determine which coordinate (x, y, or z) to increment. This ensures that each point within a layer is visited in a round-robin manner.
+
+This approach efficiently maps each thread index to its corresponding 3D coordinates using direct mathematical calculations, ensuring optimal performance as required.

@@ -1,13 +1,23 @@
 ```python
-def map_to_coordinates(n):
+def map_to_coordinates(n: int) -> tuple:
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input 'n' must be a non-negative integer")
-    
-    row = int(((4 * n + 1) ** 0.5 - 1) / 2)
-    col_base = (row * (row + 1)) // 2
-    col_offset = n - col_base
-    col = col_offset % (row + 1)
-    if (col_offset // (row + 1)) % 2 == 1:
-        col = row - col
-    return (col, row)
+
+    sqrt_n = int(n ** 0.5)
+    m = (sqrt_n + 1) * (sqrt_n + 1)
+
+    layer_size = (m - 1) // 4
+    layer = n // layer_size
+
+    offset = (layer * layer_size)
+    local_n = n - offset
+
+    side_len = int((local_n ** 0.5) ** 2 == local_n) * sqrt_n + 1
+    x = ((local_n % side_len) if (layer % 2 == 0) else (side_len - 1 - local_n % side_len))
+    y = ((local_n // side_len) if (layer % 2 == 1) else (side_len - 1 - local_n // side_len))
+
+    quadrant_offsets = [(0, 0), (sqrt_n, 0), (0, sqrt_n), (sqrt_n, sqrt_n)]
+    ox, oy = quadrant_offsets[layer % 4]
+
+    return (x + ox, y + oy)
 ```

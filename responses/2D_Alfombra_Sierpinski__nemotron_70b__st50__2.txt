@@ -2,9 +2,11 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input 'n' must be a non-negative integer")
-
-    x = (n // 3) % 3 + (n // 27) * 3
-    y = n % 9 // 3 + (n // 81) * 6
-
+    
+    sqrt_n = int((3 * (n ** 2) + n) ** 0.5)
+    x = n - (sqrt_n ** 2 - sqrt_n) // 2
+    y = sqrt_n if (sqrt_n % 2 == 1 and x < sqrt_n) or (sqrt_n % 2 == 0 and x > sqrt_n) else x
+    x = abs(x - y)
+    
     return (x, y)
 ```

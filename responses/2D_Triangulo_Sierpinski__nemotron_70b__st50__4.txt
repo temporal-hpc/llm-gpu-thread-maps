@@ -3,20 +3,24 @@ def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input 'n' must be a non-negative integer")
     
-    x, y = 0, 0
-    direction = 1
-    steps = 1
-    counter = 0
+    x = int((3 * (n ** 0.5)) ** (2/3)) - 1
+    while True:
+        layer_size = (x + 1) * 4
+        if n < layer_size:
+            break
+        n -= layer_size
+        x += 1
     
-    while counter < n:
-        for _ in range(2):
-            for __ in range(steps):
-                if counter == n:
-                    break
-                counter += 1
-                x += direction
-            direction *= -1
-        steps += 1
+    y = x
+    offset = x * (x + 1) // 2 * 4
+    quadrant = (n - (offset - layer_size)) // (x + 1)
     
-    return (x - (counter - n), y + (counter - n))
+    if quadrant == 0:  # Top-left, incrementing Y
+        return x, y + (n - (offset - layer_size))
+    elif quadrant == 1:  # Right, decrementing X
+        return x - (n - (offset - layer_size) - (x + 1)), y
+    elif quadrant == 2:  # Bottom-right, decrementing Y
+        return x - 1, y - (n - (offset - 3 * (x + 1)))
+    else:  # Left, incrementing X
+        return x + (n - (offset - 2 * layer_size)), 0
 ```

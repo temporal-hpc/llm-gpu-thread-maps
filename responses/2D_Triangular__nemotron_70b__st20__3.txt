@@ -2,20 +2,16 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input 'n' must be a non-negative integer")
-
-    x, y = 0, 0
-    direction = 1
-    steps = 1
-    counter = 0
-
-    while counter < n:
-        for _ in range(2):
-            for __ in range(steps):
-                if counter == n:
-                    return (x, y)
-                counter += 1
-                x += direction
-            direction *= -1
-        steps += 1
-        y += 1
+    
+    row = int((n * 2) ** 0.5)
+    while (row * (row + 1)) // 2 <= n:
+        row += 1
+    row -= 1
+    
+    col = n - (row * (row + 1)) // 2
+    
+    if col >= row:
+        return (col - row, row)
+    else:
+        return (row, col)
 ```

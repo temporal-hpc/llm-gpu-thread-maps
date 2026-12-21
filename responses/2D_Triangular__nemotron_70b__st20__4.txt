@@ -3,11 +3,13 @@ def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input 'n' must be a non-negative integer")
     
-    y = int(((4*n + 1)**0.5 - 1) / 2)
-    x = n - (y*(y+1))//2
+    import math
     
-    while (x > y):
-        x, y = y, x + 1
+    diagonal = int(math.floor((math.sqrt(8*n + 1) - 1)/2))
+    row_sum = (diagonal * (diagonal + 1)) // 2
+    offset = n - row_sum
+    col = offset if diagonal % 2 == 0 else diagonal - offset
+    row = diagonal if diagonal % 2 == 0 else offset
     
-    return (x, y)
+    return (row, col)
 ```

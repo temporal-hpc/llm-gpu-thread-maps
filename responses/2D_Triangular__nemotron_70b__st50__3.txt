@@ -1,19 +1,18 @@
 ```python
-def map_to_coordinates(n):
+def map_to_coordinates(n: int) -> tuple:
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input 'n' must be a non-negative integer")
-    
-    coord_x, coord_y = 0, 0
-    direction = 1
-    
-    for _ in range(n):
-        if (coord_x == coord_y and coord_x >= 0) or (coord_x > 0 and coord_x == -coord_y + (2 * (coord_y // (2 * abs(coord_y)) + 1))):
-            direction *= -1
-        coord_x += direction
-        if coord_x < 0:
-            coord_x, coord_y = 0, coord_x + coord_y + 1
-        elif coord_x > coord_y:
-            coord_x, coord_y = coord_y, coord_x
-    
-    return (coord_x, coord_y)
+
+    layer_size = 1
+    total = 0
+    while total + layer_size <= n:
+        total += layer_size
+        layer_size += 1
+
+    offset = n - total
+    pos_in_layer = (offset % layer_size) if layer_size > 1 else 0
+    y = (layer_size - 1) // 2 if layer_size % 2 == 1 else (layer_size - 1)
+    x = pos_in_layer - (layer_size - 1 if (y & 1) else -(layer_size - 1)) // 2
+
+    return int(x), int(y)
 ```

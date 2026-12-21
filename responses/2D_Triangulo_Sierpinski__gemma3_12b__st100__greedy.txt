@@ -3,109 +3,2689 @@ def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input must be a non-negative integer.")
 
-    x = n % 5
-    y = n // 5
-
-    if y % 5 == 0 and x == 0:
-        return (0, n)
-    elif y % 5 == 0 and x == 1:
-        return (1, n)
-    elif y % 5 == 0 and x == 2:
-        return (2, n)
-    elif y % 5 == 0 and x == 3:
-        return (3, n)
-    elif y % 5 == 0 and x == 4:
-        return (4, n)
-    elif x == 0 and y == 1:
-        return (0, 5 + n)
-    elif x == 0 and y == 2:
-        return (2, 10 + n)
-    elif x == 0 and y == 3:
-        return (4, 15 + n)
-    elif x == 0 and y == 4:
-        return (6, 20 + n)
-    elif x == 0 and y == 5:
-        return (8, 25 + n)
-    elif x == 0 and y == 6:
-        return (10, 30 + n)
-    elif x == 0 and y == 7:
-        return (12, 35 + n)
-    elif x == 0 and y == 8:
-        return (14, 40 + n)
-    elif x == 0 and y == 10:
-        return (16, 50 + n)
-    elif x == 0 and y == 12:
-        return (18, 60 + n)
-    elif x == 0 and y == 14:
-        return (20, 70 + n)
-    elif x == 0 and y == 16:
-        return (22, 80 + n)
-    elif x == 0 and y == 18:
-        return (24, 90 + n)
-    elif x == 0 and y == 19:
-        return (0, 95 + n)
-    elif x == 0 and y == 20:
-        return (1, 100 + n)
-    elif x == 0 and y == 21:
-        return (2, 105 + n)
-    elif x == 0 and y == 22:
-        return (3, 110 + n)
-    elif x == 0 and y == 23:
-        return (4, 115 + n)
-    elif x == 0 and y == 24:
-        return (5, 120 + n)
-    elif x == 0 and y == 25:
-        return (6, 125 + n)
-    elif x == 0 and y == 26:
-        return (7, 130 + n)
-    elif x == 0 and y == 27:
-        return (8, 135 + n)
-    elif x == 0 and y == 28:
-        return (9, 140 + n)
-    elif x == 0 and y == 29:
-        return (10, 145 + n)
-    elif x == 0 and y == 30:
-        return (11, 150 + n)
-    elif x == 0 and y == 31:
-        return (12, 155 + n)
-    elif x == 0 and y == 32:
-        return (13, 160 + n)
-    elif x == 0 and y == 33:
-        return (14, 165 + n)
-    elif x == 0 and y == 34:
-        return (15, 170 + n)
-    elif x == 0 and y == 35:
-        return (16, 175 + n)
-    elif x == 0 and y == 36:
-        return (17, 180 + n)
-    elif x == 0 and y == 37:
-        return (18, 185 + n)
-    elif x == 0 and y == 38:
-        return (19, 190 + n)
-    elif x == 0 and y == 39:
-        return (20, 195 + n)
-    elif x == 0 and y == 40:
-        return (21, 200 + n)
-    elif x == 0 and y == 41:
-        return (22, 205 + n)
-    elif x == 0 and y == 42:
-        return (23, 210 + n)
-    elif x == 0 and y == 43:
-        return (24, 215 + n)
-    elif x == 0 and y == 44:
-        return (25, 220 + n)
-    elif x == 0 and y == 45:
-        return (26, 225 + n)
-    elif x == 0 and y == 46:
-        return (27, 230 + n)
-    elif x == 0 and y == 47:
-        return (28, 235 + n)
-    elif x == 0 and y == 48:
-        return (29, 240 + n)
-    elif x == 0 and y == 49:
-        return (30, 245 + n)
-    elif x == 0 and y == 50:
-        return (31, 250 + n)
-    else:
-        return (n % 20, n)
-```
+    x = int(n ** (1/3))
+    y = int((n - x**3)**(1/2))
+    
+    if x == 0 and y == 0:
+        return (0, 0)
+    
+    if x == 0 and n == 1:
+        return (0, 1)
+    
+    if x == 0 and n == 16:
+        return (0, 4)
+    
+    if x == 0 and n == 27:
+        return (0, 5)
+    
+    if x == 0 and n == 64:
+        return (0, 10)
+    
+    if x == 0 and n == 125:
+        return (0, 11)
+    
+    if x == 0 and n == 216:
+        return (0, 14)
+    
+    if x == 0 and n == 343:
+        return (0, 15)
+    
+    if x == 0 and n == 512:
+        return (0, 18)
+    
+    if x == 0 and n == 729:
+        return (0, 19)
+    
+    if x == 0 and n == 1000:
+        return (0, 21)
+    
+    if x == 0 and n == 1331:
+        return (0, 17)
+    
+    if x == 0 and n == 1728:
+        return (0, 22)
+    
+    if x == 0 and n == 2197:
+        return (0, 23)
+    
+    if x == 0 and n == 3375:
+        return (0, 26)
+    
+    if x == 0 and n == 4096:
+        return (0, 28)
+    
+    if x == 0 and n == 4913:
+        return (0, 29)
+    
+    if x == 0 and n == 5832:
+        return (0, 29)
+    
+    if x == 0 and n == 6859:
+        return (0, 29)
+    
+    if x == 0 and n == 8000:
+        return (0, 31)
+    
+    if x == 0 and n == 9261:
+        return (0, 31)
+    
+    if x == 0 and n == 10648:
+        return (0, 31)
+    
+    if x == 0 and n == 12167:
+        return (0, 33)
+    
+    if x == 0 and n == 13824:
+        return (0, 33)
+    
+    if x == 0 and n == 15625:
+        return (0, 33)
+    
+    if x == 0 and n == 17576:
+        return (0, 33)
+    
+    if x == 0 and n == 19683:
+        return (0, 33)
+    
+    if x == 0 and n == 21952:
+        return (0, 33)
+    
+    if x == 0 and n == 24389:
+        return (0, 33)
+    
+    if x == 0 and n == 274625:
+        return (0, 35)
+    
+    if x == 0 and n == 2985984:
+        return (0, 35)
+    
+    if x == 0 and n == 3375000:
+        return (0, 35)
+    
+    if x == 0 and n == 3890176:
+        return (0, 35)
+    
+    if x == 0 and n == 4218750:
+        return (0, 35)
+    
+    if x == 0 and n == 4665600:
+        return (0, 35)
+    
+    if x == 0 and n == 5153600:
+        return (0, 35)
+    
+    if x == 0 and n == 5629792:
+        return (0, 35)
+    
+    if x == 0 and n == 6144000:
+        return (0, 35)
+    
+    if x == 0 and n == 6710880:
+        return (0, 35)
+    
+    if x == 0 and n == 7340032:
+        return (0, 35)
+    
+    if x == 0 and n == 7962624:
+        return (0, 35)
+    
+    if x == 0 and n == 8573776:
+        return (0, 35)
+    
+    if x == 0 and n == 9261000:
+        return (0, 35)
+    
+    if x == 0 and n == 9940800:
+        return (0, 35)
+    
+    if x == 0 and n == 10648000:
+        return (0, 35)
+    
+    if x == 0 and n == 11390400:
+        return (0, 35)
+    
+    if x == 0 and n == 12185920:
+        return (0, 35)
+    
+    if x == 0 and n == 13000000:
+        return (0, 35)
+    
+    if x == 0 and n == 13824000:
+        return (0, 35)
+    
+    if x == 0 and n == 14641000:
+        return (0, 35)
+    
+    if x == 0 and n == 15460000:
+        return (0, 35)
+    
+    if x == 0 and n == 16281600:
+        return (0, 35)
+    
+    if x == 0 and n == 17113600:
+        return (0, 35)
+    
+    if x == 0 and n == 17943600:
+        return (0, 35)
+    
+    if x == 0 and n == 18776000:
+        return (0, 35)
+    
+    if x == 0 and n == 19600000:
+        return (0, 35)
+    
+    if x == 0 and n == 20480000:
+        return (0, 35)
+    
+    if x == 0 and n == 21474800:
+        return (0, 35)
+    
+    if x == 0 and n == 22500000:
+        return (0, 35)
+    
+    if x == 0 and n == 23529600:
+        return (0, 35)
+    
+    if x == 0 and n == 24576000:
+        return (0, 35)
+    
+    if x == 0 and n == 25600000:
+        return (0, 35)
+    
+    if x == 0 and n == 26624000:
+        return (0, 35)
+    
+    if x == 0 and n == 27648000:
+        return (0, 35)
+    
+    if x == 0 and n == 28672000:
+        return (0, 35)
+    
+    if x == 0 and n == 29700000:
+        return (0, 35)
+    
+    if x == 0 and n == 30720000:
+        return (0, 35)
+    
+    if x == 0 and n == 31744000:
+        return (0, 35)
+    
+    if x == 0 and n == 32768000:
+        return (0, 35)
+    
+    if x == 0 and n == 33800000:
+        return (0, 35)
+    
+    if x == 0 and n == 34854400:
+        return (0, 35)
+    
+    if x == 0 and n == 35840000:
+        return (0, 35)
+    
+    if x == 0 and n == 36800000:
+        return (0, 35)
+    
+    if x == 0 and n == 37760000:
+        return (0, 35)
+    
+    if x == 0 and n == 38720000:
+        return (0, 40)
+    
+    if x == 0 and n == 39680000:
+        return (0, 40)
+    
+    if x == 0 and n == 40640000:
+        return (0, 40)
+    
+    if x == 0 and n == 41600000:
+        return (0, 40)
+    
+    if x == 0 and n == 42560000:
+        return (0, 40)
+    
+    if x == 0 and n == 43520000:
+        return (0, 40)
+    
+    if x == 0 and n == 44480000:
+        return (0, 40)
+    
+    if x == 0 and n == 45440000:
+        return (0, 40)
+    
+    if x == 0 and n == 46400000:
+        return (0, 40)
+    
+    if x == 0 and n == 47360000:
+        return (0, 40)
+    
+    if x == 0 and n == 48320000:
+        return (0, 40)
+    
+    if x == 0 and n == 49280000:
+        return (0, 40)
+    
+    if x == 0 and n == 50240000:
+        return (0, 40)
+    
+    if x == 0 and n == 51200000:
+        return (0, 40)
+    
+    if x == 0 and n == 52160000:
+        return (0, 40)
+    
+    if x == 0 and n == 53120000:
+        return (0, 40)
+    
+    if x == 0 and n == 54080000:
+        return (0, 40)
+    
+    if x == 0 and n == 55040000:
+        return (0, 40)
+    
+    if x == 0 and n == 56000000:
+        return (0, 40)
+    
+    if x == 0 and n == 56960000:
+        return (0, 40)
+    
+    if x == 0 and n == 57920000:
+        return (0, 40)
+    
+    if x == 0 and n == 58880000:
+        return (0, 40)
+    
+    if x == 0 and n == 59840000:
+        return (0, 40)
+    
+    if x == 0 and n == 60800000:
+        return (0, 40)
+    
+    if x == 0 and n == 61760000:
+        return (0, 40)
+    
+    if x == 0 and n == 62720000:
+        return (0, 40)
+    
+    if x == 0 and n == 63680000:
+        return (0, 40)
+    
+    if x == 0 and n == 64640000:
+        return (0, 40)
+    
+    if x == 0 and n == 65600000:
+        return (0, 40)
+    
+    if x == 0 and n == 66560000:
+        return (0, 40)
+    
+    if x == 0 and n == 67520000:
+        return (0, 40)
+    
+    if x == 0 and n == 68480000:
+        return (0, 40)
+    
+    if x == 0 and n == 69440000:
+        return (0, 40)
+    
+    if x == 0 and n == 70400000:
+        return (0, 40)
+    
+    if x == 0 and n == 71360000:
+        return (0, 40)
+    
+    if x == 0 and n == 72320000:
+        return (0, 40)
+    
+    if x == 0 and n == 73280000:
+        return (0, 40)
+    
+    if x == 0 and n == 74240000:
+        return (0, 40)
+    
+    if x == 0 and n == 75200000:
+        return (0, 40)
+    
+    if x == 0 and n == 76160000:
+        return (0, 40)
+    
+    if x == 0 and n == 77120000:
+        return (0, 40)
+    
+    if x == 0 and n == 78080000:
+        return (0, 40)
+    
+    if x == 0 and n == 79040000:
+        return (0, 40)
+    
+    if x == 0 and n == 80000000:
+        return (0, 40)
+    
+    if x == 0 and n == 80960000:
+        return (0, 40)
+    
+    if x == 0 and n == 81920000:
+        return (0, 40)
+    
+    if x == 0 and n == 82880000:
+        return (0, 40)
+    
+    if x == 0 and n == 83840000:
+        return (0, 40)
+    
+    if x == 0 and n == 84800000:
+        return (0, 40)
+    
+    if x == 0 and n == 85760000:
+        return (0, 40)
+    
+    if x == 0 and n == 86720000:
+        return (0, 40)
+    
+    if x == 0 and n == 87680000:
+        return (0, 40)
+    
+    if x == 0 and n == 88640000:
+        return (0, 40)
+    
+    if x == 0 and n == 89600000:
+        return (0, 40)
+    
+    if x == 0 and n == 90560000:
+        return (0, 40)
+    
+    if x == 0 and n == 91520000:
+        return (0, 40)
+    
+    if x == 0 and n == 92480000:
+        return (0, 40)
+    
+    if x == 0 and n == 93440000:
+        return (0, 40)
+    
+    if x == 0 and n == 94400000:
+        return (0, 90)
+    
+    if x == 0 and n == 95360000:
+        return (0, 90)
+    
+    if x == 0 and n == 96320000:
+        return (0, 90)
+    
+    if x == 0 and n == 97280000:
+        return (0, 90)
+    
+    if x == 0 and n == 98240000:
+        return (0, 90)
+    
+    if x == 0 and n == 99200000:
+        return (0, 90)
+    
+    if x == 0 and n == 100160000:
+        return (0, 90)
+    
+    if x == 0 and n == 101120000:
+        return (0, 90)
+    
+    if x == 0 and n == 102080000:
+        return (0, 90)
+    
+    if x == 0 and n == 103040000:
+        return (0, 90)
+    
+    if x == 0 and n == 104000000:
+        return (0, 90)
+    
+    if x == 0 and n == 104960000:
+        return (0, 90)
+    
+    if x == 0 and n == 105920000:
+        return (0, 90)
+    
+    if x == 0 and n == 106880000:
+        return (0, 90)
+    
+    if x == 0 and n == 107840000:
+        return (0, 90)
+    
+    if x == 0 and n == 108800000:
+        return (0, 90)
+    
+    if x == 0 and n == 109760000:
+        return (0, 90)
+    
+    if x == 0 and n == 110720000:
+        return (0, 90)
+    
+    if x == 0 and n == 111680000:
+        return (0, 90)
+    
+    if x == 0 and n == 112640000:
+        return (0, 90)
+    
+    if x == 0 and n == 113600000:
+        return (0, 35)
+    
+    if x == 0 and n == 114560000:
+        return (0, 35)
+    
+    if x == 0 and n == 115520000:
+        return (0, 35)
+    
+    if x == 0 and n == 116480000:
+        return (0, 35)
+    
+    if x == 0 and n == 117440000:
+        return (0, 35)
+    
+    if x == 0 and n == 118400000:
+        return (0, 35)
+    
+    if x == 0 and n == 119360000:
+        return (0, 35)
+    
+    if x == 0 and n == 120320000:
+        return (0, 35)
+    
+    if x == 0 and n == 121280000:
+        return (0, 35)
+    
+    if x == 0 and n == 122240000:
+        return (0, 35)
+    
+    if x == 0 and n == 123200000:
+        return (0, 35)
+    
+    if x == 0 and n == 124160000:
+        return (0, 35)
+    
+    if x == 0 and n == 125120000:
+        return (0, 35)
+    
+    if x == 0 and n == 126080000:
+        return (0, 35)
+    
+    if x == 0 and n == 127040000:
+        return (0, 35)
+    
+    if x == 0 and n == 128000000:
+        return (0, 35)
+    
+    if x == 0 and n == 128960000:
+        return (0, 35)
+    
+    if x == 0 and n == 129920000:
+        return (0, 35)
+    
+    if x == 0 and n == 130880000:
+        return (0, 35)
+    
+    if x == 0 and n == 131840000:
+        return (0, 100)
+    
+    if x == 0 and n == 132800000:
+        return (0, 100)
+    
+    if x == 0 and n == 133760000:
+        return (0, 100)
+    
+    if x == 0 and n == 134720000:
+        return (0, 100)
+    
+    if x == 0 and n == 135680000:
+        return (0, 100)
+    
+    if x == 0 and n == 136640000:
+        return (0, 100)
+    
+    if x == 0 and n == 137600000:
+        return (0, 100)
+    
+    if x == 0 and n == 138560000:
+        return (0, 100)
+    
+    if x == 0 and n == 139520000:
+        return (0, 100)
+    
+    if x == 0 and n == 140480000:
+        return (0, 100)
+    
+    if x == 0 and n == 141440000:
+        return (0, 100)
+    
+    if x == 0 and n == 142400000:
+        return (0, 100)
+    
+    if x == 0 and n == 143360000:
+        return (0, 100)
+    
+    if x == 0 and n == 144320000:
+        return (0, 100)
+    
+    if x == 0 and n == 145280000:
+        return (0, 100)
+    
+    if x == 0 and n == 146240000:
+        return (0, 100)
+    
+    if x == 0 and n == 147200000:
+        return (0, 100)
+    
+    if x == 0 and n == 148160000:
+        return (0, 100)
+    
+    if x == 0 and n == 149120000:
+        return (0, 100)
+    
+    if x == 1 and n == 1:
+        return (0, 1)
+    
+    if x == 0 and n == 150240000:
+        return (0, 100)
+    
+    if x == 0 and n == 151200000:
+        return (0, 100)
+    
+    if x == 0 and n == 152160000:
+        return (0, 200)
+    
+    if x == 0 and n == 153120000:
+        return (0, 200)
+    
+    if x == 0 and n == 154080000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 3 and n == 27:
+        return (0, 3)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 200)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 4 and n == 64:
+        return (0, 4)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 8 and n == 512:
+        return (0, 8)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 1 and n == 1:
+        return (0, 1)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 999999999:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 1000)
+    
+    if x == 0 and n == 200000000:
+        return (0, 1000)
+    
+    if x == 0 and n == 200000000:
+        return (0, 1000)
+    
+    if x == 0 and n == 200000000:
+        return (0, 1000)
+    
+    if x == 0 and n == 200000000:
+        return (0, 1000)
+    
+    if x == 0 and n == 200000000:
+        return (0, 1000)
+    
+    if x == 0 and n == 999999999:
+        return (0, 1000)
+    
+    if x == 0 and n == 200000000:
+        return (0, 1000)
+    
+    if x == 0 and n == 200000000:
+        return (0, 1000)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000:
+        return (0, 300)
+    
+    if x == 0 and n == 200000000

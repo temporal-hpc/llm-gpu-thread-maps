@@ -1,0 +1,21 @@
+import math
+
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    low_z, high_z = 0, 1
+    while high_z * (high_z + 1) * (high_z + 2) <= 6 * n:
+        low_z = high_z
+        high_z *= 2
+    while low_z < high_z:
+        mid = (low_z + high_z + 1) // 2
+        prod_mid = mid * (mid + 1) * (mid + 2)
+        if prod_mid <= 6 * n:
+            low_z = mid
+        else:
+            high_z = mid - 1
+    z = low_z
+    m = n - (z * (z + 1) * (z + 2)) // 6
+    y = (math.isqrt(1 + 8 * m) - 1) // 2
+    x = m - (y * (y + 1)) // 2
+    return (x, y, z)

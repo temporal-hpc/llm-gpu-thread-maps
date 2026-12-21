@@ -1,28 +1,36 @@
-To solve this problem, we need to determine the index of a given cube in a 3x3x3 structure where one specific cube (at coordinates (1, 1, 1)) is missing. The cubes are ordered such that we traverse the structure layer by layer (z-coordinate from 0 to 2), then row by row within each layer (y-coordinate from 0 to 2), and finally column by column within each row (x-coordinate from 0 to 2). 
-
-### Approach
-1. **Natural Index Calculation**: In a full 3x3x3 cube (without any missing cubes), the index of any cube (x, y, z) can be calculated as `9 * z + 3 * y + x`. This formula accounts for:
-   - Each layer (z) containing 9 cubes (3 rows * 3 columns).
-   - Each row (y) within a layer containing 3 cubes.
-   
-2. **Adjustment for Missing Cube**: The cube at (1, 1, 1) is missing. Its natural index in the full cube structure is `9*1 + 3*1 + 1 = 13`. Therefore, any cube with a natural index greater than 13 will have its actual index reduced by 1 because the missing cube shifts all subsequent cubes down by one position.
-
-### Solution Code
-```python
-def get_index(x, y, z):
-    natural_index = 9 * z + 3 * y + x
-    if natural_index > 13:
-        return natural_index - 1
-    else:
-        return natural_index
-```
-
-### Explanation
-1. **Natural Index Calculation**: The expression `9 * z + 3 * y + x` computes the position of the cube in a hypothetical full 3x3x3 structure. Here:
-   - `9 * z` accounts for the 9 cubes in each complete layer (z-level).
-   - `3 * y` accounts for the 3 cubes in each row (y-level) within the current layer.
-   - `x` gives the specific column (x-level) within the current row.
-   
-2. **Adjustment for Missing Cube**: The cube at (1, 1, 1) has a natural index of 13. Since this cube is missing, all cubes that would have appeared after it (i.e., with natural indices greater than 13) are shifted down by one position. Thus, if the computed natural index exceeds 13, we subtract 1 from it to get the correct index in the actual structure with the missing cube.
-
-This approach efficiently computes the index by leveraging simple arithmetic and a conditional check, ensuring optimal performance with constant time complexity O(1). The solution handles all valid input coordinates (x, y, z) within the 3x3x3 structure, excluding the missing cube at (1, 1, 1).
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    digits = []
+    n_val = n
+    while n_val:
+        n_val, r = divmod(n_val, 20)
+        digits.append(r)
+    x = y = z = 0
+    for d in reversed(digits):
+        if d < 8:
+            z_d = 0
+            d1 = d
+        elif d < 12:
+            z_d = 1
+            d1 = d - 8
+        else:
+            z_d = 2
+            d1 = d - 12
+        if z_d == 1:
+            y_d = 0 if d1 < 2 else 2
+            x_d = 0 if (d1 % 2 == 0) else 2
+        else:
+            if d1 < 3:
+                y_d = 0
+                x_d = d1
+            elif d1 < 5:
+                y_d = 1
+                x_d = 0 if d1 == 3 else 2
+            else:
+                y_d = 2
+                x_d = d1 - 5
+        x = 3 * x + x_d
+        y = 3 * y + y_d
+        z = 3 * z + z_d
+    return (x, y, z)

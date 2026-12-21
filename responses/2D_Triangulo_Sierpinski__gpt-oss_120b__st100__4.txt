@@ -1,23 +1,46 @@
 ```python
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
-        raise ValueError
-    total = 0
-    y = 0
-    while True:
-        cnt = 1 << bin(y).count('1')
-        if total + cnt > n:
-            offset = n - total
-            x = 0
-            bit_index = 0
-            temp = y
-            while temp:
-                lowbit = temp & -temp
-                if (offset >> bit_index) & 1:
-                    x |= lowbit
-                bit_index += 1
-                temp -= lowbit
-            return (x, y)
-        total += cnt
-        y += 1
+        raise ValueError("n must be a non‑negative integer")
+    # Determine y by finding the smallest integer such that the cumulative count of
+    # sub‑mask pairs up to y exceeds n.
+    # The number of pairs for a given y is 2**popcount(y).
+    # Use binary search on y.
+    def count_up_to(y):
+        # sum_{k=0}^{y} 2^{popcount(k)}
+        # Compute using DP over bits.
+        bits = y.bit_length()
+        total = 0
+        ones = 0
+        for i in reversed(range(bits)):
+            if (y >> i) & 1:
+                # If this bit is 0, all lower bits can vary freely.
+                total += (1 << (bits - i - 1)) * (1 << ones)
+                ones += 1
+        total += 1 << ones  # include y itself
+        return total
+
+    low, high = 0, n
+    while low < high:
+        mid = (low + high) // 2
+        if count_up_to(mid) > n:
+            high = mid
+        else:
+            low = mid + 1
+    y = low
+    # Number of pairs before this y
+    prev = count_up_to(y - 1) if y else 0
+    idx = n - prev  # index among sub‑masks of y
+    # Enumerate sub‑masks of y in increasing order without iteration:
+    # Use combinatorial unranking of subsets of the set bits of y.
+    bits = [i for i in range(y.bit_length()) if (y >> i) & 1]
+    x = 0
+    r = idx
+    for i, b in enumerate(bits):
+        remaining = len(bits) - i - 1
+        cnt = 1 << remaining
+        if r >= cnt:
+            x |= 1 << b
+            r -= cnt
+    return (x, y)
 ```

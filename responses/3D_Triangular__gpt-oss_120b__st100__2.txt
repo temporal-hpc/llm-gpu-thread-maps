@@ -2,14 +2,29 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError
-    c = 0
-    while (c + 3) * (c + 2) * (c + 1) // 6 <= n:
-        c += 1
-    prev = (c + 2) * (c + 1) * c // 6 if c else 0
-    offset = n - prev
-    b = 0
-    while (b + 1) * (b + 2) // 2 <= offset:
-        b += 1
-    a = offset - b * (b + 1) // 2
-    return (a, b, c)
+    def cnt(z):
+        return (z + 3) * (z + 2) * (z + 1) // 6
+    lo, hi = 0, 1
+    while cnt(hi) <= n:
+        hi <<= 1
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if cnt(mid) <= n:
+            lo = mid + 1
+        else:
+            hi = mid
+    z = lo
+    prev_z = (z + 2) * (z + 1) * z // 6
+    offset = n - prev_z
+    lo, hi = 0, z
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if (mid + 1) * (mid + 2) // 2 <= offset:
+            lo = mid + 1
+        else:
+            hi = mid
+    y = lo
+    prev_y = y * (y + 1) // 2
+    x = offset - prev_y
+    return (x, y, z)
 ```

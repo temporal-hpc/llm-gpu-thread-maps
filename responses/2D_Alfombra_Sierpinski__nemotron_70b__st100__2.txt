@@ -1,14 +1,17 @@
 ```python
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
-        raise ValueError("Input 'n' must be a non-negative integer")
+        raise ValueError("Input must be a non-negative integer")
     
-    row = int((n * 2 - (1 + 8 * n ** 2) ** 0.5) / 2)
-    col = n - row * (row + 1) // 2
+    x = (n // 3 + (n % 3 == 0)) * ((n // 3) % 2 == 0) - (n // 3 + (n % 3 == 0)) * ((n // 3) % 2 == 1)
+    y = n % 3
     
-    while col > row:
-        col, row = row, col
-        row += 1
+    block_size = 9
+    block_x = (n // block_size) % 2 == 0
+    block_y = (n // block_size) >= 2 and (n // (block_size*2)) % 2 == 0
     
-    return (col, row)
+    x += block_size * ((n // block_size) % (block_size*2) // block_size) * (1 if block_x else -1)
+    y += block_size * (((n // block_size) >= 2 and (n // (block_size*2))) if block_y else 0)
+    
+    return int(x), int(y)
 ```

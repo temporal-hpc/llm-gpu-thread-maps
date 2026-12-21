@@ -1,6 +1,8 @@
 def map_to_coordinates(n):
-  if n < 0:
-    raise ValueError("Input must be a non-negative integer")
-  row = int(n / 8)
-  col = n % 8
-  return (row, col)
+  import math
+  x = int(math.sqrt(n))
+  if n - x*x <= x:
+    y = n - x*x
+  else:
+    y = 2*n - x*x + x
+  return (x, y)

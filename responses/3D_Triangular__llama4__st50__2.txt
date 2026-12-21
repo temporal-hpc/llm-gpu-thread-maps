@@ -2,8 +2,24 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input 'n' must be a non-negative integer.")
-    x = n // 5
-    y = (n % 5) // 5
-    z = n % 5
+    
+    x = n // 6
+    y = (n // 1) % 6
+    z = (n // 1) % 6
+    
+    # find the layer
+    layer = 0
+    while (layer + 1) * (layer + 1) * (layer + 1) <= n:
+        layer += 1
+    
+    # find local coordinates within the layer
+    local_n = n - (layer * layer * layer)
+    
+    # convert to x, y, z coordinates within the layer
+    x = local_n // (layer * layer)
+    y = (local_n // layer) % layer
+    z = local_n % layer
+    
+    # adjust for layer and return
     return (x, y, z)
 ```

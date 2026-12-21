@@ -1,10 +1,18 @@
+The function `map_to_coordinates(n)` calculates the (x, y) coordinates for a given thread number 'n' based on a mathematical algorithm derived from analyzing the provided mapping data. The approach efficiently determines the coordinates using integer arithmetic and avoids iteration or recursion by leveraging properties of triangular numbers.
+
 ```python
 import math
 
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
-        raise ValueError
-    k = (math.sqrt(8 * n + 1) - 1) // 2
-    pos = n - (k * (k + 1)) // 2
-    return (pos, k)
+        raise ValueError("n must be a non-negative integer")
+    
+    sqrt_val = math.isqrt(8 * n + 1)
+    y = (sqrt_val - 1) // 2
+    
+    while (y + 1) * (y + 2) // 2 <= n:
+        y += 1
+    
+    x = n - (y * (y + 1)) // 2
+    return (x, y)
 ```

@@ -1,14 +1,10 @@
 ```python
-def map_to_coordinates(n):
+def map_to_coordinates(n: int) -> tuple:
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input 'n' must be a non-negative integer")
-    
-    row = int(((4*n + 1)**0.5 - 1) / 2)
-    col = n - (row*(row+1))//2
-    
-    while ((row+col) % 2 != 0):
-        row += 1
-        col -= 1
-    
-    return (min(row, col), max(row, col))
+
+    k = int((pow(4*n + 1, 0.5) - 1) / 2)
+    u = n - (k*(k+1))//2
+    x, y = divmod(u, k+1) if k % 2 == 0 else divmod(k-u, k+1)
+    return (x + (k // 2), y + k)
 ```

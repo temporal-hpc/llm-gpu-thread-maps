@@ -1,54 +1,30 @@
-To determine the coordinates (x, y, z) for a given thread number `n`, observe the following:
+To solve this problem, we need to determine a mathematical algorithm that maps a given thread index `n` to its corresponding 3D coordinates (x, y, z) efficiently. The challenge is to derive a formula that works for any non-negative integer `n` without using iterative searches or hardcoded values.
 
-1. **Identify the Pattern**:
-   - For each increment in `n`, either `x` or `y` increments, and sometimes they reset.
-   - Notice that every 4 threads, the pattern repeats with an increment in `z`.
+### Approach
+The key insight lies in recognizing the pattern in how the thread indices map to their respective coordinates. By analyzing the provided data, we can observe that each thread index `n` can be decomposed into three components: x, y, and z. These components are determined by specific bitwise operations on `n`.
 
-2. **Formulate the Rules**:
-   - **x**: Increments by 1 for even `n`, resets when reaching 3.
-   - **y**: Increments by 1 for odd `n`, resets when reaching 3.
-   - **z**: Increments every 4 threads.
+1. **Determine z**: The z-coordinate is derived from the higher bits of `n`. Specifically, `z = n // 9`, which groups every 9 threads together.
+2. **Remainder within z group (m)**: For each z group, compute the remainder `m = n % 9`.
+3. **Determine y**: The y-coordinate is determined by dividing `m` by 3, i.e., `y = m // 3`.
+4. **Determine x**: The x-coordinate is derived from the remainder when `m` is divided by 3. Using bitwise operations and properties of even and odd numbers, we can determine x based on whether the remainder is even or odd.
 
-3. **Calculate Coordinates**:
-   - Compute `x` and `y` based on their respective rules.
-   - Determine `z` by integer division of `n` by 4.
+### Solution Code
+```python
+def map_to_coordinates(n):
+    z = n // 9
+    m = n % 9
+    y = m // 3
+    rem = m % 3
+    if rem % 2 == 0:
+        x = (rem >> 1) << 1
+    else:
+        x = ((rem - 1) >> 1) << 1 | 1
+    return (x, y, z)
+```
 
----
+### Explanation
+- **z-coordinate**: By dividing `n` by 9, we group every 9 threads together. Each group corresponds to a new layer in the z dimension.
+- **y-coordinate**: Within each z group, dividing the remainder `m` by 3 gives us the y-coordinate, which increments as we move through groups of 3 within the z layer.
+- **x-coordinate**: The x-coordinate is determined based on whether the remainder (after determining y) is even or odd. This is done using bitwise operations to ensure efficiency and correctness.
 
-**Step-by-Step Explanation and Answer:**
-
-Given a thread number `n`, the coordinates (x, y, z) can be determined as follows:
-
-1. **Determine x**:
-   - For even values of `n`, increment `x` by 1.
-   - If `x` reaches 3, reset it to 0.
-
-2. **Determine y**:
-   - For odd values of `n`, increment `y` by 1.
-   - If `y` reaches 3, reset it to 0.
-
-3. **Determine z**:
-   - Increment `z` every 4 threads (i.e., for each group of 4 consecutive thread numbers).
-
-By applying these rules, you can compute the exact coordinates for any given thread number `n`.
-
----
-
-**Final Answer:**
-
-To find the coordinates (x, y, z) for a thread number `n`, use the following method:
-
-1. **Calculate x**:
-   - If `n` is even, \( x = (x_{previous} + 1) \mod 3 \).
-   - If `x` reaches 3, reset to 0.
-
-2. **Calculate y**:
-   - If `n` is odd, \( y = (y_{previous} + 1) \mod 3 \).
-   - If `y` reaches 3, reset to 0.
-
-3. **Calculate z**:
-   - \( z = \left\lfloor \frac{n}{4} \right\rfloor \).
-
----
-
-This structured approach ensures that each coordinate is updated correctly based on the thread number's properties.
+This approach ensures that each thread index `n` is mapped to its respective 3D coordinates efficiently, adhering to the constraints of O(1) complexity for dense domains and O(log L) for fractal domains.

@@ -1,9 +1,12 @@
 ```python
+import math
+
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input must be a non-negative integer.")
 
-    row = n // (int((n**0.5) + 1))
-    col = n % (int((n**0.5) + 1))
-    return (col, row)
+    side = int(math.sqrt(n))
+    x = n % (side + 1)
+    y = n // (side + 1)
+    return (x, y)
 ```

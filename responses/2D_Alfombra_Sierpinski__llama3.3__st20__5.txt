@@ -2,7 +2,12 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input 'n' must be a non-negative integer")
-    row = (n // 3)
-    col = (n % 3)
-    return (col, row)
+    width = int((3 * (1 + 8 * n)**0.5 - 1) / 2)
+    height = n // ((width + 1) // 2)
+    x = n % ((width + 1) // 2) * 2
+    if width % 2 == 0:
+        y = (height + 1 if n % 2 != 0 else height)
+    else:
+        y = height
+    return (x, y)
 ```

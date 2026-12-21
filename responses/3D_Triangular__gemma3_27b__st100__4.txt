@@ -2,14 +2,20 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input must be a non-negative integer.")
-
-    size = int(n**(1/3)) + 1
     
-    z = n // (size * size)
+    z = 0
+    while (z + 1)**3 <= n:
+        z += 1
     
-    y = (n % (size * size)) // size
+    n_offset = z**3
     
-    x = (n % (size * size)) % size
-
-    return (x, y, z)
+    offset_n = n - n_offset
+    
+    x = offset_n // (z * z)
+    
+    y = (offset_n % (z * z)) // z
+    
+    z_coord = (offset_n % (z * z)) % z
+    
+    return (x, y, z_coord)
 ```

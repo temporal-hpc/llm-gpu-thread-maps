@@ -4,21 +4,16 @@ import math
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError
-    def total(z):
-        return (z + 1) * (z + 2) * (z + 3) // 6
-    low, high = 0, 1
-    while total(high) <= n:
-        high <<= 1
-    while low < high:
-        mid = (low + high) // 2
-        if total(mid) > n:
-            high = mid
-        else:
-            low = mid + 1
-    z = low
-    prev = total(z - 1) if z else 0
-    offset = n - prev
-    y = (math.isqrt(8 * offset + 1) - 1) // 2
-    x = offset - y * (y + 1) // 2
-    return (x, y, z)
+    if n == 0:
+        return (0, 0, 0)
+    k = int((6 * n) ** (1 / 3))
+    while (k + 1) * (k + 2) * (k + 3) // 6 <= n:
+        k += 1
+    while k > 0 and k * (k + 1) * (k + 2) // 6 > n:
+        k -= 1
+    prev = k * (k + 1) * (k + 2) // 6
+    m = n - prev
+    y = (math.isqrt(8 * m + 1) - 1) // 2
+    x = m - y * (y + 1) // 2
+    return (x, y, k)
 ```

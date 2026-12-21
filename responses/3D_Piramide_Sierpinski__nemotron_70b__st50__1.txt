@@ -1,32 +1,45 @@
 ```python
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
-        raise ValueError("Input 'n' must be a non-negative integer.")
-
-    def cantor_pairing(x, y):
-        return ((x + y) * (x + y + 1)) // 2 + y
-
+        raise ValueError("Input 'n' must be a non-negative integer")
+    
+    x = 0
+    y = 0
     z = 0
-    while True:
-        max_cantor = ((z + n) * (z + n + 1)) // 2 + n
-        if max_cantor >= n:
-            break
-        n -= max_cantor - (((z * (z + 1)) // 2) + z)
-        z += 1
-
-    x, y = 0, 0
-    while True:
-        cantor = ((x + y) * (x + y + 1)) // 2 + y
-        if cantor == n:
-            break
-        elif cantor > n:
-            y -= 1
-            x += 1
+    
+    s = int((3 * (n ** (2))) ** (1/2))
+    while (s * (s + 1) * (s + 2)) // 6 <= n:
+        if ((s + 1) * (s + 2) * (s + 3)) // 6 - 1 < n:
+            s += 1
         else:
-            n -= cantor
-            y += 1
-        if x + y >= z:
-            x, y = 0, z - 1
-
+            break
+    
+    m = ((s * (s + 1) * (s + 2)) // 6) - 1
+    diff = n - m
+    
+    layer_size = s // 3
+    if s % 3 == 1:
+        layer_sizes = [layer_size, layer_size, layer_size + 1]
+    elif s % 3 == 2:
+        layer_sizes = [layer_size + 1, layer_size + 1, layer_size + 1]
+    else:
+        layer_sizes = [layer_size, layer_size, layer_size]
+    
+    if diff < layer_sizes[0]:
+        x = diff
+    elif diff < layer_sizes[0] + layer_sizes[1]:
+        y = diff - layer_sizes[0]
+    else:
+        z = diff - sum(layer_sizes[:2])
+        
+    while s > 0:
+        if (x >= y) and (x >= z):
+            x -= s
+        elif (y >= x) and (y >= z):
+            y -= s
+        else:
+            z -= s
+        s -= 3
+    
     return (x, y, z)
 ```

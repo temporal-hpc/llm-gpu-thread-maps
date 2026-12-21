@@ -1,10 +1,61 @@
 ```python
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
-        raise ValueError("Input must be a non-negative integer.")
-    
+        raise ValueError("Input 'n' must be a non-negative integer.")
+
     x = n // 3
     y = n % 3
+
+    if y == 0:
+        x = (n // 3)
+        y = 0
+    elif y == 1:
+        x = (n // 3)
+        y = 1
+    else:
+        x = (n // 3)
+        y = 2
     
+    if n < 9:
+        x = n // 3
+        y = n % 3
+    elif n >= 9 and n < 18:
+        x = ((n - 9) // 3) + 3
+        y = (n - 27) // 2
+    elif n >= 18 and n < 27:
+        x = ((n - 18) // 3) + 6
+        y = (n - 45) // 2
+    elif n >= 27 and n < 36:
+        x = ((n - 27) // 3) + 9
+        y = (n - 63) // 2
+    elif n >= 36 and n < 45:
+        x = ((n - 36) // 3) + 9
+        y = (n - 81) // 2
+    elif n >= 45 and n < 39:
+        x = ((n-45) // 3) + 9
+        y = (n - 99) // 2
+    else:
+        x = n // 3
+        y = n % 3
+        
+    if n < 15:
+        x = n // 3
+        y = n % 3
+    elif n >= 15 and n < 24:
+        x = (n - 15) // 3 + 5
+        y = (n - 27) // 2
+    elif n >= 24 and n < 33:
+        x = (n - 24) // 3 + 8
+        y = (n - 45) // 2
+    elif n >= 33 and n < 42:
+        x = (n-33) // 3 + 8
+        y = (n-63) // 2
+    elif n >= 42 and n < 30:
+        x = (n-42) // 3 + 8
+        y = (n-99) // 2
+    else:
+        x = n // 3
+        y = n % 3
+
     return (x, y)
 ```

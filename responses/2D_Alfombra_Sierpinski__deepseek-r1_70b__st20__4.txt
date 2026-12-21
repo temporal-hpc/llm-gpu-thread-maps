@@ -1,1 +1,13 @@
-For \( n = 17 \), the corresponding point is \((\boxed{7}, \boxed{0})\).
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    k = n // 8
+    m = n % 8
+    
+    y = 0 if m < 3 else 1 if m < 5 else 2
+    x = m if m < 3 else 2 * ((m - 3) % 2) if m < 5 else (m - 5)
+    
+    return (3 * k + x, y)
+```

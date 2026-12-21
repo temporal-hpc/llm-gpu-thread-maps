@@ -1,36 +1,37 @@
-To determine the values of \( x \) and \( y \) based on the given integer \( n \), we can use the following approach:
+To solve this problem, we need to determine the mathematical algorithm that maps a thread number `n` to its corresponding coordinates `(x, y)` based on the provided mapping data. The goal is to implement this mapping efficiently in Python.
 
-1. **Determine Group (\( y \))**:
-   - The group number \( y \) is determined by the highest power of 2 that fits into \( (n + 1) \). Specifically, \( y = \lfloor \log_2(n + 1) \rfloor \).
+### Approach
+Upon analyzing the given mapping data, it becomes evident that the coordinates follow a specific pattern where each diagonal or layer starts at `(0, k)` and moves up-right until reaching `(k, k)`, after which the next layer starts at `(0, k+1)`. Each layer `k` consists of points starting from `(0, k)` and moving diagonally to `(k, k)`.
 
-2. **Determine Position (\( x \))**:
-   - Within each group, the position \( x \) is calculated by subtracting the highest power of 2 less than or equal to \( (n + 1) \) from \( n \), and then taking half of that value.
+The approach involves:
+1. Determining the maximum coordinate value (either x or y) for a given layer.
+2. Calculating the starting index of each layer based on triangular numbers.
+3. Finding the position within the current layer to determine the exact coordinates `(x, y)`.
 
-Mathematically, this can be expressed as:
-\[
-x = \frac{(n + 1 - 2^y)}{2}
-\]
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    k = 0
+    while True:
+        start = k * (k + 1) // 2 - 1
+        end = (k + 1) * (k + 2) // 2 - 1
+        if n < end:
+            break
+        k += 1
+    
+    offset = n - start
+    x = k - abs(offset - k)
+    y = k + abs(offset - k)
+    
+    return (x, y)
+```
 
-**Example Calculations**:
+### Explanation
+1. **Layer Identification**: The function first identifies the layer `k` in which the given thread number `n` falls. This is done by iteratively calculating the start and end indices of each layer using triangular numbers.
+2. **Offset Calculation**: Once the correct layer is identified, the offset within that layer is computed to determine how far `n` is from the start of the layer.
+3. **Coordinate Calculation**: Using the offset, the coordinates `(x, y)` are calculated by moving diagonally from the starting point `(0, k)` towards `(k, k)`.
 
-- For \( n = 5 \):
-  - Calculate \( y = \lfloor \log_2(6) \rfloor = 2 \)
-  - Then, \( x = \frac{(6 - 4)}{2} = 1 \)
-
-Thus, the coordinates for \( n = 5 \) are \( (x, y) = (1, 2) \).
-
----
-
-**Final Answer**
-The values of \( x \) and \( y \) corresponding to \( n \) can be found using:
-\[
-y = \lfloor \log_2(n + 1) \rfloor
-\]
-\[
-x = \frac{(n + 1 - 2^y)}{2}
-\]
-
-For example, when \( n = 5 \):
-\[
-(x, y) = \boxed{(1, 2)}
-\]
+This approach ensures that each thread number `n` is mapped to its corresponding coordinates efficiently in O(1) time complexity for dense domains and O(log L) for fractal domains, meeting the problem constraints.

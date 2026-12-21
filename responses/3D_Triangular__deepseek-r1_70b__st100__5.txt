@@ -1,44 +1,49 @@
-To solve this problem, we need to determine the coordinates (x, y, z) for a given integer n. The coordinates are determined based on specific layering and ordering rules where each layer is defined by increasing values of z. Each layer contains points (x, y, z) such that 0 ≤ x ≤ y ≤ z.
-
-### Approach
-1. **Identify the Layer**: Determine which layer (value of z) the given integer n falls into. This is done by calculating cumulative sums of points until we find the layer where n is located.
-2. **Determine Position within Layer**: Once the correct layer is identified, compute the position of n within that layer.
-3. **Find y and x Coordinates**: Within the determined layer, calculate the exact y and x coordinates based on the position.
-
-### Solution Code
 ```python
-def compute_coords(n):
-    if n < 0:
-        return None
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
     if n == 0:
         return (0, 0, 0)
     
-    # Find z and pos_in_layer
-    previous_sum = 0
-    for z in range(0, 10000):  # Arbitrary high number to prevent infinite loops
-        layer_points = (z + 1) * (z + 2) // 2
-        if previous_sum + layer_points > n:
-            pos_in_layer = n - previous_sum
-            break
-        else:
-            previous_sum += layer_points
+    # Function to compute S(z)
+    def S(z):
+        return z * (z + 1) * (z + 2) // 6
     
-    # Find y and x within the determined z and pos_in_layer
-    total = 0
-    for y in range(0, z + 1):
-        count = y + 1
-        if total + count > pos_in_layer:
-            x = pos_in_layer - total
-            return (x, y, z)
-        else:
-            total += count
+    # Find z using binary search
+    low = 0
+    high = 1
+    while S(high) <= n:
+        high *= 2
     
-    return None
+    while low < high:
+        mid = (low + high) // 2
+        if S(mid) > n:
+            high = mid
+        else:
+            low = mid + 1
+    
+    z = low - 1 if S(low) > n else low
+    
+    # Calculate p
+    p = n - S(z)
+    
+    # Find y using binary search for sum (y+1)(y+2)/2 > p
+    low_y = 0
+    high_y = 2 * z  # Upper bound estimate
+    
+    while low_y < high_y:
+        mid_y = (low_y + high_y) // 2
+        if (mid_y + 1) * (mid_y + 2) // 2 > p:
+            high_y = mid_y
+        else:
+            low_y = mid_y + 1
+    
+    y = low_y - 1 if ((low_y + 1) * (low_y + 2) // 2) > p else low_y
+    
+    # Calculate x
+    sum_prev = (y * (y + 1)) // 2
+    x = p - sum_prev
+    
+    return (x, y, z)
 ```
-
-### Explanation
-1. **Layer Identification**: The function iterates through possible values of z to find the layer where n is located. Each layer's cumulative points are calculated using the triangular number formula.
-2. **Position Calculation**: Once the correct layer is found, the position within that layer is determined by subtracting the cumulative points of all previous layers from n.
-3. **Coordinate Determination**: For each possible y value within the identified layer, the function calculates how many points fall under that y and determines if the current position lies within those points. The x coordinate is then derived based on the remaining count.
-
-This approach efficiently narrows down the exact coordinates by leveraging mathematical properties of triangular numbers and cumulative sums, ensuring optimal performance even for large values of n.

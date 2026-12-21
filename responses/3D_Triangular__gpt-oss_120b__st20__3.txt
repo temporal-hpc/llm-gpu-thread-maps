@@ -2,20 +2,20 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError
-    k = 0
-    while True:
-        cnt = (k + 1) * (k + 2) // 2
-        if n < cnt:
-            break
-        n -= cnt
-        k += 1
-    j = 0
-    while True:
-        size = j + 1
-        if n < size:
-            i = n
-            break
-        n -= size
-        j += 1
-    return (i, j, k)
+    low, high = 0, 1
+    while (high + 1) * (high + 2) * (high + 3) // 6 <= n:
+        high <<= 1
+    while low < high:
+        mid = (low + high) // 2
+        if (mid + 1) * (mid + 2) * (mid + 3) // 6 > n:
+            high = mid
+        else:
+            low = mid + 1
+    z = low
+    prev = z * (z + 1) * (z + 2) // 6
+    i = n - prev
+    import math
+    y = (math.isqrt(8 * i + 1) - 1) // 2
+    x = i - y * (y + 1) // 2
+    return (x, y, z)
 ```

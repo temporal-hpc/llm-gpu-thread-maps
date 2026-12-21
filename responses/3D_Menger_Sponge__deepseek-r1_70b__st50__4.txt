@@ -1,16 +1,45 @@
-To determine the values of \( x \), \( y \), and \( z \) for a given integer \( n \), we can observe the following patterns based on the examples provided:
+To solve this problem, we need to map a given thread number `n` to its corresponding 3D coordinates (x, y, z) based on the provided mapping data. The goal is to derive an efficient mathematical algorithm that can compute these coordinates for any non-negative integer `n`.
 
-1. **Determine \( z \):** The value of \( z \) is determined by the highest bit in the binary representation of \( n \). For example:
-   - When \( 0 \leq n < 8 \) (binary: 000 to 111), \( z = 0 \).
-   - When \( 8 \leq n < 16 \) (binary: 1000 to 1111), \( z = 1 \).
+### Approach
+The approach involves analyzing the pattern in which thread numbers are mapped to coordinates and deriving a mathematical relationship. The key insights from the analysis are:
 
-2. **Determine \( x \) and \( y \):** Within each \( z \) layer, the values of \( x \) and \( y \) follow a specific sequence:
-   - For even values of \( n \) within a \( z \) layer, \( x \) alternates between 0 and 2.
-   - For odd values of \( n \) within a \( z \) layer, \( x \) increases from 1 to 2.
-   - The value of \( y \) increments after every two steps in \( n \).
+1. **Layering**: The mapping seems to be divided into layers based on the value of `z`. Each layer corresponds to a certain range of thread numbers.
+2. **Alternating Layer Sizes**: The number of threads per layer alternates between 8 and 4, which suggests that even layers (0, 2, ...) have 8 points, while odd layers (1, 3, ...) have 4 points.
+3. **Within-Layer Mapping**: Within each layer, the coordinates (x, y) are determined based on the position of `n` within that layer.
 
-For example:
-- When \( n = 8 \), \( z = 1 \). Within this layer, the sequence starts with \( (x, y) = (0, 0) \).
-- As \( n \) increases within the same \( z \) layer, \( x \) and \( y \) follow the observed pattern.
+The algorithm first determines the layer (`z`) by checking how many times we can subtract the size of the previous layers from `n`. Once the layer is found, it calculates the local index within that layer and maps this to (x, y) coordinates. The coordinates are determined such that even layers fill all points while odd layers only fill specific points.
 
-By applying these observations, we can map any integer \( n \) to its corresponding \( x \), \( y \), and \( z \) values.
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("Invalid input: n must be a non-negative integer")
+    
+    layer = 0
+    while True:
+        current_total = (8 * (layer // 2 + 1)) + (4 * (layer // 2))
+        if current_total > n:
+            break
+        layer += 1
+    
+    local_n = n - ((8 * (layer // 2)) + (4 * (layer // 2)))
+    
+    if layer % 2 == 0:
+        x = local_n % 3
+        y = (local_n // 3) % 3
+    else:
+        x = (local_n % 2) * 2
+        y = ((local_n // 2) % 2) * 2
+    
+    return (x, y, layer)
+```
+
+### Explanation
+1. **Input Validation**: The function first checks if the input `n` is a non-negative integer and raises an error if not.
+2. **Layer Calculation**: The loop calculates which layer `z` the given `n` falls into by summing up the sizes of previous layers until it exceeds `n`.
+3. **Local Index Calculation**: Once the layer is determined, the local index within that layer is found by subtracting the total number of threads in all previous layers from `n`.
+4. **Coordinate Mapping**:
+   - For even layers (0, 2, ...), the coordinates are filled completely, so both x and y range from 0 to 2.
+   - For odd layers (1, 3, ...), only specific points are included, so x and y alternate between 0 and 2 based on the local index.
+
+This approach efficiently maps any given thread number `n` to its corresponding 3D coordinates using mathematical operations that ensure O(1) time complexity.

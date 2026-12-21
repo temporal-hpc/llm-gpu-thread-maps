@@ -3,10 +3,18 @@ def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input 'n' must be a non-negative integer")
     
-    dimensions = []
-    while n > 0 or len(dimensions) < 3:
-        n, remainder = divmod(n, len(dimensions) + 1)
-        dimensions.append(remainder)
+    z = 0
+    while (n - z * (z + 1)) // (z + 2) >= 0:
+        n -= z * (z + 1)
+        z += 1
     
-    return tuple(reversed(dimensions))
+    x = (n - z * (z + 1)) // (z + 1)
+    y = n % (z + 1)
+    
+    if z % 3 == 0:
+        return (x, y, z)
+    elif z % 3 == 1:
+        return (y, z, x)
+    else:
+        return (z, x, y)
 ```

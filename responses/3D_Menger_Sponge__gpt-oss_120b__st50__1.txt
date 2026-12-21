@@ -2,28 +2,25 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError
-    def valid(x, y, z):
-        while x or y or z:
-            cnt = (x % 3 == 1) + (y % 3 == 1) + (z % 3 == 1)
-            if cnt >= 2:
-                return False
-            x //= 3
-            y //= 3
-            z //= 3
-        return True
-    count = 0
-    size = 1
-    prev = 0
-    while True:
-        for z in range(size):
-            for y in range(size):
-                for x in range(size):
-                    if prev and x < prev and y < prev and z < prev:
-                        continue
-                    if valid(x, y, z):
-                        if count == n:
-                            return (x, y, z)
-                        count += 1
-        prev = size
-        size *= 3
+    block = n // 20
+    r = n % 20
+    if r < 8:
+        dz = 0
+        i = r
+        pos = i + (i // 4)
+        dx = pos % 3
+        dy = pos // 3
+    elif r < 12:
+        dz = 1
+        i = r - 8
+        dx = (i & 1) * 2
+        dy = (i >> 1) * 2
+    else:
+        dz = 2
+        i = r - 12
+        pos = i + (i // 4)
+        dx = pos % 3
+        dy = pos // 3
+    x = 3 * block + dx
+    return (x, dy, dz)
 ```

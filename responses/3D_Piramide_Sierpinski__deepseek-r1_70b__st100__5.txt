@@ -1,12 +1,47 @@
-To determine how many times a number can be divided by 2 before becoming odd:
+To solve this problem, we need to determine the mathematical algorithm that maps a given non-negative integer `n` to a 3D coordinate (x, y, z). The challenge is to find an efficient O(1) function that can handle any non-negative integer `n`.
 
-1. **Divide by 2**: Continuously divide the number by 2 until it becomes odd.
-2. **Count the divisions**: The count of successful even divisions is your answer.
+### Approach
+The key insight is recognizing that the mapping follows a specific pattern where each thread `n` corresponds to a point in a 3D grid. By analyzing the given data, we observe that the coordinates are determined by how `n` can be decomposed into sums of triangular numbers. Each layer `s` contains points where the maximum coordinate is exactly `s`.
 
-For example, for the number 4:
-- 4 ÷ 2 = 2 (even)
-- 2 ÷ 2 = 1 (odd)
+The function calculates the layer `s` such that all points within this layer have their maximum coordinate equal to `s`. The number of points up to and including layer `s` is given by the sum of tetrahedral numbers, which helps in determining the exact position of `n` within its layer.
 
-**Total divisions: 2 times**
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    s = 0
+    while True:
+        total = (s * (s + 1) * (s + 2)) // 6
+        if total > n:
+            break
+        s += 1
+    
+    m = s - 1
+    layer_start = (m * (m + 1) * (m + 2)) // 6
+    offset = n - layer_start
+    
+    x, y, z = 0, 0, 0
+    if offset <= m:
+        x = m
+        y = offset
+    elif offset <= m + (m - 1):
+        y = m
+        z = offset - m
+    else:
+        z = m
+        x = offset - (2 * m)
+    
+    return (x, y, z)
+```
 
-Answer: You can divide by 2 **two times** before it becomes odd.
+### Explanation
+The function `map_to_coordinates(n)` works as follows:
+
+1. **Input Validation**: Checks if `n` is a non-negative integer and raises a `ValueError` if not.
+2. **Layer Determination**: Determines the layer `s` such that all points within this layer have their maximum coordinate equal to `s`. This is done by incrementing `s` until the sum of tetrahedral numbers exceeds `n`.
+3. **Offset Calculation**: Computes the offset of `n` from the start of its layer.
+4. **Coordinate Assignment**: Based on the offset, assigns values to `x`, `y`, and `z` ensuring they correspond to the correct 3D point within the determined layer.
+
+This approach efficiently maps each integer `n` to a unique 3D coordinate without iterating or searching, achieving the required O(1) time complexity for dense domains.

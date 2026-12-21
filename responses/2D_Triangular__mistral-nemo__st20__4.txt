@@ -1,4 +1,6 @@
 def map_to_coordinates(n):
+    import math
     if n < 0:
-        raise ValueError("Input must be a non-negative integer")
-    return (n % 5, int(n / 5))
+        raise ValueError("Input must be a non-negative integer.")
+    root_n = math.isqrt(n)
+    return (root_n % 5, n // root_n)

@@ -1,0 +1,1486 @@
+#### 2D_Alfombra_Sierpinski | qwen3_235b__st20__greedy s=0.069
+def map_to_coordinates(n):
+    if n < 0:
+        raise ValueError
+    x = 0
+    y = 0
+    base = 1
+    while n:
+        d = n % 8
+        n //= 8
+        b_digit = (d >= 3) + (d >= 5)
+        i0 = (d < 3)
+        i1 = (d >= 3) - (d >= 5)
+        i2 = (d >= 5)
+        a_digit = d * i0 + 2 * (d - 3) * i1 + (d - 5) * i2
+        x += a_digit * base
+        y += b_digit * base
+        base *= 3
+    return (x, y)
+
+#### 2D_Alfombra_Sierpinski | qwen3_235b__st50__greedy s=0.068
+def map_to_coordinates(n):
+    if not (isinstance(n, int) and n >= 0):
+        raise ValueError
+    x = 0
+    y = 0
+    scale = 1
+    while n:
+        n, r = divmod(n, 8)
+        gt2 = r > 2
+        gt4 = r > 4
+        dy = gt2 + gt4
+        offset = 3 * gt2 + 2 * gt4
+        index_in_row = r - offset
+        factor = 1 + gt2 * (1 - gt4)
+        dx = index_in_row * factor
+        x = dx * scale + x
+        y = dy * scale + y
+        scale *= 3
+    return (x, y)
+
+#### 2D_Alfombra_Sierpinski | gpt-oss_120b__st100__greedy s=0.099
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    offsets = [(0,0),(1,0),(2,0),(0,1),(2,1),(0,2),(1,2),(2,2)]
+    x = y = 0
+    power = 1
+    while n:
+        d = n & 7
+        ox, oy = offsets[d]
+        x += ox * power
+        y += oy * power
+        n >>= 3
+        power *= 3
+    return (x, y)
+```
+
+#### 2D_Alfombra_Sierpinski | gpt-oss_120b__st50__greedy s=0.065
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    table = [(0,0),(1,0),(2,0),(0,1),(2,1),(0,2),(1,2),(2,2)]
+    x = y = 0
+    p = 1
+    while n:
+        d = n & 7
+        dx, dy = table[d]
+        x += dx * p
+        y += dy * p
+        p *= 3
+        n >>= 3
+    return (x, y)
+```
+
+#### 2D_Alfombra_Sierpinski | qwen3_235b__st100__1 s=0.068
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    x = 0
+    y = 0
+    s = 1
+    while n:
+        d = n % 8
+        n //= 8
+        b = (d >= 3) + (d >= 5)
+        a = d * (b == 0) + 2 * (d - 3) * (b == 1) + (d - 5) * (b == 2)
+        x += a * s
+        y += b * s
+        s *= 3
+    return (x, y)
+
+#### 2D_Alfombra_Sierpinski | gpt-oss_120b__st20__2 s=0.065
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    x = y = 0
+    power = 1
+    pairs = [(0, 0), (1, 0), (2, 0), (0, 1), (2, 1), (0, 2), (1, 2), (2, 2)]
+    while n:
+        d = n & 7
+        dx, dy = pairs[d]
+        x += dx * power
+        y += dy * power
+        n >>= 3
+        power *= 3
+    return (x, y)
+```
+
+#### 2D_Alfombra_Sierpinski | gpt-oss_20b__st100__1 s=0.066
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    mapping = [(0, 0), (1, 0), (2, 0), (0, 1), (2, 1), (0, 2), (1, 2), (2, 2)]
+    x = y = 0
+    pow3 = 1
+    while n:
+        digit = n & 7
+        dx, dy = mapping[digit]
+        x += dx * pow3
+        y += dy * pow3
+        pow3 *= 3
+        n >>= 3
+    return (x, y)
+```
+
+#### 2D_Alfombra_Sierpinski | qwen3_32b__st100__3 s=0.073
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    x = 0
+    y = 0
+    k = 0
+    while n > 0:
+        digit = n % 8
+        n = n // 8
+        if digit == 0:
+            dx, dy = 0, 0
+        elif digit == 1:
+            dx, dy = 1, 0
+        elif digit == 2:
+            dx, dy = 2, 0
+        elif digit == 3:
+            dx, dy = 0, 1
+        elif digit == 4:
+            dx, dy = 2, 1
+        elif digit == 5:
+            dx, dy = 0, 2
+        elif digit == 6:
+            dx, dy = 1, 2
+        elif digit == 7:
+            dx, dy = 2, 2
+        x += dx * (3 ** k)
+        y += dy * (3 ** k)
+        k += 1
+    return (x, y)
+```
+
+#### 2D_Alfombra_Sierpinski | gpt-oss_20b__st50__4 s=0.067
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non‑negative integer")
+    mapping = ((0, 0), (1, 0), (2, 0), (0, 1), (2, 1), (0, 2), (1, 2), (2, 2))
+    x = y = 0
+    power = 1
+    while n:
+        d = n & 7
+        rx, ry = mapping[d]
+        x += rx * power
+        y += ry * power
+        power *= 3
+        n >>= 3
+    return (x, y)
+```
+
+#### 2D_Triangular | gpt-oss_120b__st100__greedy s=0.002, gpt-oss_120b__st20__greedy s=0.002
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    from math import isqrt
+    y = (isqrt(8 * n + 1) - 1) // 2
+    x = n - y * (y + 1) // 2
+    return (x, y)
+```
+
+#### 2D_Triangular | nemotron_70b__st20__1 s=0.014
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("Input 'n' must be a non-negative integer")
+    
+    coord_y = int((n * 2) ** 0.5)
+    while (coord_y * (coord_y + 1)) // 2 <= n:
+        coord_y += 1
+    coord_y -= 1
+    coord_x = n - (coord_y * (coord_y + 1)) // 2
+    
+    return (coord_x, coord_y)
+```
+
+#### 2D_Triangular | nemotron_70b__st50__greedy s=0.006
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("Input 'n' must be a non-negative integer")
+    
+    layer = int(((8 * n + 1) ** 0.5 - 1) / 2)
+    offset = n - (layer * (layer + 1)) // 2
+    x, y = min(layer, offset), max(layer, offset)
+    if offset > layer:
+        y += offset - layer
+    return (x, y)
+```
+
+#### 2D_Triangular | deepseek-r1_70b__st20__greedy s=0.010
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("Invalid input")
+    y = int(( (8 * n + 1)**0.5 - 1 ) // 2)
+    pos = n - y * (y + 1) // 2
+    x = pos
+    return (x, y)
+```
+
+#### 2D_Triangular | qwen3_235b__st100__greedy s=0.013
+def map_to_coordinates(n):
+    import math
+    if n < 0:
+        raise ValueError
+    m = 8 * n + 1
+    s = math.isqrt(m)
+    k = (s - 1) // 2
+    x = n - k * (k + 1) // 2
+    return (x, k)
+
+#### 2D_Triangular | gpt-oss_120b__st50__greedy s=0.006
+```python
+def map_to_coordinates(n):
+    import math
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    y = (math.isqrt(8 * n + 1) - 1) // 2
+    x = n - y * (y + 1) // 2
+    return (x, y)
+```
+
+#### 2D_Triangular | nemotron_70b__st100__5 s=0.013
+```python
+def map_to_coordinates(n: int) -> tuple:
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("Input 'n' must be a non-negative integer")
+
+    layer = int(((8 * n + 1) ** 0.5 - 1) / 2)
+    offset = n - (layer * (layer + 1)) // 2
+    if offset >= layer + 1:
+        x = layer
+        y = offset - layer
+    else:
+        x = offset
+        y = layer
+
+    return (x, y)
+```
+
+#### 2D_Triangular | qwen3_235b__st20__greedy s=0.008
+import math
+
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    m = 1 + 8 * n
+    s = math.isqrt(m)
+    k = (s - 1) // 2
+    T = k * (k + 1) // 2
+    x = n - T
+    y = k
+    return (x, y)
+
+#### 2D_Triangular | qwen3_32b__st50__greedy s=0.006
+```python
+import math
+
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    m = 8 * n + 1
+    s = math.isqrt(m)
+    y = (s - 1) // 2
+    x = n - y * (y + 1) // 2
+    return (x, y)
+```
+
+#### 2D_Triangular | qwen3_235b__st50__greedy s=0.014
+import math
+
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    m = math.isqrt(8 * n + 1)
+    y = (m - 1) // 2
+    x = n - y * (y + 1) // 2
+    return (x, y)
+
+#### 2D_Triangular | llama3.3__st50__3 s=0.008
+```python
+import math
+
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("Input 'n' must be a non-negative integer")
+
+    diagonal = math.floor((math.sqrt(8 * n + 1) - 1) / 2)
+    x = n - (diagonal * (diagonal + 1)) // 2
+    y = diagonal
+
+    return int(x), int(y)
+```
+
+#### 2D_Triangular | llama3.3__st20__3 s=0.013
+```python
+import math
+
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("Input 'n' must be a non-negative integer")
+    
+    y = int(math.floor((math.sqrt(8 * n + 1) - 1) / 2))
+    x = n - (y * (y + 1)) // 2
+    return (x, y)
+```
+
+#### 2D_Triangular | llama3.3__st100__greedy s=0.008
+```python
+import math
+
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("Input 'n' must be a non-negative integer")
+    
+    y = int(math.floor((math.sqrt(8 * n + 1) - 1) / 2))
+    x = n - (y * (y + 1)) // 2
+    return x, y
+```
+
+#### 2D_Triangular | qwen3_32b__st20__greedy s=0.005
+```python
+import math
+
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("Input must be a non-negative integer.")
+    s = 1 + 8 * n
+    m = math.isqrt(s)
+    y = (m - 1) // 2
+    x = n - y * (y + 1) // 2
+    return (x, y)
+```
+
+#### 2D_Triangular | qwen3_32b__st100__greedy s=0.017
+```python
+import math
+
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    s = 8 * n + 1
+    sqrt_s = math.isqrt(s)
+    y = (sqrt_s - 1) // 2
+    x = n - y * (y + 1) // 2
+    return (x, y)
+```
+
+#### 2D_Triangular | gpt-oss_20b__st100__greedy s=0.011
+```python
+import math
+
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    s = math.isqrt(1 + 8 * n)
+    y = (s - 1) // 2
+    t = y * (y + 1) // 2
+    x = n - t
+    return (x, y)
+```
+
+#### 2D_Triangular | deepseek-r1_70b__st100__greedy s=0.014
+```python
+import math
+
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    sqrt_val = math.sqrt(1 + 8 * n)
+    k = int((sqrt_val - 1) // 2)
+    t_k = k * (k + 1) // 2
+    x = n - t_k
+    return (x, k)
+```
+
+#### 2D_Triangular | gpt-oss_20b__st50__greedy s=0.011
+```python
+import math
+
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    y = (math.isqrt(1 + 8 * n) - 1) // 2
+    t = y * (y + 1) // 2
+    x = n - t
+    return (x, y)
+```
+
+#### 2D_Triangular | deepseek-r1_70b__st50__greedy s=0.014
+```python
+import math
+
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    y = int((math.sqrt(8 * n + 1) - 1) // 2)
+    s = y * (y + 1) // 2
+    x = n - s
+    return (x, y)
+```
+
+#### 2D_Triangular | gpt-oss_20b__st20__greedy s=0.009
+```python
+import math
+
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non‑negative integer")
+    y = (math.isqrt(8 * n + 1) - 1) // 2
+    x = n - y * (y + 1) // 2
+    return (x, y)
+```
+
+#### 2D_Triangulo_Sierpinski | qwen3_235b__st20__1 s=0.070
+def map_to_coordinates(n):
+    if n < 0:
+        raise ValueError
+    x = 0
+    y = 0
+    power = 1
+    while n > 0:
+        r = n % 3
+        n = n // 3
+        if r == 1:
+            y += power
+        elif r == 2:
+            x += power
+            y += power
+        power *= 2
+    return (x, y)
+
+#### 2D_Triangulo_Sierpinski | qwen3_235b__st100__greedy s=0.065
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    if n == 0:
+        return (0, 0)
+    k = 0
+    power3 = 1
+    while power3 <= n:
+        k += 1
+        power3 *= 3
+    x = 0
+    y = 0
+    power3 //= 3
+    for i in range(k-1, -1, -1):
+        digit = n // power3
+        n = n % power3
+        if digit == 1:
+            y += (1 << i)
+        elif digit == 2:
+            x += (1 << i)
+            y += (1 << i)
+        power3 //= 3
+    return (x, y)
+
+#### 2D_Triangulo_Sierpinski | qwen3_235b__st50__greedy s=0.060
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    k = 0
+    base = 1
+    while base <= n:
+        k += 1
+        base *= 3
+    x = 0
+    y = 0
+    for level in range(k-1, -1, -1):
+        block_size = base // 3
+        if n >= block_size:
+            if n < 2 * block_size:
+                y += 1 << level
+                n -= block_size
+            else:
+                x += 1 << level
+                y += 1 << level
+                n -= 2 * block_size
+        base = block_size
+    return (x, y)
+
+#### 2D_Triangulo_Sierpinski | gpt-oss_120b__st20__1 s=0.067
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    u = v = 0
+    bit = 1
+    while n:
+        d = n % 3
+        if d == 1:
+            v |= bit
+        elif d == 2:
+            u |= bit
+        n //= 3
+        bit <<= 1
+    return (u, u + v)
+```
+
+#### 2D_Triangulo_Sierpinski | gpt-oss_120b__st50__greedy s=0.064
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    x = y = 0
+    i = 0
+    while n:
+        d = n % 3
+        if d == 1:
+            y |= 1 << i
+        elif d == 2:
+            x |= 1 << i
+            y |= 1 << i
+        n //= 3
+        i += 1
+    return (x, y)
+```
+
+#### 2D_Triangulo_Sierpinski | gpt-oss_20b__st100__2 s=0.053
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    ox = [0, 0, 1, 0, 0, 1, 2, 2, 3]
+    oy = [0, 1, 1, 2, 3, 3, 2, 3, 3]
+    x = 0
+    y = 0
+    digits = []
+    temp = n
+    while temp:
+        digits.append(temp % 9)
+        temp //= 9
+    for d in reversed(digits):
+        x = x * 4 + ox[d]
+        y = y * 4 + oy[d]
+    return (x, y)
+```
+
+#### 2D_Triangulo_Sierpinski | gpt-oss_120b__st100__greedy s=0.063
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non‑negative integer")
+    x = y = 0
+    i = 0
+    while n:
+        d = n % 3
+        if d == 1:
+            y |= 1 << i
+        elif d == 2:
+            x |= 1 << i
+            y |= 1 << i
+        n //= 3
+        i += 1
+    return (x, y)
+```
+
+#### 3D_Menger_Sponge | qwen3_235b__st100__greedy s=0.054
+def map_to_coordinates(n):
+    if n < 0 or not isinstance(n, int):
+        raise ValueError
+    x = y = z = 0
+    base = 1
+    while n:
+        d = n % 20
+        n //= 20
+        if d < 8:
+            z_digit = 0
+            d1 = d
+        elif d < 12:
+            z_digit = 1
+            d1 = d - 8
+        else:
+            z_digit = 2
+            d1 = d - 12
+        if z_digit == 1:
+            y_digit = 0 if d1 < 2 else 2
+            x_digit = 2 * (d1 % 2)
+        else:
+            if d1 < 3:
+                y_digit = 0
+                x_digit = d1
+            elif d1 < 5:
+                y_digit = 1
+                x_digit = 2 * (d1 - 3)
+            else:
+                y_digit = 2
+                x_digit = d1 - 5
+        x += x_digit * base
+        y += y_digit * base
+        z += z_digit * base
+        base *= 3
+    return (x, y, z)
+
+#### 3D_Menger_Sponge | gpt-oss_120b__st50__greedy s=0.048
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    def offset(d):
+        c = 0
+        for oz in range(3):
+            for oy in range(3):
+                for ox in range(3):
+                    if (ox == 1) + (oy == 1) + (oz == 1) <= 1:
+                        if c == d:
+                            return ox, oy, oz
+                        c += 1
+        raise ValueError
+    x = y = z = 0
+    scale = 1
+    while True:
+        d = n % 20
+        ox, oy, oz = offset(d)
+        x += ox * scale
+        y += oy * scale
+        z += oz * scale
+        n //= 20
+        if n == 0:
+            break
+        scale *= 3
+    return (x, y, z)
+```
+
+#### 3D_Menger_Sponge | qwen3_235b__st20__greedy s=0.048
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    digits = []
+    num = n
+    while num:
+        num, r = divmod(num, 20)
+        digits.append(r)
+    k = len(digits)
+    x = y = z = 0
+    for i in range(k-1, -1, -1):
+        digit = digits[i]
+        count = 0
+        found = False
+        for cz in range(3):
+            for cy in range(3):
+                for cx in range(3):
+                    if (cx == 1) + (cy == 1) + (cz == 1) <= 1:
+                        if count == digit:
+                            a, b, c = cx, cy, cz
+                            found = True
+                            break
+                        count += 1
+                if found:
+                    break
+            if found:
+                break
+        x = x * 3 + a
+        y = y * 3 + b
+        z = z * 3 + c
+    return (x, y, z)
+
+#### 3D_Menger_Sponge | gpt-oss_120b__st100__greedy s=0.046
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    tbl = [
+        (0, 0, 0), (1, 0, 0), (2, 0, 0), (0, 1, 0), (2, 1, 0),
+        (0, 2, 0), (1, 2, 0), (2, 2, 0), (0, 0, 1), (2, 0, 1),
+        (0, 2, 1), (2, 2, 1), (0, 0, 2), (1, 0, 2), (2, 0, 2),
+        (0, 1, 2), (2, 1, 2), (0, 2, 2), (1, 2, 2), (2, 2, 2)
+    ]
+    x = y = z = 0
+    mul = 1
+    while n:
+        d = n % 20
+        n //= 20
+        dx, dy, dz = tbl[d]
+        x += dx * mul
+        y += dy * mul
+        z += dz * mul
+        mul *= 3
+    return (x, y, z)
+```
+
+#### 3D_Menger_Sponge | gpt-oss_120b__st20__1 s=0.049
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    x = y = z = 0
+    factor = 1
+    while n:
+        d = n % 20
+        n //= 20
+        count = -1
+        for zz in range(3):
+            for yy in range(3):
+                for xx in range(3):
+                    if (xx == 1) + (yy == 1) + (zz == 1) <= 1:
+                        count += 1
+                        if count == d:
+                            dx, dy, dz = xx, yy, zz
+                            break
+                else:
+                    continue
+                break
+            else:
+                continue
+            break
+        x += dx * factor
+        y += dy * factor
+        z += dz * factor
+        factor *= 3
+    return (x, y, z)
+```
+
+#### 3D_Menger_Sponge | qwen3_235b__st50__greedy s=0.055
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    x = y = z = 0
+    factor = 1
+    while n:
+        d = n % 20
+        n //= 20
+        dz = (d >= 8) + (d >= 12)
+        offset_z = d - 8 * (d >= 8) - 4 * (d >= 12)
+        dy = ((offset_z >= 3) + (offset_z >= 5)) * (1 - (dz == 1)) + (2 * (offset_z >= 2)) * (dz == 1)
+        cumulative = (3 * (dy == 1) + 5 * (dy == 2)) * (1 - (dz == 1)) + (2 * (dy == 2)) * (dz == 1)
+        offset_yz = offset_z - cumulative
+        dx = offset_yz * (1 + (dz == 1 or dy == 1))
+        x += dx * factor
+        y += dy * factor
+        z += dz * factor
+        factor *= 3
+    return (x, y, z)
+
+#### 3D_Menger_Sponge | gpt-oss_20b__st20__4 s=0.046
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    offsets = [
+        (0,0,0),(1,0,0),(2,0,0),(0,1,0),(2,1,0),(0,2,0),(1,2,0),(2,2,0),
+        (0,0,1),(2,0,1),(0,2,1),(2,2,1),(0,0,2),(1,0,2),(2,0,2),(0,1,2),(2,1,2),(0,2,2),(1,2,2),(2,2,2)
+    ]
+    x = y = z = 0
+    power = 1
+    while n:
+        d = n % 20
+        dx, dy, dz = offsets[d]
+        x += dx * power
+        y += dy * power
+        z += dz * power
+        n //= 20
+        power *= 3
+    return (x, y, z)
+```
+
+#### 3D_Piramide_Sierpinski | qwen3_235b__st100__greedy s=0.067
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    if n == 0:
+        return (0, 0, 0)
+    l = 0
+    power4 = 1
+    while power4 * 4 <= n:
+        l += 1
+        power4 *= 4
+    x = 0
+    y = 0
+    z = 0
+    current_base = 1 << l
+    current_power4 = power4
+    for _ in range(l + 1):
+        digit = n // current_power4
+        n %= current_power4
+        if digit > 0:
+            segment = digit - 1
+            if segment == 0:
+                x += current_base
+            elif segment == 1:
+                y += current_base
+            else:
+                z += current_base
+        current_base //= 2
+        current_power4 //= 4
+    return (x, y, z)
+
+#### 3D_Piramide_Sierpinski | qwen3_235b__st20__1 s=0.070
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    x = y = z = 0
+    i = 0
+    while n:
+        d = n % 4
+        n //= 4
+        if d == 1:
+            x += 1 << i
+        elif d == 2:
+            y += 1 << i
+        elif d == 3:
+            z += 1 << i
+        i += 1
+    return (x, y, z)
+
+#### 3D_Piramide_Sierpinski | qwen3_235b__st50__1 s=0.077
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    x = y = z = 0
+    scale = 1
+    while n:
+        r = n % 4
+        n //= 4
+        x += scale * (r == 1)
+        y += scale * (r == 2)
+        z += scale * (r == 3)
+        scale *= 2
+    return (x, y, z)
+
+#### 3D_Piramide_Sierpinski | qwen3_32b__st20__greedy s=0.004
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    x = 0
+    y = 0
+    z = 0
+    for k in range(32):  # Process up to 32 pairs (covers 64 bits)
+        mask0 = 1 << (2 * k)
+        mask1 = 1 << (2 * k + 1)
+        bit0 = (n & mask0) != 0
+        bit1 = (n & mask1) != 0
+        if bit0 and bit1:
+            z += 1 << k
+        elif bit0:
+            x += 1 << k
+        elif bit1:
+            y += 1 << k
+    return (x, y, z)
+```
+
+#### 3D_Piramide_Sierpinski | qwen3_32b__st50__2 s=0.067
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    x = y = z = 0
+    r_list = []
+    while n > 0:
+        r_list.append(n % 4)
+        n = n // 4
+    for r in reversed(r_list):
+        if r == 1:
+            x = x * 2 + 1
+            y = y * 2
+            z = z * 2
+        elif r == 2:
+            x = x * 2
+            y = y * 2 + 1
+            z = z * 2
+        elif r == 3:
+            x = x * 2
+            y = y * 2
+            z = z * 2 + 1
+        else:  # r == 0
+            x = x * 2
+            y = y * 2
+            z = z * 2
+    return (x, y, z)
+```
+
+#### 3D_Piramide_Sierpinski | gpt-oss_120b__st100__1 s=0.066
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non‑negative integer")
+    x = y = z = 0
+    bit = 0
+    while n:
+        d = n & 3
+        if d == 1:
+            x |= 1 << bit
+        elif d == 2:
+            y |= 1 << bit
+        elif d == 3:
+            z |= 1 << bit
+        n >>= 2
+        bit += 1
+    return (x, y, z)
+```
+
+#### 3D_Piramide_Sierpinski | gpt-oss_20b__st100__3 s=0.072
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non‑negative integer")
+    x = y = z = 0
+    pos = 0
+    while n:
+        d = n & 3
+        if d == 1:
+            x += 1 << pos
+        elif d == 2:
+            y += 1 << pos
+        elif d == 3:
+            z += 1 << pos
+        n >>= 2
+        pos += 1
+    return (x, y, z)
+```
+
+#### 3D_Piramide_Sierpinski | gpt-oss_120b__st50__greedy s=0.070
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non‑negative integer")
+    x = y = z = 0
+    shift = 0
+    while n:
+        d = n & 3
+        if d == 1:
+            x += 1 << shift
+        elif d == 2:
+            y += 1 << shift
+        elif d == 3:
+            z += 1 << shift
+        n >>= 2
+        shift += 1
+    return (x, y, z)
+```
+
+#### 3D_Piramide_Sierpinski | qwen3_32b__st100__1 s=0.082
+```python
+import math
+
+def map_to_coordinates(n):
+    if n < 0:
+        raise ValueError("n must be non-negative")
+    x = 0
+    y = 0
+    z = 0
+    while n > 0:
+        if n == 1:
+            m = 0
+        else:
+            m = int(math.floor(math.log(n, 4))) if n > 1 else 0
+        four_m = 4 ** m
+        part_size = four_m
+        offset = n - four_m
+        if offset < part_size:
+            x += 2 ** m
+            n = offset
+        elif offset < 2 * part_size:
+            y += 2 ** m
+            n = offset - part_size
+        else:
+            z += 2 ** m
+            n = offset - 2 * part_size
+    return (x, y, z)
+```
+
+#### 3D_Triangular | deepseek-r1_70b__st50__1 s=0.024
+To solve this problem, we need to determine the mathematical algorithm that maps a given non-negative integer `n` to specific 3D coordinates `(x, y, z)`. The mapping must be efficient and work for any non-negative integer `n`.
+
+### Approach
+The approach involves two main steps:
+1. **Identify the layer (z)**: Determine which layer the given index `n` falls into. Each layer is defined such that the number of points in each subsequent layer follows a specific pattern.
+2. **Determine coordinates within the layer**: Once the layer is identified, compute the exact `(x, y)` coordinates within that layer.
+
+The key steps are as follows:
+1. **Layer Identification (z)**: Use a binary search to find the largest layer `z` such that the sum of points up to that layer is less than or equal to `n`.
+2. **Coordinate Calculation**: Within the identified layer, use another binary search to determine the specific `(x, y)` coordinates based on the position within the layer.
+
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    if n == 0:
+        return (0, 0, 0)
+    
+    def compute_S(z):
+        return (z + 1) * (z + 2) * (z + 3) // 6
+    
+    low = 0
+    high = 2000000
+    actual_z = 0
+    while low <= high:
+        mid = (low + high) // 2
+        if mid == 0:
+            s_mid_prev = 0
+        else:
+            s_mid_prev = compute_S(mid - 1)
+        if s_mid_prev <= n:
+            actual_z = mid
+            low = mid + 1
+        else:
+            high = mid - 1
+    
+    m = n - (compute_S(actual_z - 1) if actual_z > 0 else 0)
+    
+    def compute_T(y):
+        return (y + 1) * (y + 2) // 2
+    
+    low_y = 0
+    high_y = actual_z
+    best_y = -1
+    while low_y <= high_y:
+        mid_y = (low_y + high_y) // 2
+        if mid_y == 0:
+            t_mid_prev = 0
+        else:
+            t_mid_prev = compute_T(mid_y - 1)
+        if t_mid_prev <= m:
+            best_y = mid_y
+            low_y = mid_y + 1
+        else:
+            high_y = mid_y - 1
+    
+    y = best_y
+    x = m - (y * (y + 1) // 2) if y > 0 else m
+    return (x, y, actual_z)
+```
+
+### Explanation
+1. **Layer Identification**: The function `compute_S(z)` calculates the sum of points up to layer `z`. Using binary search, we determine the largest layer `z` such that the sum of points up to `z-1` is less than or equal to `n`.
+2. **Coordinate Calculation**: Within the identified layer, another helper function `compute_T(y)` computes the number of points up to row `y`. Another binary search determines the specific row `y` and calculates the corresponding column `x`.
+
+This approach efficiently maps any given index `n` to its respective 3D coordinates without iterating through all previous indices, ensuring optimal performance.
+
+#### 3D_Triangular | deepseek-r1_70b__st20__1 s=0.314
+To solve this problem, we need to map a given non-negative integer `n` to its corresponding 3D coordinates based on a specific pattern observed in the provided mapping data. The goal is to find an efficient mathematical algorithm that works for any non-negative integer `n`.
+
+### Approach
+1. **Problem Analysis**: The given mapping data shows that each thread ID (represented by `n`) corresponds to a set of 3D coordinates `(x, y, z)`. By analyzing the pattern, we observe that the points are grouped into layers where each layer `m` includes all points such that at least one coordinate is equal to `m`.
+
+2. **Mathematical Insight**: Each layer `m` corresponds to a range of thread IDs. The number of points in each layer follows a triangular number pattern. Specifically, the number of points up to layer `m` can be computed using tetrahedral numbers.
+
+3. **Layer Calculation**: For a given `n`, determine the layer `m` such that all previous layers' points sum up to just before `n`. This is done by solving for `m` in the tetrahedral number formula.
+
+4. **Offset Within Layer**: Once the layer `m` is determined, compute the offset `o` within this layer by subtracting the total points of all previous layers from `n`.
+
+5. **Coordinate Calculation**: Within each layer, the points are ordered such that for increasing values of `y`, `x` ranges from 0 to `y`. The exact coordinates `(x, y)` can be found by determining how many points fall before a certain `y` and then computing `x` based on the remaining offset.
+
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    # Step 1: Find m such that S(m-1) <= n < S(m)
+    # where S(m) = (m+3)(m+2)(m+1)/6
+    if n == 0:
+        return (0, 0, 0)
+    
+    m = 0
+    while True:
+        s_m = ((m + 3) * (m + 2) * (m + 1)) // 6
+        if s_m > n:
+            break
+        m += 1
+    
+    # Now S(m-1) <= n < S(m)
+    o = n - ((m + 2)*(m + 1)*m // 6)
+    
+    # Step 2: Find y such that T(y) > o, where T(y)=(y+1)(y+2)/2
+    low = 0
+    high = m * 2  # Arbitrary upper bound to cover possible y
+    while low <= high:
+        mid = (low + high) // 2
+        t_mid = ((mid + 1) * (mid + 2)) // 2
+        if t_mid > o:
+            high = mid - 1
+        else:
+            low = mid + 1
+    
+    y = low
+    # Ensure y does not exceed the maximum possible for this layer
+    y = min(y, m)
+    
+    # Calculate x
+    t_y_minus_1 = ((y) * (y + 1)) // 2 if y > 0 else 0
+    x = o - t_y_minus_1
+    
+    return (x, y, m)
+```
+
+### Explanation
+The function `map_to_coordinates(n)` works as follows:
+1. **Validation**: Ensures that the input `n` is a non-negative integer.
+2. **Layer Calculation**: Uses a while loop to determine the layer `m` such that the sum of points up to layer `m-1` is just less than or equal to `n`.
+3. **Offset Calculation**: Computes the offset `o` within the determined layer by subtracting the total points of all previous layers from `n`.
+4. **Coordinate Calculation**: Uses binary search to find the smallest `y` such that the cumulative count of points up to `y` exceeds `o`. Then calculates `x` based on the remaining offset.
+
+This approach efficiently maps each thread ID `n` to its corresponding 3D coordinates without iterating through all previous values, ensuring an optimal time complexity.
+
+#### 3D_Triangular | qwen3_235b__st50__greedy s=0.015
+def map_to_coordinates(n):
+    if n < 0:
+        raise ValueError
+    k0 = int(round((6 * n) ** (1/3)))
+    k = 0
+    for candidate in (k0 + 2, k0 + 1, k0, k0 - 1, k0 - 2):
+        if candidate < 0:
+            continue
+        Tk = candidate * (candidate + 1) * (candidate + 2) // 6
+        if Tk <= n:
+            k = candidate
+            break
+    m = n - Tk
+    if m == 0:
+        y = 0
+    else:
+        r = int((8 * m + 1) ** 0.5)
+        y = (r - 1) // 2
+    x = m - y * (y + 1) // 2
+    return (x, y, k)
+
+#### 3D_Triangular | qwen3_32b__st50__greedy s=0.014
+```python
+def map_to_coordinates(n):
+    if n < 0:
+        raise ValueError("n must be a non-negative integer")
+    if n == 0:
+        return (0, 0, 0)
+    z_initial = int((6 * n) ** (1/3) - 1e-9)
+    if z_initial * (z_initial + 1) * (z_initial + 2) > 6 * n:
+        z = z_initial - 1
+    else:
+        z = z_initial
+    m = n - z * (z + 1) * (z + 2) // 6
+    y = int(((8 * m + 1) ** 0.5 - 1) / 2)
+    if y * (y + 1) // 2 > m:
+        y -= 1
+    x = m - y * (y + 1) // 2
+    return (x, y, z)
+```
+
+#### 3D_Triangular | gpt-oss_120b__st100__greedy s=0.057
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    def cum(z):
+        return (z + 1) * (z + 2) * (z + 3) // 6
+    lo, hi = 0, 1
+    while cum(hi) <= n:
+        hi <<= 1
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if cum(mid) <= n:
+            lo = mid + 1
+        else:
+            hi = mid
+    z = lo
+    offset = n - (cum(z - 1) if z else 0)
+    t = offset
+    m = (int((int((1 + 8 * t) ** 0.5) - 1) // 2) + 1)
+    y = m - 1
+    x = t - y * (y + 1) // 2
+    return (x, y, z)
+```
+
+#### 3D_Triangular | gpt-oss_120b__st20__greedy s=0.058
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    import math
+    def tetra(k):
+        return k * (k + 1) * (k + 2) // 6
+    low, high = 0, 1
+    while tetra(high) <= n:
+        high <<= 1
+    while low < high:
+        mid = (low + high) // 2
+        if tetra(mid) <= n:
+            low = mid + 1
+        else:
+            high = mid
+    k = low - 1
+    m = n - tetra(k)
+    y = (math.isqrt(8 * m + 1) - 1) // 2
+    x = m - y * (y + 1) // 2
+    return (x, y, k)
+```
+
+#### 3D_Triangular | gpt-oss_120b__st50__greedy s=0.081
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    lo, hi = 0, 1
+    while (hi + 3) * (hi + 2) * (hi + 1) // 6 <= n:
+        hi <<= 1
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if (mid + 3) * (mid + 2) * (mid + 1) // 6 > n:
+            hi = mid
+        else:
+            lo = mid + 1
+    z = lo
+    prev = (z + 2) * (z + 1) * z // 6
+    offset = n - prev
+    lo, hi = 0, z
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if (mid + 1) * (mid + 2) // 2 > offset:
+            hi = mid
+        else:
+            lo = mid + 1
+    y = lo
+    prev_y = y * (y + 1) // 2
+    x = offset - prev_y
+    return (x, y, z)
+```
+
+#### 3D_Triangular | deepseek-r1_70b__st100__3 s=0.065
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    def compute_C(k):
+        return (k * (k + 1) * (k + 2)) // 6 if k != 0 else 0
+    
+    if n == 0:
+        return (0, 0, 0)
+    
+    low, high = 0, 1
+    while compute_C(high) <= n:
+        high *= 2
+    
+    z_candidate = 0
+    while low <= high:
+        mid = (low + high) // 2
+        c_mid = compute_C(mid)
+        if c_mid > n:
+            high = mid - 1
+        else:
+            z_candidate = mid
+            low = mid + 1
+    
+    z = z_candidate
+    m = n - compute_C(z)
+    
+    def compute_T(y):
+        return (y * (y + 1)) // 2
+    
+    low_y, high_y = 0, z
+    while low_y <= high_y:
+        mid_y = (low_y + high_y) // 2
+        t_mid = compute_T(mid_y)
+        if t_mid > m:
+            high_y = mid_y - 1
+        else:
+            low_y = mid_y + 1
+    
+    y = high_y
+    x = m - compute_T(y)
+    
+    return (x, y, z)
+```
+
+#### 3D_Triangular | qwen3_32b__st100__greedy s=0.055
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    if n == 0:
+        return (0, 0, 0)
+    
+    def S(z):
+        return (z + 1) * (z + 2) * (z + 3) // 6
+    
+    high = 1
+    while S(high) <= n:
+        high *= 2
+    
+    low = 0
+    while low < high:
+        mid = (low + high) // 2
+        if S(mid) <= n:
+            low = mid + 1
+        else:
+            high = mid
+    
+    z = low
+    m = n - S(z - 1)
+    
+    sqrt_val = (8 * m + 1) ** 0.5
+    y = int((sqrt_val - 1) // 2)
+    x = m - y * (y + 1) // 2
+    
+    return (x, y, z)
+```
+
+#### 3D_Triangular | qwen3_32b__st20__greedy s=0.077
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    if n == 0:
+        return (0, 0, 0)
+    
+    def compute_S(z):
+        return (z + 1) * (z + 2) * (z + 3) // 6
+    
+    low_z, high_z = 0, 1
+    while compute_S(high_z) <= n:
+        high_z *= 2
+    while low_z < high_z:
+        mid_z = (low_z + high_z + 1) // 2
+        if compute_S(mid_z) <= n:
+            low_z = mid_z
+        else:
+            high_z = mid_z - 1
+    z = low_z + 1
+    m = n - compute_S(low_z)
+    
+    def compute_T(y):
+        return y * (y + 1) // 2
+    
+    low_y, high_y = 0, 1
+    while compute_T(high_y) <= m:
+        high_y *= 2
+    while low_y < high_y:
+        mid_y = (low_y + high_y + 1) // 2
+        if compute_T(mid_y) <= m:
+            low_y = mid_y
+        else:
+            high_y = mid_y - 1
+    y = low_y
+    x = m - compute_T(y)
+    
+    return (x, y, z)
+```
+
+#### 3D_Triangular | qwen3_235b__st100__greedy s=0.019
+import math
+
+def map_to_coordinates(n):
+    if n < 0 or not isinstance(n, int):
+        raise ValueError
+    six_n = 6 * n
+    k0 = int((six_n) ** (1/3))
+    k = max(0, k0 - 2)
+    if (k+1)*(k+2)*(k+3) <= six_n:
+        k += 1
+    if (k+1)*(k+2)*(k+3) <= six_n:
+        k += 1
+    if (k+1)*(k+2)*(k+3) <= six_n:
+        k += 1
+    C_km1 = k * (k+1) * (k+2) // 6
+    idx = n - C_km1
+    temp = 1 + 8 * idx
+    root = math.isqrt(temp)
+    y = (root - 1) // 2
+    x = idx - y * (y+1) // 2
+    return (x, y, k)
+
+#### 3D_Triangular | qwen3_235b__st20__greedy s=0.016
+import math
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    k0 = int((6 * n) ** (1/3))
+    if (k0 + 1) * (k0 + 2) * (k0 + 3) <= 6 * n:
+        k = k0 + 1
+    elif k0 * (k0 + 1) * (k0 + 2) <= 6 * n:
+        k = k0
+    else:
+        k = k0 - 1
+    T_k = k * (k + 1) * (k + 2) // 6
+    m = n - T_k
+    if m == 0:
+        y = 0
+    else:
+        disc = 1 + 8 * m
+        root = math.isqrt(disc)
+        y = (root - 1) // 2
+    x = m - y * (y + 1) // 2
+    return (x, y, k)
+
+#### 3D_Triangular | gpt-oss_20b__st100__greedy s=0.018
+```python
+import math
+
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    z = int((6 * n) ** (1 / 3))
+    def T(z):
+        return (z + 1) * (z + 2) * (z + 3) // 6
+    while T(z) <= n:
+        z += 1
+    while z > 0 and T(z - 1) > n:
+        z -= 1
+    offset = n - (z * (z + 1) * (z + 2) // 6)
+    y = (math.isqrt(8 * offset + 1) - 1) // 2
+    x = offset - y * (y + 1) // 2
+    return (x, y, z)
+```
+
+#### 3D_Triangular | gpt-oss_20b__st50__greedy s=0.020
+```python
+import math
+
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non‑negative integer")
+    z = int((6 * n) ** (1 / 3))
+    while (z + 1) * (z + 2) * (z + 3) // 6 <= n:
+        z += 1
+    while z > 0 and z * (z + 1) * (z + 2) // 6 > n:
+        z -= 1
+    prev = z * (z + 1) * (z + 2) // 6 if z > 0 else 0
+    offset = n - prev
+    y = int((math.sqrt(8 * offset + 1) - 1) / 2)
+    while (y + 1) * (y + 2) // 2 <= offset:
+        y += 1
+    while y * (y + 1) // 2 > offset:
+        y -= 1
+    x = offset - y * (y + 1) // 2
+    return (x, y, z)
+```
+
+#### 3D_Triangular | gpt-oss_20b__st20__greedy s=0.062
+import math
+
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be non-negative integer")
+    def f(z):
+        return (z+1)*(z+2)*(z+3)//6
+    low = 0
+    high = 1
+    while f(high) <= n:
+        high <<= 1
+    while low < high:
+        mid = (low + high) >> 1
+        if f(mid) <= n:
+            low = mid + 1
+        else:
+            high = mid
+    z = low
+    prev_f = 0 if z == 0 else z*(z+1)*(z+2)//6
+    offset = n - prev_f
+    t = math.isqrt(1 + 8*offset)
+    y = (t - 3) // 2 + 1
+    x = offset - y*(y+1)//2
+    return (x, y, z)
+

@@ -1,57 +1,67 @@
-**Python implementation**
-
 ```python
-from typing import Tuple
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non‑negative integer")
+    # number of points per 3x3x3 block that are actually used
+    BLOCK_POINTS = 20
+    block_index = n // BLOCK_POINTS
+    offset = n % BLOCK_POINTS
 
-def subcube_coords(index: int) -> Tuple[int, int, int]:
-    """
-    Return the (x, y, z) coordinates of a sub‑cube in a 3×3×3 grid.
+    # ----- compute block coordinates (bx, by) -----
+    # the blocks are laid out row‑wise, but each row with index % 3 == 1 has
+    # only two blocks (x = 0 and x = 2).  The pattern repeats every 3 rows.
+    # Each group of 3 rows contains 8 valid blocks: 3,2,3.
+    cycles = block_index // 8
+    rem = block_index - cycles * 8
 
-    The index is interpreted as a base‑3 number
+    if rem < 3:
+        row_offset = 0
+        blocks_before_row_offset = 0
+    elif rem < 5:
+        row_offset = 1
+        blocks_before_row_offset = 3
+    else:
+        row_offset = 2
+        blocks_before_row_offset = 5
 
-          index = x + 3·y + 9·z          (0 ≤ x, y, z ≤ 2)
+    row = cycles * 3 + row_offset
+    offset_in_row = rem - blocks_before_row_offset
 
-    so that the least–significant trit of the index gives the x–coordinate,
-    the next trit gives the y–coordinate, and the most–significant trit gives
-    the z–coordinate.  The three lines in the example above are obtained by
-    simply converting the integer index to base‑3 and using the three digits
-    as coordinates.
+    if row % 3 == 1:
+        cx = offset_in_row * 2   # columns 0 and 2 only
+    else:
+        cx = offset_in_row
 
-    Parameters
-    ----------
-    index : int
-        The linear index of the sub‑cube (must be 0 ≤ index < 27).
+    bx = cx
+    by = row
 
-    Returns
-    -------
-    tuple[int, int, int]
-        The (x, y, z) coordinate of the requested sub‑cube.
-    """
-    if not 0 <= index < 27:
-        raise ValueError("Index must be in the range 0..26 (inclusive).")
+    # ----- compute local coordinates inside the 3x3x3 block -----
+    if offset < 8:
+        dz = 0
+        lo = offset
+    elif offset < 12:
+        dz = 1
+        lo = offset - 8
+    else:
+        dz = 2
+        lo = offset - 12
 
-    # base‑3 conversion
-    x = index % 3                  # least‑significant digit
-    y = (index // 3) % 3           # middle digit
-    z = index // 9                 # most‑significant digit
+    if dz == 1:
+        dy = 0 if lo < 2 else 2
+        dx = 0 if lo % 2 == 0 else 2
+    else:  # dz == 0 or 2
+        if lo < 3:
+            dy = 0
+            dx = lo
+        elif lo < 5:
+            dy = 1
+            dx = 0 if lo % 2 == 0 else 2
+        else:
+            dy = 2
+            dx = lo % 3
 
+    x = bx * 3 + dx
+    y = by * 3 + dy
+    z = dz
     return (x, y, z)
 ```
-
-**How the mapping works**
-
-* A 3×3×3 grid contains 27 sub‑cubes, each with integer coordinates
-  `(x, y, z)` where `x, y, z ∈ {0, 1, 2}`.
-* If you write the index as a base‑3 (trinary) number
-  `index = x + 3·y + 9·z`, the three digits of that trinary number
-  are exactly the three coordinates of the sub‑cube.
-* Therefore, the conversion is just a matter of extracting the
-  trits (trinary digits) of the index:
-  * `x` is the remainder when dividing by 3 (`index % 3`),
-  * `y` is the remainder after removing the x‑digit (`(index // 3) % 3`),
-  * `z` is the number of full 9‑cubes (`index // 9`).
-
-Running the function for each value in the range 0–26 reproduces the
-coordinate list shown in the table above.  (If a different ordering or
-skipping of a particular sub‑cube is required, the same idea—extracting
-the appropriate trits—can be adapted.)

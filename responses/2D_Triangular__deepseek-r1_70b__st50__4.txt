@@ -1,8 +1,11 @@
 ```python
+import math
+
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
-        raise ValueError("Invalid input")
-    y = int((pow(8 * n + 1, 0.5) - 1) // 2)
-    x = n - y * (y + 1) // 2
+        raise ValueError("n must be a non-negative integer")
+    s = math.sqrt(8 * n + 1)
+    y = int((s - 1) // 2)
+    x = n - (y * (y + 1)) // 2
     return (x, y)
 ```

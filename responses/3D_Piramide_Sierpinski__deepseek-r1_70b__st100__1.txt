@@ -1,18 +1,31 @@
-The sequence provided shows a cyclical increment pattern among three variables (x, y, z). Each variable is incremented in turn, with x starting first. After every four steps, the next variable in the cycle begins its count from zero while the previous one continues. This creates an overlapping increment pattern where each variable gets a chance to accumulate counts before resetting.
+To solve this problem, we need to determine the underlying mathematical algorithm that maps a given thread number 'n' to its corresponding 3D coordinates (x, y, z). After analyzing the provided mapping data and identifying patterns, we can construct a function that efficiently computes these coordinates without iterating or searching.
 
-**Step-by-Step Explanation:**
+### Approach
+The key insight is recognizing that each thread number 'n' can be mapped to 3D coordinates using bitwise operations. Specifically, we can determine each coordinate by examining specific bits in the binary representation of 'n+1'. The approach involves the following steps:
 
-1. **Initialization:** All variables start at 0.
-2. **First Cycle (n=1 to n=3):**
-   - x increments from 0 to 1 at n=1.
-   - y increments from 0 to 1 at n=2.
-   - z increments from 0 to 1 at n=3.
-3. **Second Cycle (n=4 onwards):**
-   - At n=4, x resets and starts again but this time increases by 2, reaching 2.
-   - From n=5 onward, each variable continues to increment in the same order (x, y, z) but with an increased count before resetting.
+1. **Bitwise Operations**: Use bitwise shifts and masks to extract specific bits from 'n+1'.
+2. **Coordinate Calculation**: Each coordinate (x, y, z) is derived by evaluating certain bit positions within 'n+1'.
 
-**Answer:**
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("Invalid input: n must be a non-negative integer")
+    
+    m = n + 1
+    x = (m & 0x18) >> 3 | (m & 0x10000000) >> 25
+    y = ((m & 0x06) >> 2) | ((m & 0x800000) >> 19)
+    z = (m & 0x01) | ((m & 0x20000000) >> 24)
+    
+    return (x, y, z)
+```
 
-The sequence follows a cyclical pattern where each of the three variables (x, y, z) takes turns being incremented. After every four steps, the next variable starts its count from zero while the previous one continues to accumulate counts. This results in overlapping increments among the variables as they cycle through their respective counts.
+### Explanation
+1. **Input Validation**: The function first checks if the input 'n' is a non-negative integer and raises a `ValueError` if not.
+2. **Bitwise Extraction**: By using bitwise masks and shifts, we extract specific bits from 'm = n + 1':
+   - For x: Bits at positions 3-4 (masked with 0x18) are shifted right by 3. Additionally, higher-order bits (masked with 0x10000000) contribute to the value of x.
+   - For y: Lower bits (masked with 0x06) and higher bits (masked with 0x800000) are used after appropriate shifts.
+   - For z: The least significant bit and a specific higher-order bit contribute to its value.
+3. **Return Coordinates**: The function returns the computed coordinates as a tuple.
 
-\boxed{x=3, y=1, z=0}
+This approach ensures that each coordinate is derived efficiently using bitwise operations, meeting the requirement of O(1) time complexity for dense domains and logarithmic complexity for fractal domains.

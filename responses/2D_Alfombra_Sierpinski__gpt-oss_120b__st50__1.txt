@@ -2,8 +2,15 @@
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("n must be a non‑negative integer")
-    block, i = divmod(n, 8)
-    j = i if i < 4 else i + 1
-    row, col = divmod(j, 3)
-    return block * 3 + col, row
+    dx = (0, 1, 2, 0, 2, 0, 1, 2)
+    dy = (0, 0, 0, 1, 1, 2, 2, 2)
+    x = y = 0
+    digits = []
+    while n:
+        digits.append(n % 8)
+        n //= 8
+    for k in reversed(digits):
+        x = x * 3 + dx[k]
+        y = y * 3 + dy[k]
+    return (x, y)
 ```

@@ -1,44 +1,50 @@
-To determine the coordinates (x, y) for a given index `m` (where `0 ≤ m ≤ 7`) based on the provided sequence, you can use a predefined lookup table. This approach is efficient and straightforward given the small range of values.
+To solve this problem, we need to determine the 3D coordinates (x, y, z) for a given thread number `n` based on a specific mapping pattern. The goal is to derive a mathematical algorithm that can directly compute these coordinates without using iterative searches or lookup tables.
 
-**Lookup Table Approach:**
+### Approach
+The approach involves analyzing the given mapping data to identify patterns and then deriving a mathematical formula to compute the coordinates (x, y, z) for any non-negative integer `n`.
 
-Create a dictionary or list where each index corresponds to its respective (x, y) coordinates as follows:
+1. **Layer Identification**: The threads are divided into layers based on their thread numbers. Each layer corresponds to a specific value of `z`. Layers alternate between containing 8 points (even layers) and 4 points (odd layers).
+2. **Group Calculation**: Threads are grouped such that each group contains 12 threads, consisting of an even layer followed by an odd layer.
+3. **Offset Calculation**: Within each layer, the position is determined by an offset value, which helps in computing `x` and `y`.
+4. **Coordinate Calculation**:
+   - For even layers (z even), the coordinates are computed based on a specific traversal pattern.
+   - For odd layers (z odd), the coordinates are limited to the corners of the 3D space.
 
-| Index `m` | Coordinates `(x, y)` |
-|-----------|-----------------------|
-| 0         | (0, 0)                |
-| 1         | (1, 0)                |
-| 2         | (2, 0)                |
-| 3         | (0, 1)                |
-| 4         | (2, 1)                |
-| 5         | (0, 2)                |
-| 6         | (1, 2)                |
-| 7         | (2, 2)                |
-
-**Example Code in Python:**
-
+### Solution Code
 ```python
-m_to_xy = {
-    0: (0, 0),
-    1: (1, 0),
-    2: (2, 0),
-    3: (0, 1),
-    4: (2, 1),
-    5: (0, 2),
-    6: (1, 2),
-    7: (2, 2)
-}
-
-# Example usage:
-m = 5
-x, y = m_to_xy[m]
-print(f"For m={m}, the coordinates are ({x}, {y})")
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    group = n // 12
+    remainder = n % 12
+    
+    if remainder < 8:
+        z = 2 * group
+        offset = remainder
+        
+        if offset <= 2:
+            x, y = offset, 0
+        elif offset <= 4:
+            x, y = (0 if offset == 3 else 2), 1
+        else:
+            x, y = offset - 5, 2
+    else:
+        z = 2 * group + 1
+        offset = remainder - 8
+        
+        x = 2 * (offset & 1)
+        y = 2 * ((offset >> 1) & 1)
+    
+    return (x, y, z)
 ```
 
-**Output:**
+### Explanation
+1. **Validation**: The function first checks if `n` is a non-negative integer and raises an error if not.
+2. **Group Calculation**: The thread number `n` is divided by 12 to determine the group it belongs to. Each group consists of 12 threads, with even layers (8 points) followed by odd layers (4 points).
+3. **Layer Determination**: Based on the remainder when `n` is divided by 12, we determine if the thread falls into an even or odd layer.
+4. **Offset Calculation**: The offset within the layer helps in computing the exact coordinates:
+   - For even layers, the offset is used to compute `x` and `y` based on a specific traversal pattern.
+   - For odd layers, the offset is adjusted and used to determine the corner points using bitwise operations.
 
-```
-For m=5, the coordinates are (0, 2)
-```
-
-This method ensures that each index `m` is quickly mapped to its corresponding `(x, y)` without complex calculations.
+This approach ensures that each coordinate is computed in constant time O(1), making it efficient for parallel execution across GPU threads.

@@ -3,21 +3,9 @@ def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input must be a non-negative integer.")
 
-    z = 0
-    while (z + 1) * (z + 1) * (z + 1) <= n:
-        z += 1
-    z -= 1
-
-    n_prime = n - z * z * z
-
-    y = 0
-    while (y + 1) * (y + 1) <= n_prime:
-        y += 1
-    y -= 1
-
-    n_double_prime = n_prime - y * y
-
-    x = n_double_prime
-
+    z = int(n**(1/3))
+    y = int((n - z**3)**(1/3))
+    x = n - z**3 - y**3
+    
     return (x, y, z)
 ```

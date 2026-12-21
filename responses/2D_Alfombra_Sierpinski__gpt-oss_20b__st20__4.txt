@@ -1,17 +1,13 @@
 ```python
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
-        raise ValueError("n must be a non‑negative integer")
-    b, r = divmod(n, 8)
-    if r < 3:
-        y = 0
-        offset = r
-    elif r < 5:
-        y = 1
-        offset = 0 if r == 3 else 2
-    else:
-        y = 2
-        offset = r - 5
-    x = 3 * b + offset
-    return (x, y)
+        raise ValueError("n must be a non-negative integer")
+    k, r = divmod(n, 8)
+    a = r > 2
+    b = r > 4
+    c = r == 4
+    offset = r - 3 * a - 2 * b + c
+    x = 3 * k + offset
+    y = a + b
+    return x, y
 ```

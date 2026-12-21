@@ -1,15 +1,19 @@
 ```python
-def map_to_coordinates(n):
+def map_to_coordinates(n: int) -> tuple:
     if not isinstance(n, int) or n < 0:
-        raise ValueError("Input 'n' must be a non-negative integer")
-    
-    row = int(((8 * n + 1) ** 0.5 - 1) / 2)
-    col = n - (row * (row + 1)) // 2
-    
-    while col > row:
-        temp = row
-        row += 1
-        col = temp
-    
-    return (col, row)
+        raise ValueError("Input 'n' must be a non-negative integer.")
+
+    layer = int(((8 * n + 1) ** 0.5 - 1) / 2)
+    offset = n - (layer * (layer + 1) // 2)
+
+    x, y = None, None
+    if offset < layer + 1:
+        x, y = offset, layer
+    else:
+        x, y = layer, offset - layer
+
+    while x % 2 != layer % 2:
+        x, y = y, x
+
+    return (x, y)
 ```

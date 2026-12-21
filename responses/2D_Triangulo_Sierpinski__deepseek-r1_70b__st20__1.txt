@@ -1,20 +1,34 @@
-To determine the grouping logic based on the provided sequence of starting points (0, 1, 3, 5, 9, 11), we can analyze the differences between consecutive starts:
+To solve this problem, we need to determine the mathematical algorithm that maps each non-negative integer `n` to a specific coordinate `(x, y)`. The key is to find a pattern in the given data points that can be generalized for any `n`.
 
-- From 0 to 1: +1
-- From 1 to 3: +2
-- From 3 to 5: +2
-- From 5 to 9: +4
-- From 9 to 11: +2
+### Approach
+The solution involves recognizing that the coordinates are determined by triangular numbers. For a given `n`, we first determine the largest triangular number less than or equal to `n` using the formula for triangular numbers \( T_k = k(k+1)/2 \). This helps us identify the group to which `n` belongs.
 
-Observing these differences, we notice that they follow a pattern of powers of two with some repetition:
-- \(2^0 = 1\)
-- \(2^1 = 2\) (used twice)
-- \(2^2 = 4\)
+Once the group is identified, we calculate how far `n` is from the nearest triangular number. Using this offset and whether it's even or odd, we determine the exact coordinates `(x, y)`.
 
-Thus, the starting points increment by powers of two in an alternating manner. This suggests that each group is defined based on increments that are powers of two, though not strictly increasing.
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    m = int(( (2 * n + 1)**0.5 - 1 ) // 2)
+    k = n - m * (m + 1) // 2
+    
+    if k % 2 == 0:
+        x = m
+        y = k // 2
+    else:
+        x = k // 2
+        y = m
+    
+    return (x, y)
+```
 
-Therefore, the final answer for the grouping logic is:
+### Explanation
+1. **Identify the Group**: Calculate `m` as the largest integer such that \( T_m \leq n \). This is done using the formula derived from solving the quadratic equation for triangular numbers.
+2. **Determine Offset**: Compute `k` as the difference between `n` and \( T_m \).
+3. **Calculate Coordinates**:
+   - If `k` is even, set `x = m` and `y = k // 2`.
+   - If `k` is odd, set `x = k // 2` and `y = m`.
 
-**The sequence increases by powers of two alternately: +1, +2, +2, +4, +2, etc., leading to group starts at 0, 1, 3, 5, 9, 11.**
-
-\boxed{0}, \boxed{1}, \boxed{3}, \boxed{5}, \boxed{9}, \boxed{11}
+This approach efficiently maps each `n` to its corresponding `(x, y)` coordinates in constant time, ensuring the solution meets the problem's constraints.

@@ -1,4 +1,7 @@
+```python
 def map_to_coordinates(n):
-  x = n % 16
-  y = n // 16
-  return (x, y)
+    import math
+    x = int(math.sqrt(n))
+    y = n // (x**2)
+    return (x, y)
+```

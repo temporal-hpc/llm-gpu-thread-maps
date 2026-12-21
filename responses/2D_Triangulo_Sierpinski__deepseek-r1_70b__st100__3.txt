@@ -1,13 +1,30 @@
-To determine the number of points for each \( y \):
+To solve this problem, we need to determine the mathematical algorithm that maps a given thread number `n` to its corresponding coordinates `(x, y)`. By analyzing the provided mapping data, we observe that each group of points is determined by the maximum value of their coordinates. The key insight is to identify how many points exist with maximum coordinate values less than the current one and then determine the position within the current group.
 
-1. **For even \( y \) (excluding 0):** There are exactly 2 points where \( x = 0 \) and \( x = y \).
-2. **For odd \( y \):** The number of points is \( y + 1 \), with \( x \) ranging from 0 to \( y \) in increments of 1.
-3. **Special case for \( y = 0 \):** There is only 1 point where \( x = 0 \).
+### Approach
+1. **Identify Groups**: Each group `m` consists of points where the maximum of `x` or `y` is exactly `m`.
+2. **Calculate Starting Index**: Compute the starting index `s` for each group using the formula derived from the sum of previous groups.
+3. **Determine Position Within Group**: Calculate the position within the current group to determine the exact coordinates `(x, y)`.
 
-This pattern holds based on the given data up to \( y = 4 \). 
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    m = 0
+    while True:
+        s = m * (m + 1)
+        if n < s + 2 * m + 1:
+            break
+        m += 1
+    
+    p = n - s
+    return (p // 2, m - (p % 2))
+```
 
-For example:
-- \( y = 2 \) (even): Points at \( (0, 2) \) and \( (2, 2) \).
-- \( y = 3 \) (odd): Points from \( (0, 3) \) to \( (3, 3) \), totaling 4 points.
+### Explanation
+- **Identify Groups**: Each group `m` contains points where the maximum of `x` or `y` is `m`. For example, group `0` has `(0,0)`, group `1` has `(0,1)` and `(1,1)`, etc.
+- **Calculate Starting Index**: The starting index `s` for each group `m` is calculated using the formula `s = m * (m + 1)`. This gives the first position of group `m`.
+- **Determine Position Within Group**: Once the group is identified, the position within that group helps determine the exact coordinates `(x, y)` by adjusting based on whether the position is even or odd.
 
-Thus, the number of points for each \( y \) is determined by its parity.
+This approach ensures an efficient O(1) solution for each thread, making it suitable for parallel execution in a GPU environment.

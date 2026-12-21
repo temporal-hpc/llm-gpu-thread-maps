@@ -1,0 +1,8 @@
+def map_to_coordinates(n):
+    import math
+    if n < 0:
+        raise ValueError
+    root = math.isqrt(8 * n + 1)
+    y = (root - 1) // 2
+    x = n - y * (y + 1) // 2
+    return (x, y)

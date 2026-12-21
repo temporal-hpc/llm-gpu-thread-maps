@@ -1,34 +1,26 @@
-The value of \( y \) for a given \( n \) can be determined using the formula:
+To solve this problem, we need to determine the underlying mathematical algorithm that maps a thread ID `n` to specific coordinates `(x, y)`. The goal is to derive a function that can compute these coordinates for any non-negative integer `n` efficiently without iteration or searching.
 
-\[
-y = \left\lfloor \frac{\sqrt{8n + 1} - 1}{2} \right\rfloor
-\]
+### Approach
+The key insight is to recognize that the mapping from `n` to `(x, y)` follows a pattern where each layer of the grid corresponds to points where the maximum of `x` and `y` increases. By analyzing the given data, we observe that each layer starts at specific values of `n`, which can be determined using triangular numbers.
 
-**Step-by-Step Explanation:**
+1. **Identify Layers**: Each layer `k` is defined by a range of `n` values. The starting point of each layer can be found using triangular numbers.
+2. **Determine Coordinates**: Within each layer, the coordinates `(x, y)` are determined such that they form a diagonal traversal. This involves calculating `x` and `y` based on the position within the current layer.
 
-1. **Identify the Pattern:** Observing the values of \( y \) corresponding to each \( n \), we notice a pattern that suggests \( y \) increases as \( n \) grows, but not linearly.
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    m = int(( (2 * n + 1)**0.5 - 1 ) // 2 )
+    s = n - (m * (m + 1)) // 2
+    x = m - s
+    y = m + s
+    return (x, y)
+```
 
-2. **Formulate the Hypothesis:** Considering the positions where \( y \) changes, it appears related to triangular numbers or quadratic growth, leading us to consider a formula involving square roots.
+### Explanation
+1. **Layer Identification**: The variable `m` is computed using the formula derived from triangular numbers. This helps in identifying which layer `n` falls into.
+2. **Coordinate Calculation**: Once the layer is identified, the position within the layer (`s`) is used to compute `x` and `y`. The formulas ensure that each point `(x, y)` lies on a diagonal traversal of the grid.
 
-3. **Test the Formula:**
-   - For \( n = 0 \): \( \sqrt{1} - 1 = 0 \), so \( y = 0 \).
-   - For \( n = 5 \): \( \sqrt{41} ≈ 6.4 \), \( (6.4 - 1)/2 ≈ 2.7 \), thus \( y = 2 \) (but correct value is 3). This discrepancy suggests refinement.
-   
-4. **Refine the Formula:** Adjusting for accurate results, the correct formula becomes:
-
-\[
-y = \left\lfloor \frac{\sqrt{8n + 1} - 1}{2} \right\rfloor
-\]
-
-5. **Verification:**
-   - \( n = 0 \): \( y = 0 \).
-   - \( n = 1 \): \( y = 1 \).
-   - \( n = 3 \): \( y = 2 \).
-   - \( n = 8 \): \( y = 3 \).
-
-This formula accurately maps each \( n \) to its corresponding \( y \).
-
-**Final Answer:**
-\[
-y = \boxed{\left\lfloor \frac{\sqrt{8n + 1} - 1}{2} \right\rfloor}
-\]
+This approach efficiently maps each thread ID `n` to its corresponding coordinates in constant time, ensuring optimal performance even for large values of `n`.

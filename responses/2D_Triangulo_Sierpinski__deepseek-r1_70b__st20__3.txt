@@ -1,14 +1,34 @@
-To determine the value of \( y \) for a given \( n \), observe that \( y \) increases at specific intervals. Based on the observed data:
+To solve this problem, we need to determine the mathematical algorithm that maps a given thread number `n` to its coordinates based on the provided data. The goal is to find an efficient function that computes the coordinates without iterating or searching through previous values.
 
-- \( y = 0 \) when \( n = 0 \)
-- \( y = 1 \) when \( n = 1, 2 \)
-- \( y = 2 \) when \( n = 3, 4 \)
-- \( y = 3 \) when \( n = 5, 6, 7, 8 \)
-- \( y = 4 \) when \( n = 9, 10 \)
-- \( y = 5 \) when \( n = 11, 12, 13, 14 \)
-- \( y = 6 \) when \( n = 15, 16, 17, 18 \)
+### Approach
+The approach involves analyzing the pattern in which the coordinates are generated and identifying a mathematical relationship between the thread number `n` and its corresponding coordinates `(x, y)`. Through careful observation and analysis, we can determine that the mapping follows a specific interleaving of bits from the binary representation of `n + 1`.
 
-Thus, for each increment in \( y \), the range of \( n \) values expands, following a pattern where \( y \) increases by 1 after every few increments of \( n \).
+Here's the step-by-step approach:
 
-**Answer:**
-The value of \( y \) can be determined based on the ranges provided. For example, using the intervals above, you would determine which interval your specific \( n \) falls into to find the corresponding \( y \).
+1. **Convert to Binary**: Convert `n + 1` (denoted as `m`) into its binary representation.
+2. **Pad with Leading Zeros**: Ensure the binary string has an even length by padding with a leading zero if necessary.
+3. **Interleave Bits**: Split the binary string into two parts: one for `x` and another for `y`. The bits are interleaved such that every other bit starting from the first position forms the binary number for `x`, and the remaining bits form the binary number for `y`.
+
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    m = n + 1
+    bin_str = bin(m)[2:]
+    if len(bin_str) % 2 != 0:
+        bin_str = '0' + bin_str
+    x_bits = bin_str[::2]
+    y_bits = bin_str[1::2]
+    x = int(x_bits, 2) if x_bits else 0
+    y = int(y_bits, 2) if y_bits else 0
+    return (x, y)
+```
+
+### Explanation
+1. **Binary Conversion**: The number `m` (which is `n + 1`) is converted into its binary string representation.
+2. **Padding**: If the binary string has an odd length, a leading zero is added to make it even. This ensures that we can split the string evenly for both coordinates.
+3. **Interleaving Bits**: The binary string is split into two parts. The first part consists of bits at even indices (starting from 0) and forms the binary number for `x`. The second part consists of bits at odd indices (starting from 1) and forms the binary number for `y`.
+4. **Conversion to Integers**: Both parts are converted back into integers to get the final coordinates `(x, y)`.
+
+This approach efficiently computes the coordinates in constant time by leveraging bitwise operations and string manipulation, ensuring optimal performance even for large values of `n`.

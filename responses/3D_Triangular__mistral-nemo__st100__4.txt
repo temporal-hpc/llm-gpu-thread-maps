@@ -1,5 +1,5 @@
 def map_to_coordinates(n):
-    if n < 0:
-        raise ValueError("Input must be a non-negative integer.")
-    return ((n % 6) // 5, (n % 6) // 2, n % 6)
-</RESPONSE>
+    x = int((n % 6) / 5)
+    y = n // (6 * 5)
+    z = n // 1
+    return (x, y, z)

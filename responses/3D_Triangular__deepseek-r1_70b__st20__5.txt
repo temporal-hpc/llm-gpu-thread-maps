@@ -1,39 +1,22 @@
-To map a non-negative integer \( n \) to its corresponding pair of non-negative integers \( (x, y) \) such that each pair is uniquely and orderly represented without repetition, we can use a pairing function. One common method is to enumerate pairs diagonally across the grid of non-negative integers. Here's how it works step by step:
+The function `map_to_coordinates(n)` computes the 3D coordinates for a given thread index `n` by determining the layer `z`, then finding the exact position `(x, y)` within that layer using inverse triangular number calculations. The approach ensures O(1) time complexity by leveraging mathematical formulas to directly compute each coordinate without iteration or search.
 
-1. **Calculate the diagonal level \( s \):**
-   - Compute \( s \) as the largest integer such that the sum of the first \( s+1 \) natural numbers (triangular number) is less than or equal to \( n \). This can be found using:
-     \[
-     s = \left\lfloor \frac{\sqrt{8n + 1} - 1}{2} \right\rfloor
-     \]
-
-2. **Determine the position within the diagonal \( k \):**
-   - Subtract the triangular number corresponding to \( s \) from \( n \):
-     \[
-     k = n - \frac{s(s+1)}{2}
-     \]
-
-3. **Assign coordinates based on parity of \( s \):**
-   - If \( s \) is even, assign:
-     \[
-     x = s - k \\
-     y = k
-     \]
-   - If \( s \) is odd, assign:
-     \[
-     x = k \\
-     y = s - k
-     \]
-
-This method ensures that each non-negative integer \( n \) maps uniquely to a pair \( (x, y) \), enumerating all pairs without repetition by moving diagonally across the grid.
-
-**Answer:**
-
-To map \( n \) to \( (x, y) \):
-1. Compute \( s = \left\lfloor \frac{\sqrt{8n + 1} - 1}{2} \right\rfloor \).
-2. Find \( k = n - \frac{s(s+1)}{2} \).
-3. If \( s \) is even, set \( x = s - k \), else \( x = k \).
-4. Set \( y = s - k \).
-
-Thus, the pair \( (x, y) \) corresponding to \( n \) is determined.
-
-\boxed{(x, y)}
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    # Calculate z such that s_z <= n < s_{z+1}
+    z = 0
+    while (z + 1) * (z + 2) * (z + 3) // 6 <= n:
+        z += 1
+    
+    s_z = z * (z + 1) * (z + 2) // 6
+    m_in_layer = n - s_z
+    
+    # Calculate y using the quadratic formula for triangular numbers
+    y = int((-1 + (1 + 8 * m_in_layer)**0.5) // 2)
+    
+    x = m_in_layer - y * (y + 1) // 2
+    
+    return (x, y, z)
+```

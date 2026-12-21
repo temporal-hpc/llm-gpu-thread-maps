@@ -1,0 +1,20 @@
+def map_to_coordinates(n):
+    if n < 0:
+        raise ValueError
+    k0 = int(round((6 * n) ** (1/3)))
+    k = 0
+    for candidate in (k0 + 2, k0 + 1, k0, k0 - 1, k0 - 2):
+        if candidate < 0:
+            continue
+        Tk = candidate * (candidate + 1) * (candidate + 2) // 6
+        if Tk <= n:
+            k = candidate
+            break
+    m = n - Tk
+    if m == 0:
+        y = 0
+    else:
+        r = int((8 * m + 1) ** 0.5)
+        y = (r - 1) // 2
+    x = m - y * (y + 1) // 2
+    return (x, y, k)

@@ -1,31 +1,48 @@
-To map each thread's global index `m` within a 3×3 tile to its corresponding `(x, y)` coordinates, follow these steps:
+To solve this problem, we need to determine how a given integer `n` maps to its corresponding 3D coordinates based on a specific pattern observed in the provided data. The goal is to find an efficient mathematical algorithm that can directly compute these coordinates without iterating or searching through previous values.
 
-1. **Identify the Grid Size**: Assume each tile is a 3×3 grid, meaning both `x` and `y` range from 0 to 2.
+### Approach
+The approach involves analyzing the given mapping data to identify patterns and then deriving a mathematical formula to compute the coordinates. Here’s a detailed breakdown of the steps involved:
 
-2. **Create a Lookup Table**: Precompute the `(x, y)` mappings for each `m` value from 0 to 8 based on the observed pattern.
+1. **Determine the z-coordinate**: The z-coordinate is determined by how many complete blocks of 8 elements we have passed through, which can be computed using integer division.
 
-3. **Implement the Mapping**: Use the lookup table in your code to determine the `(x, y)` coordinates for each thread based on its global index `m`.
+2. **Compute the local index within the block (m)**: Once we know the block (z), the position within that block (m) can be found using the modulus operation.
 
-Here is a Python representation of the lookup table:
+3. **Determine the y-coordinate**: The y-coordinate is derived based on which third of the block the index m falls into. This is done by checking thresholds within the block.
 
+4. **Compute the x-coordinate**: Depending on the value of y, we compute x differently:
+   - For y=0: x is simply the remainder when m is divided by 3.
+   - For y=1: x alternates between 0 and 2 based on whether the local index within this group is even or odd.
+   - For y=2: x is determined similarly to y=0, starting from a different offset.
+
+### Solution Code
 ```python
-# Lookup table mapping m (0-8) to (x, y)
-lookup = [
-    (0, 0),  # m=0 → x=0, y=0
-    (1, 0),  # m=1 → x=1, y=0
-    (2, 0),  # m=2 → x=2, y=0
-    (0, 1),  # m=3 → x=0, y=1
-    (2, 1),  # m=4 → x=2, y=1
-    (0, 2),  # m=5 → x=0, y=2
-    (1, 2),  # m=6 → x=1, y=2
-    (2, 2)   # m=7 → x=2, y=2
-]
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    z = n // 8
+    m = n % 8
+    y = (m >= 3) + (m >= 5)
+    
+    if y == 0:
+        x = m % 3
+    elif y == 1:
+        x = 2 * ((m - 3) % 2)
+    else:  # y == 2
+        x = (m - 5) % 3
+    
+    return (x, y, z)
 ```
 
-**Answer**: Use a precomputed lookup table to map each global index `m` within the tile to its `(x, y)` coordinates as follows:
+### Explanation
+The function `map_to_coordinates(n)` works as follows:
+1. **Validation**: It first checks if the input `n` is a non-negative integer and raises an error if not.
+2. **z-coordinate Calculation**: The z-coordinate is calculated using integer division of `n` by 8, determining which block of 8 elements `n` falls into.
+3. **Local Index (m)**: The position within the current block is found using the modulus operation (`n % 8`).
+4. **y-coordinate Calculation**: The y-coordinate is determined by checking if m meets certain thresholds (>=3 and >=5), which places it in one of three groups (0, 1, or 2).
+5. **x-coordinate Calculation**: Based on the value of y:
+   - If y=0: x is computed as `m % 3`.
+   - If y=1: x alternates between 0 and 2 based on whether `(m - 3) % 2` is even or odd.
+   - If y=2: x is computed similarly to y=0, starting from an offset.
 
-```python
-lookup = [(0,0), (1,0), (2,0), (0,1), (2,1), (0,2), (1,2), (2,2)]
-```
-
-This table directly assigns each `m` value to the corresponding `(x, y)` pair within the 3×3 tile.
+This approach efficiently computes the coordinates in constant time, O(1), ensuring it meets the performance requirements for parallel execution across GPU threads.

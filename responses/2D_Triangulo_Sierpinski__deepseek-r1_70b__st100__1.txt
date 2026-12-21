@@ -1,31 +1,32 @@
-To determine the value of \( n \) for given coordinates \( (x, y) \), we refer to the provided sequence where each \( n \) corresponds to a unique pair \( (x, y) \). The mapping is as follows:
+To solve this problem, we need to determine the mathematical algorithm that maps a given integer `n` to its coordinates `(x, y)` based on the provided mapping data. The solution involves identifying patterns in how the integers are mapped to their respective coordinates and then implementing this pattern in an efficient manner.
 
-- \( n = 0 \rightarrow (0, 0) \)
-- \( n = 1 \rightarrow (0, 1) \)
-- \( n = 2 \rightarrow (1, 1) \)
-- \( n = 3 \rightarrow (0, 2) \)
-- \( n = 4 \rightarrow (2, 2) \)
-- \( n = 5 \rightarrow (0, 3) \)
-- \( n = 6 \rightarrow (1, 3) \)
-- \( n = 7 \rightarrow (2, 3) \)
-- \( n = 8 \rightarrow (3, 3) \)
-- \( n = 9 \rightarrow (0, 4) \)
-- \( n = 10 \rightarrow (4, 4) \)
-- \( n = 11 \rightarrow (0, 5) \)
-- \( n = 12 \rightarrow (1, 5) \)
-- \( n = 13 \rightarrow (4, 5) \)
-- \( n = 14 \rightarrow (5, 5) \)
+### Approach
+The key insight is to recognize that the mapping can be broken down into blocks where each block corresponds to a specific range of integers. Each block starts at `n = m²` (where `m` is the block index) and ends at `(m+1)^2 - 1`. Within each block, we calculate the offset `k` which is used to determine the exact coordinates.
 
-**Answer:**
+The approach involves:
+1. Identifying the block `m` in which the integer `n` falls.
+2. Calculating the offset `k` within that block.
+3. Using this offset to compute the coordinates `(x, y)` based on whether `k` is even or odd.
 
-For example, if you have the coordinates \( (x, y) = (2, 3) \), the corresponding value of \( n \) is:
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    m = int((1 + (4 * n + 1)**0.5) // 2) - 1
+    
+    k = n - (m * (m + 1)) // 2
+    
+    x = (k + (k % 2 == 0)) // 2
+    y = m + (x if k % 2 else -x)
+    
+    return (x, y)
+```
 
-\[
-n = 7
-\]
+### Explanation
+1. **Block Identification**: The block index `m` is determined using the formula `m = int((1 + sqrt(4 * n + 1)) // 2) - 1`. This formula helps in identifying which block `n` belongs to.
+2. **Offset Calculation**: Within each block, the offset `k` is calculated as `k = n - (m * (m + 1)) // 2`.
+3. **Coordinate Calculation**: Using the offset `k`, we determine the coordinates `(x, y)`. If `k` is even, `x` and `y` are computed differently than when `k` is odd.
 
-Similarly, for \( (4, 5) \):
-
-\[
-n = 13
-\]
+This approach ensures that each integer `n` is efficiently mapped to its corresponding coordinates without iterating through previous values, making it suitable for parallel execution on a GPU.

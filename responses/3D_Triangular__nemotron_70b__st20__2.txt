@@ -1,27 +1,20 @@
 ```python
 def map_to_coordinates(n):
-    def cantor_pairing(x, y):
-        return ((x + y) * (x + y + 1)) // 2 + y
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("Input 'n' must be a non-negative integer")
 
-    z = int(((8 * n + 1) ** (1/3)) - 1)
-    remaining = n
-    for i in range(z, -1, -1):
-        max_val = cantor_pairing(i, i)
-        if remaining < max_val:
-            break
-        remaining -= max_val
+    z = int((n ** (1/3)))
+    while (z + 1) ** 3 - 1 <= n:
+        z += 1
+    z -= 1
 
-    y, x = 0, z
-    while True:
-        pair = cantor_pairing(x, y)
-        if remaining >= pair:
-            remaining -= pair
-            x -= 1
-            y += 1
-        elif x > 0:
-            x -= 1
-        else:
-            break
+    remainder = n - (z ** 3)
+    y = int((remainder ** (1/2)))
+    while (y + 1) ** 2 <= remainder:
+        y += 1
+    y -= 1
 
-    return (z, y, x)
+    x = remainder - (y ** 2)
+
+    return (x, y, z)
 ```

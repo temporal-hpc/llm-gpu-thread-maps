@@ -3,12 +3,29 @@ def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input 'n' must be a non-negative integer")
     
-    row = int(((4*n + 1)**0.5 - 1) / 2)
-    col = n - (row*(row+1))//2
+    diagonal = int(((8*n + 1)**0.5 - 1) / 2)
+    middle = (diagonal * (diagonal + 1)) // 2
+    x, y = 0, diagonal
     
-    while col > row:
-        col, row = row, col
-        row += 1
+    for _ in range(diagonal):
+        if n < middle:
+            break
+        n -= middle
+        x, y = y, x + 1
+        middle -= y
     
-    return (col, row)
+    while n > 0:
+        if x <= y and n >= y - x + 1:
+            n -= y - x + 1
+            x += 1
+        elif y < x and n >= x - y + 1:
+            n -= x - y + 1
+            y += 1
+        else:
+            if x <= y: 
+                x += 1
+            else: 
+                y += 1
+    
+    return (x, y)
 ```

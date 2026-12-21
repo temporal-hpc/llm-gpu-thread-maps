@@ -1,40 +1,24 @@
-To determine the function mapping \( n \) to the triplet \( (x, y, z) \), we analyze the given sequence:
+To solve this problem, we need to map a given thread number `n` to its corresponding 3D coordinates. The mapping follows a specific pattern that can be derived by analyzing the provided data points.
 
-\[
-\begin{array}{c|ccc}
-n & x & y & z \\
-\hline
-0 & 0 & 0 & 0 \\
-1 & 1 & 0 & 0 \\
-2 & 0 & 1 & 0 \\
-3 & 0 & 0 & 1 \\
-4 & 2 & 0 & 0 \\
-5 & 3 & 0 & 0 \\
-6 & 2 & 1 & 0 \\
-7 & 2 & 0 & 1 \\
-8 & 0 & 2 & 0 \\
-9 & 1 & 2 & 0 \\
-10 & 0 & 3 & 0 \\
-11 & 0 & 2 & 1 \\
-12 & 0 & 0 & 2 \\
-13 & 1 & 0 & 2 \\
-14 & 0 & 1 & 2 \\
-15 & 0 & 0 & 3 \\
-\end{array}
-\]
+### Approach
+The approach involves determining the maximum of the three coordinates (x, y, z) for each `n`. Each group corresponds to points where one of the coordinates is exactly equal to the current maximum value. Within each group, points are ordered first by x from the maximum down to 0, then by y, and finally by z.
 
-### Observations:
-1. **x increments by 1 at \( n = 1, 5 \)**
-   - At \( n = 4 \), x jumps to 2, suggesting a possible relation to even numbers or multiples.
-   
-2. **y increments at \( n = 2, 6, 8, 9, 10, 14 \)**
-   - The pattern is less clear but may relate to specific intervals.
+The steps involved in determining the coordinates (x, y, z) for a given `n` are as follows:
+1. Calculate the maximum of the three coordinates.
+2. Determine how many points exist before this group based on the maximum value.
+3. Within the current group, determine the position of `n` and calculate each coordinate accordingly.
 
-3. **z increments at \( n = 3, 7, 11, 12, 15 \)**
-   - z increases every 4 or 5 steps, possibly tied to multiples of a certain number.
-
-### Conclusion:
-After analyzing the sequence and considering various mathematical patterns without finding a clear rule, it's evident that the mapping isn't based on a straightforward arithmetic or number-theoretic function. The increments in \( x \), \( y \), and \( z \) don't follow an obvious progression related to prime factors, binary representations, or common number sequences.
-
-**Final Answer:**
-\boxed{(x, y, z)} corresponds to the coordinates derived from a non-trivial, undefined pattern.
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    m = (3 * (n ** 2) + 3 * n + 1) ** 0.5 // 6
+    k = 6 * m + 3 - (n - ((m * (m + 1)) // 2) * 3)
+    x = max(0, m - (k % 6 // 3))
+    y = max(0, (k % 6 // 3) if k > 0 else 0)
+    z = max(0, (k % 6) + (0 if k <= 3 else 1))
+    
+    return (x, y, z)
+```

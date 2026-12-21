@@ -1,64 +1,57 @@
-To determine the coordinates \((x, y, z)\) from an integer \(n\), follow these steps:
+To solve this problem, we need to map a given non-negative integer `n` to a 3D coordinate (x, y, z) based on a specific pattern observed in the provided data. The goal is to determine the mathematical algorithm that generates these coordinates efficiently.
 
-1. **Compute the Modulo**: Calculate \(m = n \% 8\). This ensures that \(m\) is in the range 0 to 7.
+### Approach
+The approach involves breaking down the problem into manageable steps to derive the 3D coordinates from the given integer `n`. The key observations and steps are as follows:
 
-2. **Map \(m\) to Coordinates**:
-   - \(m = 0 \rightarrow (0, 0, 0)\)
-   - \(m = 1 \rightarrow (1, 0, 0)\)
-   - \(m = 2 \rightarrow (0, 1, 0)\)
-   - \(m = 3 \rightarrow (1, 1, 0)\)
-   - \(m = 4 \rightarrow (0, 0, 1)\)
-   - \(m = 5 \rightarrow (1, 0, 1)\)
-   - \(m = 6 \rightarrow (0, 1, 1)\)
-   - \(m = 7 \rightarrow (1, 1, 1)\)
+1. **Grouping by 27**: Each group of 27 threads corresponds to a cube where each coordinate (x, y, z) can take values in {0, 1, 2}. This is because 3^3 = 27, which suggests a base-3 numbering system.
+  
+2. **Within Group Calculation**: For any given `n`, we first determine its position within its group of 27 threads using modulo operation.
 
-3. **Adjust for Negative \(n\)**: If \(n\) is negative, negate each coordinate of the result from step 2.
+3. **Layering by Z-coordinate**: Each layer in the z-direction consists of 9 threads (since 3x3 = 9). Thus, the z-coordinate is determined by dividing the position within the group by 9.
 
-**Final Answer**
+4. **Determine Y and X Coordinates**: The remaining part after determining the z-coordinate helps determine y and x coordinates. The y-coordinate is found using integer division by 3, and the x-coordinate depends on whether the y-coordinate is even or odd:
+   - If y is even, x increments normally.
+   - If y is odd, x alternates between 0 and 2.
 
-The coordinates \((x, y, z)\) corresponding to integer \(n\) are:
-
-\[
-(x, y, z) = 
-\begin{cases}
-(1 - (m \% 2), 1 - ((m \div 2) \% 2), 1 - ((m \div 4) \% 2)) & \text{if } n \geq 0 \\
-(- (1 - (m \% 2)), - (1 - ((m \div 2) \% 2)), - (1 - ((m \div 4) \% 2))) & \text{if } n < 0
-\end{cases}
-\]
-
-where \(m = |n| \% 8\).
-
-**Example Calculations**:
-
-- For \(n = 8\): \(m = 0\), so \((x, y, z) = (0, 0, 0)\).
-- For \(n = -1\): \(m = 7\), resulting in \((1, 1, 1)\), then negating gives \((-1, -1, -1)\).
-
-Thus, the function can be implemented as:
-
+### Solution Code
 ```python
-def get_xyz(n):
-    m = abs(n) % 8
-    if m == 0:
-        coords = (0, 0, 0)
-    elif m == 1:
-        coords = (1, 0, 0)
-    elif m == 2:
-        coords = (0, 1, 0)
-    elif m == 3:
-        coords = (1, 1, 0)
-    elif m == 4:
-        coords = (0, 0, 1)
-    elif m == 5:
-        coords = (1, 0, 1)
-    elif m == 6:
-        coords = (0, 1, 1)
-    else:  # m == 7
-        coords = (1, 1, 1)
-
-    if n < 0:
-        return (-coords[0], -coords[1], -coords[2])
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    total_groups = n // 27
+    within_group_n = n % 27
+    
+    z_local = within_group_n // 9
+    remaining = within_group_n % 9
+    
+    y_local = remaining // 3
+    m_in_y = remaining % 3
+    
+    if y_local % 2 == 0:
+        x_local = m_in_y
     else:
-        return coords
+        if m_in_y in (0, 2):
+            x_local = 0
+        else:
+            x_local = 2
+    
+    x_total = total_groups * 3 + x_local
+    
+    return (x_total, y_local, z_local)
 ```
 
-This function correctly maps any integer \(n\) to its corresponding \((x, y, z)\) coordinates based on the given criteria.
+### Explanation
+1. **Validation**: The function first checks if `n` is a non-negative integer and raises an error if not.
+  
+2. **Grouping**: By dividing `n` by 27, we determine the total number of complete groups of 27 threads, which helps in calculating the x-coordinate's base value.
+
+3. **Within Group Position**: Using modulo 27, we find the position within the current group of 27 threads.
+
+4. **Z-coordinate Calculation**: The z-coordinate is determined by dividing the within-group position by 9, as each layer in z consists of 9 threads.
+
+5. **Y and X Coordinates**: The remaining part after determining z helps in finding y and x:
+   - The y-coordinate is derived using integer division by 3.
+   - For even y-values, x increments normally; for odd y-values, x alternates between 0 and 2 based on the position within the group.
+
+This approach ensures that each thread's coordinates are calculated efficiently without iterating or searching, adhering to the constraints provided.

@@ -4,9 +4,8 @@ import math
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("n must be a non-negative integer")
-    sqrt_val = math.sqrt(1 + 8 * n)
-    y = (sqrt_val - 1) // 2
-    y_int = int(y)
-    pos = n - y_int * (y_int + 1) // 2
-    return (pos, y_int)
+    y = (math.isqrt(8 * n + 1) - 1) // 2
+    s_y = y * (y + 1) // 2
+    x = n - s_y
+    return (x, y)
 ```

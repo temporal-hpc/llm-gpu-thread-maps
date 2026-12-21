@@ -1,8 +1,10 @@
 ```python
+import math
+
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input 'n' must be a non-negative integer.")
-    x = n // 3
-    y = n % 3
+    x = math.floor(math.sqrt(n))
+    y = n - x * x
     return (x, y)
 ```

@@ -1,11 +1,26 @@
 ```python
-def map_to_coordinates(n):
+def map_to_coordinates(n: int) -> tuple:
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input 'n' must be a non-negative integer")
-
-    col = n % 3
-    row = n // 3
-    while row >= col:
-        row -= 1 if (row - col) % 3 != 0 else 2
-    return (row, col)
+    
+    layer_size = 3
+    layer = (n // layer_size)
+    offset = n % layer_size
+    
+    col = offset
+    row = layer
+    
+    # Adjust for every other layer being mirrored and shifted
+    if layer % 2 == 1:
+        max_col = layer_size - 1
+        col = max_col - offset
+        
+        # Shift odd layers to the right by one column, wrapping around when necessary
+        if (layer // 2) % 2 == 1:
+            row += 1
+            col -= (layer_size // 2)
+            if col < 0:
+                col += layer_size
+    
+    return (col, row)
 ```

@@ -1,2 +1,7 @@
 def map_to_coordinates(n):
-    return (n % 10, n // 10, n // 100)
+    if n < 0:
+        raise ValueError("Input must be a non-negative integer.")
+    root_n = round(n ** (1/3))
+    x = root_n // 2
+    y = root_n % 2
+    return (x, y)

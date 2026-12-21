@@ -1,0 +1,95 @@
+pyxis: importing docker image: docker://nvidia/cuda:12.4.1-devel-ubuntu22.04
+pyxis: imported docker image: docker://nvidia/cuda:12.4.1-devel-ubuntu22.04
+NVIDIA A100-SXM4-40GB, 570.211.01, 4 MiB
+NVIDIA A100-SXM4-40GB, 570.211.01, 4 MiB
+NVIDIA A100-SXM4-40GB, 570.211.01, 4 MiB
+=== Block-level benchmark, prompt G, 3D only: Navarro 2016 in 64 and 32 bits | NVIDIA A100-SXM4-40GB (0000:07:00.0) | checks only
+
+>>> 3D triangular | side 1440, 498701280 cells, blocks 8x8x8, int array 11.94 GB
+Row                                |  Time (ms) |     Blocks |  Discarded | Power (W) | Energy (J) | Launches
+  check Bounding Box (baseline)            writes 498701280, distinct 498701280, expected 498701280 -> OK
+  check Paper (Navarro 2016), 64-bit       writes 498701280, distinct 498701280, expected 498701280 -> OK
+  check Paper (Navarro 2016), 32-bit       writes 498701280, distinct 498701280, expected 498701280 -> OK
+  check OSS:20b (50 Samples)               writes 498701280, distinct 498701280, expected 498701280 -> OK
+  check OSS:20b (100 Samples)              writes 498701280, distinct 498701280, expected 498701280 -> OK
+  check Qw3:235b (20 Samples)              writes 498701280, distinct 498701280, expected 498701280 -> OK
+  check Qw3:235b (50 Samples)              writes 498701280, distinct 498701280, expected 498701280 -> OK
+  check Qw3:235b (100 Samples)             writes 498701280, distinct 498701280, expected 498701280 -> OK
+  check Qw3:32b (50 Samples)               writes 498701280, distinct 498701280, expected 498701280 -> OK
+
+=== end
+##### run 1
+=== Block-level benchmark, prompt G, 3D only: Navarro 2016 in 64 and 32 bits | NVIDIA A100-SXM4-40GB (0000:07:00.0) | >= 3 s per row
+
+>>> 3D triangular | side 1440, 498701280 cells, blocks 8x8x8, int array 11.94 GB
+Row                                |  Time (ms) |     Blocks |  Discarded | Power (W) | Energy (J) | Launches
+  check Bounding Box (baseline)            writes 498701280, distinct 498701280, expected 498701280 -> OK
+Bounding Box (baseline)            |      5.276 |    5832000 |    4843740 |     167.2 |     0.882 | 568
+  check Paper (Navarro 2016), 64-bit       writes 498701280, distinct 498701280, expected 498701280 -> OK
+Paper (Navarro 2016), 64-bit       |      4.401 |     988260 |          0 |     275.3 |     1.212 | 681
+  check Paper (Navarro 2016), 32-bit       writes 498701280, distinct 498701280, expected 498701280 -> OK
+Paper (Navarro 2016), 32-bit       |      2.733 |     988260 |          0 |     308.6 |     0.843 | 1097
+  check OSS:20b (50 Samples)               writes 498701280, distinct 498701280, expected 498701280 -> OK
+OSS:20b (50 Samples)               |      3.520 |     988260 |          0 |     284.0 |     1.000 | 852
+  check OSS:20b (100 Samples)              writes 498701280, distinct 498701280, expected 498701280 -> OK
+OSS:20b (100 Samples)              |      3.155 |     988260 |          0 |     303.1 |     0.956 | 950
+  check Qw3:235b (20 Samples)              writes 498701280, distinct 498701280, expected 498701280 -> OK
+Qw3:235b (20 Samples)              |      2.870 |     988260 |          0 |     306.4 |     0.879 | 1044
+  check Qw3:235b (50 Samples)              writes 498701280, distinct 498701280, expected 498701280 -> OK
+Qw3:235b (50 Samples)              |      3.936 |     988260 |          0 |     288.1 |     1.134 | 762
+  check Qw3:235b (100 Samples)             writes 498701280, distinct 498701280, expected 498701280 -> OK
+Qw3:235b (100 Samples)             |      3.011 |     988260 |          0 |     308.3 |     0.928 | 995
+  check Qw3:32b (50 Samples)               writes 498701280, distinct 498701280, expected 498701280 -> OK
+Qw3:32b (50 Samples)               |      2.959 |     988260 |          0 |     310.8 |     0.920 | 1013
+
+=== end
+##### run 2
+=== Block-level benchmark, prompt G, 3D only: Navarro 2016 in 64 and 32 bits | NVIDIA A100-SXM4-40GB (0000:07:00.0) | >= 3 s per row
+
+>>> 3D triangular | side 1440, 498701280 cells, blocks 8x8x8, int array 11.94 GB
+Row                                |  Time (ms) |     Blocks |  Discarded | Power (W) | Energy (J) | Launches
+  check Bounding Box (baseline)            writes 498701280, distinct 498701280, expected 498701280 -> OK
+Bounding Box (baseline)            |      5.277 |    5832000 |    4843740 |     176.1 |     0.929 | 568
+  check Paper (Navarro 2016), 64-bit       writes 498701280, distinct 498701280, expected 498701280 -> OK
+Paper (Navarro 2016), 64-bit       |      4.401 |     988260 |          0 |     267.7 |     1.178 | 681
+  check Paper (Navarro 2016), 32-bit       writes 498701280, distinct 498701280, expected 498701280 -> OK
+Paper (Navarro 2016), 32-bit       |      2.732 |     988260 |          0 |     310.1 |     0.847 | 1097
+  check OSS:20b (50 Samples)               writes 498701280, distinct 498701280, expected 498701280 -> OK
+OSS:20b (50 Samples)               |      3.519 |     988260 |          0 |     293.8 |     1.034 | 852
+  check OSS:20b (100 Samples)              writes 498701280, distinct 498701280, expected 498701280 -> OK
+OSS:20b (100 Samples)              |      3.154 |     988260 |          0 |     305.2 |     0.963 | 950
+  check Qw3:235b (20 Samples)              writes 498701280, distinct 498701280, expected 498701280 -> OK
+Qw3:235b (20 Samples)              |      2.870 |     988260 |          0 |     306.6 |     0.880 | 1045
+  check Qw3:235b (50 Samples)              writes 498701280, distinct 498701280, expected 498701280 -> OK
+Qw3:235b (50 Samples)              |      3.935 |     988260 |          0 |     288.1 |     1.134 | 762
+  check Qw3:235b (100 Samples)             writes 498701280, distinct 498701280, expected 498701280 -> OK
+Qw3:235b (100 Samples)             |      3.010 |     988260 |          0 |     309.7 |     0.932 | 996
+  check Qw3:32b (50 Samples)               writes 498701280, distinct 498701280, expected 498701280 -> OK
+Qw3:32b (50 Samples)               |      2.958 |     988260 |          0 |     311.7 |     0.922 | 1013
+
+=== end
+##### run 3
+=== Block-level benchmark, prompt G, 3D only: Navarro 2016 in 64 and 32 bits | NVIDIA A100-SXM4-40GB (0000:07:00.0) | >= 3 s per row
+
+>>> 3D triangular | side 1440, 498701280 cells, blocks 8x8x8, int array 11.94 GB
+Row                                |  Time (ms) |     Blocks |  Discarded | Power (W) | Energy (J) | Launches
+  check Bounding Box (baseline)            writes 498701280, distinct 498701280, expected 498701280 -> OK
+Bounding Box (baseline)            |      5.279 |    5832000 |    4843740 |     176.0 |     0.929 | 568
+  check Paper (Navarro 2016), 64-bit       writes 498701280, distinct 498701280, expected 498701280 -> OK
+Paper (Navarro 2016), 64-bit       |      4.401 |     988260 |          0 |     277.5 |     1.221 | 681
+  check Paper (Navarro 2016), 32-bit       writes 498701280, distinct 498701280, expected 498701280 -> OK
+Paper (Navarro 2016), 32-bit       |      2.732 |     988260 |          0 |     310.2 |     0.848 | 1097
+  check OSS:20b (50 Samples)               writes 498701280, distinct 498701280, expected 498701280 -> OK
+OSS:20b (50 Samples)               |      3.519 |     988260 |          0 |     285.3 |     1.004 | 852
+  check OSS:20b (100 Samples)              writes 498701280, distinct 498701280, expected 498701280 -> OK
+OSS:20b (100 Samples)              |      3.154 |     988260 |          0 |     304.6 |     0.961 | 950
+  check Qw3:235b (20 Samples)              writes 498701280, distinct 498701280, expected 498701280 -> OK
+Qw3:235b (20 Samples)              |      2.869 |     988260 |          0 |     307.8 |     0.883 | 1044
+  check Qw3:235b (50 Samples)              writes 498701280, distinct 498701280, expected 498701280 -> OK
+Qw3:235b (50 Samples)              |      3.935 |     988260 |          0 |     289.5 |     1.139 | 762
+  check Qw3:235b (100 Samples)             writes 498701280, distinct 498701280, expected 498701280 -> OK
+Qw3:235b (100 Samples)             |      3.010 |     988260 |          0 |     309.7 |     0.932 | 996
+  check Qw3:32b (50 Samples)               writes 498701280, distinct 498701280, expected 498701280 -> OK
+Qw3:32b (50 Samples)               |      2.958 |     988260 |          0 |     312.2 |     0.923 | 1013
+
+=== end

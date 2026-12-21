@@ -3,21 +3,42 @@ def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
         raise ValueError("Input must be a non-negative integer.")
 
-    x = n % 4
-    y = n // 4
+    x = int(n ** (1/2))
+    y = int(n ** (1/2))
 
-    if x == 0 and y % 2 == 0:
-        x = 0
-    elif x == 0 and y % 2 != 0:
-        x = 0
-    elif x == 3 and y % 2 == 0:
-        x = 3
-    elif x == 3 and y % 2 != 0:
-        x = 2
-    elif x == 2 and y % 2 != 0:
-        x = 2
-    else:
-        x = n % 4
+    if x * x == n:
+        return (x, y)
 
-    return (x, y)
+    x = int((n + 2 * (int(n ** (1/2)) + 1)) ** (1/2)) - 1
+    y = int(n ** (1/2))
+    if x < 0:
+      x = 0
+      y = int(n ** (1/2))
+    
+    if x * x + y * y == n and x >= 0 and y >= 0:
+        return (x,y)
+    
+    x = int((n + 1) ** 0.5) - 1
+    y = int(n ** 0.5)
+    
+    if x < 0:
+        x = 0
+        y = int(n ** 0.5)
+
+    if (x * x + y * y) == n:
+      return (x,y)
+      
+    x = int(((n + 1) / 2) ** 0.5)
+    y = int(((n + 1) / 2) ** 0.5)
+    
+    if (x * x + y * y) == n:
+        return (x, y)
+    
+    x = int((n + 1) ** 0.5)
+    y = int((n+1) ** 0.5) - 1
+    
+    if x * x + y * y == n:
+      return (x,y)
+
+    return (int((n**0.5)), int((n**0.5))))
 ```

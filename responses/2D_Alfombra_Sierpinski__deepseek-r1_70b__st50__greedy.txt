@@ -1,38 +1,48 @@
-To determine the coordinates \((x, y)\) corresponding to a given integer \(n\), we can observe a specific pattern in how numbers are arranged on a grid. The sequence progresses by filling rows at \(y = 0\) with increasing \(x\), then moving up to higher \(y\) values while adjusting \(x\) accordingly before resetting back to \(y = 0\) with an incremented starting \(x\).
+To solve this problem, we need to determine the coordinates (x, y) for a given thread number 'n' based on a specific pattern observed in the provided mapping data. The solution involves identifying the underlying mathematical algorithm that maps each thread number to its corresponding coordinates efficiently.
 
-### Pattern Observation:
-1. **Row Filling at \(y = 0\):** Start by filling the row where \(y = 0\) from \(x = 0\) upwards.
-2. **Moving Up in \(y\):** After every three numbers, move up to the next higher \(y\) value and fill some positions before returning to \(y = 0\) with an increased starting \(x\).
+### Approach
+The approach involves breaking down the problem into manageable steps:
 
-### Steps to Find \((x, y)\) for a Given \(n\):
-1. **Identify the Base Row:** Determine how many complete sets of three numbers fit into \(n\). This helps in identifying the base \(x\) value.
-2. **Calculate Adjustments:** Based on the remainder when dividing by 3, adjust \(x\) and determine \(y\).
+1. **Identify Blocks and Superblocks**: Each block consists of 8 threads, and each superblock consists of 3 blocks (24 threads). This helps in determining the base y-coordinate.
+2. **Determine Local Coordinates**: Within each block, determine the local y-coordinate based on the position within the block. The x-coordinate is then calculated using this local information.
 
-### Formula Derivation:
-- Let \(k = \left\lfloor \frac{n}{3} \right\rfloor\), which gives the number of complete triplets before \(n\).
-- The remainder \(r = n \mod 3\) determines the position within the triplet.
-- Depending on whether \(k\) is even or odd, adjust \(x\) and set \(y\) accordingly.
+### Solution Code
+```python
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    B = n // 8
+    p = n % 8
+    
+    # Determine local y within the block
+    if p <= 2:
+        local_y = 0
+    elif p <= 4:
+        local_y = 1
+    else:
+        local_y = 2
+    
+    S = B // 3
+    base_y = S * 3
+    total_y = base_y + local_y
+    
+    # Calculate x based on the block and local y
+    if local_y == 0 or local_y == 2:
+        x = 3 * (B % 3) + p - (0 if local_y == 0 else 5)
+    elif local_y == 1:
+        x = 3 * (B % 3) + 2 * (p - 3)
+    
+    return (x, total_y)
+```
 
-### Final Formula:
-\[
-x = k + r
-\]
-\[
-y =
-\begin{cases}
-0 & \text{if } k \text{ is even} \\
-1 & \text{if } k \text{ is odd}
-\end{cases}
-\]
+### Explanation
+1. **Input Validation**: The function first checks if the input 'n' is a non-negative integer and raises an error if not.
+2. **Block Calculation**: Each block consists of 8 threads. The block number `B` is determined by integer division of 'n' by 8.
+3. **Position within Block**: The position `p` within the current block is found using modulo operation.
+4. **Local y-coordinate**: Based on the position `p`, determine the local y-coordinate within the block.
+5. **Superblock Calculation**: Each superblock consists of 3 blocks, and the base y-coordinate is determined by how many complete superblocks have been processed.
+6. **Total y-coordinate**: The total y-coordinate is the sum of the base y from superblocks and the local y within the current block.
+7. **x-coordinate Calculation**: Depending on whether the local y is even or odd, calculate the x-coordinate using the appropriate formula.
 
-### Example Calculation:
-For \(n = 5\):
-- \(k = \left\lfloor \frac{5}{3} \right\rfloor = 1\)
-- \(r = 5 \mod 3 = 2\)
-- Since \(k\) is odd, \(y = 1\).
-- \(x = 1 + 2 = 3\)
-
-Thus, the coordinates are \((3, 1)\).
-
-### Conclusion:
-Using this approach, any integer \(n\) can be mapped to its corresponding grid coordinates \((x, y)\) by following the derived formula.
+This approach ensures that each thread number 'n' is efficiently mapped to its corresponding coordinates without iterating through previous values, thus meeting the problem's constraints.

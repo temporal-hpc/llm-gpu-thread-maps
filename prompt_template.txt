@@ -18,6 +18,10 @@ __MAPPING_DATA_HERE__
 - Output: tuple of integers representing coordinates.
 - Each integer within the returned coordinate tuple must be greater than or equal to 0.
 - Validate input `n` (non-negative integer), raise `ValueError` if invalid.
+- The function will be executed by every thread of a GPU. Its cost must be at most O(1) if the domain is dense, and at most O(log L) if the domain is a fractal, where L is the side of the bounding box of the domain. It must NOT search, and it must NOT iterate over rows, layers or previous indices to reach 'n'.
+- The map is evaluated in parallel: every GPU thread calls the function once with its own 'n', independently of the other threads, so it cannot reuse results from other calls.
+- Reason as on a whiteboard: first find the exact mathematical formula of the map, then write it as code.
+- You may use floating-point operations such as square or cube roots. The returned coordinates must still be exact integers for every 'n'.
 - **CRITICAL ALGORITHM CONSTRAINT:** The function MUST implement a general mathematical algorithm that works for ANY non-negative integer 'n', not just the examples provided.
 - **DO NOT use hardcoded values, lookup tables, or long `if/elif` chains based on ranges of 'n' (e.g., `if n == 1:`, `if n < 10:`, `if 10 <= n <= 20:` are forbidden).**
 - **CRITICAL OUTPUT CONSTRAINT:** Your response MUST contain ONLY the Python code block for the function.

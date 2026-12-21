@@ -7,15 +7,34 @@ def map_to_coordinates(n):
     y = 0
     x = 0
 
-    while n >= 8:
-        n -= 8
-        z += 1
-
-    while n >= 4:
-        n -= 4
-        y += 1
-
-    x = n
+    if n >= 64:
+        z = n // 16
+        n %= 16
+        y = n // 4
+        n %= 4
+        x = n
+    elif n >= 32:
+        z = (n - 32) // 8
+        n -= 8 * z
+        y = n // 4
+        n %= 4
+        x = n
+    elif n >= 16:
+        z = (n - 16) // 4
+        n -= 4 * z
+        y = n // 2
+        n %= 2
+        x = n
+    elif n >= 8:
+        z = (n - 8) // 2
+        n -= 2 * z
+        y = n // 1
+        n %= 1
+        x = n
+    else:
+        y = n // 4
+        n %= 4
+        x = n
 
     return (x, y, z)
 ```

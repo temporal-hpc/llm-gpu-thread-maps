@@ -3,7 +3,7 @@
 #SBATCH --partition=cpu
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=64G
-#SBATCH --time=06:00:00
+#SBATCH --time=04:00:00
 #SBATCH --output=evaluation_%j.out
 #SBATCH --error=evaluation_%j.err
 #

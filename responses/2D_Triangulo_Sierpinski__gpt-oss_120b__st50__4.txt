@@ -1,23 +1,16 @@
 ```python
 def map_to_coordinates(n):
     if not isinstance(n, int) or n < 0:
-        raise ValueError
-    cum = 0
-    y = 0
-    while True:
-        cnt = 1 << bin(y).count('1')
-        if cum + cnt > n:
-            offset = n - cum
-            x = 0
-            bit_idx = 0
-            temp = y
-            while temp:
-                lsb = temp & -temp
-                if offset & (1 << bit_idx):
-                    x |= lsb
-                bit_idx += 1
-                temp ^= lsb
-            return (x, y)
-        cum += cnt
-        y += 1
+        raise ValueError("n must be a non‑negative integer")
+    x = y = 0
+    i = 0
+    while n:
+        d = n % 3
+        if d == 2:
+            x |= 1 << i
+        if d != 0:
+            y |= 1 << i
+        n //= 3
+        i += 1
+    return (x, y)
 ```

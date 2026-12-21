@@ -6,8 +6,8 @@ Cristóbal A. Navarro, Hector Ferrada, Luis Veas-Castillo and Guillermo Campos.
 
 The pipeline samples the first points of a non-box-shaped domain, asks an
 open-weight LLM for a function `map_to_coordinates(n)` that maps a linear
-index to a coordinate of the domain, validates the function against a ground
-truth of 10^6 points, and measures the resulting thread map as a CUDA kernel
+index to a coordinate of the domain, validates the function against complete
+levels of the domain, and measures the resulting thread map as a CUDA kernel
 against the bounding-box approach.
 
 ## Contents
@@ -17,7 +17,7 @@ prompt_template.txt     prompt shared by all models and domains
 download_domains.sh     fetches the six ground-truth domains into domains/
 inference/              the 1,188 inferences (Ollama)
 responses/              the 1,188 model outputs, verbatim, failures included
-evaluation/             syntactic repair, Correctness and Domain Coverage graders,
+evaluation/             syntactic repair, Correctness and Domain Coverage grader,
                         pass@k, tables
 baselines/              symbolic-regression baseline (gplearn)
 inference_energy/       energy of the LLM inference and its figure
@@ -36,10 +36,12 @@ data/                   results reported in the manuscript
 | `3D_Piramide_Sierpinski.txt` | 3D Sierpinski pyramid | exploration |
 | `3D_Menger_Sponge.txt` | 3D Menger sponge | exploration |
 
-Each file lists 10^6 points in order, one per line, as
-`Thread  <n> -> Coordenadas: (x, y[, z])`. The first 20, 50 or 100 lines are
-what the model sees; the full file is the ground truth. They are distributed
-as assets of the [v1.0 release](../../releases/tag/v1.0):
+Each file lists the points of the domain in order, one per line, as
+`Thread  <n> -> Coordenadas: (x, y[, z])`: 10^6 points, except the 2D
+Sierpinski gasket, which lists the 3^13 points of level 13 in recursive order
+(`evaluation/make_gasket_domain.py` writes it). The first 20, 50 or 100 lines
+are what the model sees. They are distributed as assets of the
+[v2.0 release](../../releases/tag/v2.0):
 
 ```bash
 bash download_domains.sh
@@ -52,7 +54,10 @@ the model, untouched. There are 11 models x 6 domains x 3 sample counts = 198
 cells, and each cell has six files: `1` to `5` are samples under the default
 decoding parameters of the model and `greedy` is one pass at temperature 0.
 Every output is kept, including those that are empty, contain only prose, do
-not parse or return a wrong mapping. The prompt of a response is
+not parse or return a wrong mapping. Of the 79 empty responses, 78 reached the
+limit of 30,000 generated tokens while the model was still reasoning, and one
+(`3D_Menger_Sponge__gpt-oss_20b__st50__greedy`) ended in an Ollama error
+("error parsing tool call"). The prompt of a response is
 `prompt_template.txt` with the first `<samples>` lines of the domain file in
 place of `__MAPPING_DATA_HERE__`.
 
@@ -60,23 +65,15 @@ place of `__MAPPING_DATA_HERE__`.
 
 | File | Content |
 |---|---|
-| `data/passk_responses.csv` | verdict of each response before and after the syntactic repair |
-| `data/passk_cells.csv` | correct samples out of 5, greedy pass and pass@k per cell |
-| `data/coverage.csv` | Domain Coverage of each response |
+| `data/passk_responses.csv` | verdict of each response before and after the syntactic repair, and its Domain Coverage |
+| `data/passk_cells.csv` | correct samples out of 5, greedy pass, pass@k and best Domain Coverage per cell |
 | `data/inference_energy.csv` | energy, mean power and time of the inference per cell |
 | `data/sr_baseline_results.json` | output of the symbolic-regression baseline |
-| `data/gpu_benchmark_A100_raw.txt` | output of the block-level benchmark on the A100 |
+| `data/gpu_benchmark_A100_raw.txt` | output of the block-level benchmark on the A100 (checks and three runs) |
+| `data/gpu_benchmark_summary.txt` | median and range of the three runs, per row |
+| `data/gpu_benchmark_ref32_A100_raw.txt` | output of the benchmark of the 3D reference in 32 bits |
+| `data/gpu_benchmark_ref32_summary.txt` | median and range of its three runs |
 | `data/power_trace.csv` | power trace of the bounding box and the map, 2D triangular |
-| `data/fractal_benchmark_A100_raw.txt` | output of the block-level benchmark of the fractal domains on the A100 |
-
-`data/gpu_benchmark_A100_raw.txt` is the unmodified output of the run
-reported in the manuscript. Its `Tot Energy` column is the mean power times
-the time of 20 launches, in mJ; the energy of one launch, which is what the
-manuscript and the current `gpu/gpu_benchmark.cu` report, is that value
-divided by 20,000 (in J). Its row labels are the older ones (for instance
-`GPT-OSS:120b (100pts)` is `OSS:120b (100 Samples)`). Only its two dense
-domains are reported in the manuscript; its fractal sections are superseded
-by `data/fractal_benchmark_A100_raw.txt`.
 
 ## Requirements
 
@@ -84,7 +81,7 @@ by `data/fractal_benchmark_A100_raw.txt`.
   manuscript used 4x A100 40 GB; `qwen3:235b` alone needs 142 GB.
 - Evaluation: Python >= 3.9, standard library only.
 - Figures and baseline: `pip install pandas matplotlib seaborn gplearn numpy`.
-- GPU benchmark: CUDA Toolkit with `nvcc` and NVML. About 16.5 GB of GPU memory.
+- GPU benchmark: CUDA Toolkit with `nvcc` and NVML. About 18 GB of GPU memory.
 
 The `.sbatch` files are the SLURM jobs used on the Patagón supercomputer,
 where every step runs inside a container. They are a reference: partition
@@ -105,11 +102,13 @@ sbatch inference/inference.sbatch          # or: ollama serve & bash inference/d
 python3 inference/parse_raw.py             # raw/ -> responses/
 ```
 
-Models run with the decoding parameters of their Ollama `Modelfile`; no
-option is passed except `temperature = 0` in the greedy pass. Sampling is
-stochastic, so a new run gives different responses from those in
-`responses/`. Steps 2 and 3 work on the archived responses and do not need a
-GPU.
+Models run with the decoding parameters of their Ollama `Modelfile`. Every
+request sets a context window of 32,768 tokens (`num_ctx`) and a limit of
+30,000 generated tokens (`num_predict`); without them Ollama 0.12.6 uses a
+context of 4,096 tokens (8,192 for `gpt-oss`), which the reasoning models
+exceed. The greedy pass also sets `temperature = 0`. Sampling is stochastic,
+so a new run gives different responses from those in `responses/`. Steps 2
+and 3 work on the archived responses and do not need a GPU.
 
 ### 2. Evaluation
 
@@ -118,42 +117,36 @@ bash download_domains.sh
 bash evaluation/grade_all.sh               # or: sbatch evaluation/evaluation.sbatch
 ```
 
-This grades every response three times and rewrites `data/passk_*.csv` and
-`data/coverage.csv`:
+This grades every response twice, with the code as the model emitted it and
+after the syntactic repair, and rewrites `data/passk_*.csv`:
 
-- **Correctness**: `map_to_coordinates(n)` must equal the ground truth for every
-  `n` in [0, 10^6). The grader aborts at the first mismatch.
-- **Domain Coverage**: fraction of the distinct coordinates of the domain
-  produced over [0, 10^5), regardless of order.
-- **Raw and repaired**: Correctness is computed on the code as emitted and after
-  the syntactic repair of `evaluation/repair.py`. The repair isolates the code
-  from the surrounding prose, aliases the mapping function when it has another
-  name and drops module-level test statements. It never alters an expression,
-  a constant, an operator or the control flow.
+- **Correctness**: for every complete level of the domain, the set of points
+  that `map_to_coordinates` produces for the indices of that level must be
+  exactly the domain at that size: no repetitions, no omissions and no point
+  outside. The order is not checked, since any bijection is a valid thread
+  map. The levels are 36, 8,256 and 524,800 points for the 2D triangular;
+  120, 11,480 and 573,800 for the 3D pyramid; 3^4, 3^8 and 3^12 for the
+  gasket; 8^2, 8^4 and 8^6 for the carpet; 4^3, 4^6 and 4^9 for the 3D
+  Sierpinski pyramid; and 20, 20^2, 20^3 and 20^4 for the Menger sponge.
+- **Domain Coverage**: fraction of the points of the largest level that the
+  function produces. It tells how far an incorrect response is from the domain.
+- **Raw and repaired**: the raw code is the first fenced block of the
+  response, or the whole response if it has none. The repair of
+  `evaluation/repair.py` isolates the code from the surrounding prose,
+  aliases the mapping function when it has another name and drops
+  module-level test statements. It never alters an expression, a constant,
+  an operator or the control flow.
 
-The Correctness grader stops a response after 20 minutes and the Domain Coverage
-grader after 10 minutes, and a response that is stopped counts as a failure.
-Of the 1,188 responses, 13 reach the limit of the Correctness grader. Eleven of
-them never return from one of the first two indices. The other two, both of
-the 2D Sierpinski gasket with 50 samples (`gpt-oss:120b` and `gpt-oss:20b`,
-sample 1), are correct but slow: in the run reported in the manuscript they
-were stopped after more than 940,000 correct indices, and on a faster
-processor they finish and pass. A new run can therefore give 5/5 and 3/5 in
-those two cells, where the manuscript reports 4/5 and 2/5, and 160 exact
-responses instead of 158. Every other verdict is the same. The files
-`data/passk_*.csv` are the run reported in the manuscript; `TIME_LIMIT`
-(seconds, 0 for no limit) changes the limit of the Correctness grader. In the
-Domain Coverage grader 20 responses do not finish within the limit and are
-recorded as `EVAL_TIMEOUT` with coverage 0 in `data/coverage.csv`. None of
-them is the best sample of its cell, so the tables are not affected.
+A response that does not finish within 600 s is a failure (`TIME_LIMIT`, in
+seconds, changes the limit). Each response may use up to 3 GB of memory.
+The graded run gives 283 correct responses both before and after the repair.
 
-Generated code is executed with `exec`, and a few responses allocate several
-GB of memory. Run the graders in a container or a disposable environment.
+Generated code is executed with `exec`. Run the grader in a container or a
+disposable environment.
 
 ```bash
 python3 evaluation/repair_summary.py       # verdicts before and after the repair
-python3 evaluation/make_tables.py          # accuracy tables per domain and pass@k summary
-python3 evaluation/menger_taxonomy.py      # structure of the code generated for the Menger sponge
+python3 evaluation/make_tables.py          # rows of the six per-domain accuracy tables
 ```
 
 ### 3. Symbolic-regression baseline
@@ -164,54 +157,65 @@ python3 baselines/sr_baseline.py
 
 ### 4. Energy of the inference
 
-`inference_energy/run_inference_energy.sh` runs one inference per cell, one
-model at a time, wrapped by `measure_multigpu.py`, which polls `nvidia-smi`
-every 100 ms and integrates the power of all visible GPUs. The per-inference
-logs of the reported run are in the release asset
-`inference_energy_logs.tar.gz`.
+`inference_energy/energy.sh` runs one inference per cell, the first sample of
+the cell, in the order of `inference_energy/order.txt`, while `nvidia-smi`
+logs the power of every visible GPU every 100 ms. Before the measurement with
+20 samples of each (model, domain) every model is unloaded, so that this
+measurement includes loading the model. In the reported run the cells of a
+domain go through the models in turn, so each 20-sample measurement loaded its
+model as well. The per-inference logs of the reported run are in the release
+asset `inference_energy_logs.tar.gz`.
 
 ```bash
-bash inference_energy/run_inference_energy.sh
-python3 inference_energy/aggregate_energy.py results/<timestamp>/energy_logs
-python3 inference_energy/plot_efficiency.py    # figure from data/inference_energy.csv
+sbatch inference_energy/energy.sbatch              # or: ollama serve & bash inference_energy/energy.sh
+python3 inference_energy/aggregate_energy.py results   # -> data/inference_energy.csv
+python3 inference_energy/plot_efficiency.py            # figure from data/inference_energy.csv
 ```
 
 ### 5. GPU benchmark
 
 ```bash
-cd gpu
-nvcc -O3 -std=c++14 -o gpu_benchmark gpu_benchmark.cu -lnvidia-ml -lpthread
+sbatch gpu/gpu_benchmark.sbatch
+# or, in gpu/:
+nvcc -O3 -std=c++14 -o bench bench.cu -lnvidia-ml
+nvcc -O3 -std=c++14 -o bench_ref32 bench_ref32.cu -lnvidia-ml
 nvcc -O3 -std=c++14 -o power_trace power_trace.cu -lnvidia-ml -lpthread
-nvcc -O3 -std=c++14 -o fractal_benchmark fractal_benchmark.cu -lnvidia-ml
-./gpu_benchmark        # writes gpu_benchmark_results.txt
-./power_trace          # writes power_trace.csv
+./bench check                 # checks every kernel
+./bench > bench_results.txt   # one run (the manuscript reports the median of three)
+./bench_ref32                 # 3D reference in 64 and 32 bits
+./power_trace                 # writes power_trace.csv
+python3 summarize.py bench_results.txt
 python3 plot_power_trace.py power_trace.csv
-./fractal_benchmark    # gasket, carpet and Sierpinski pyramid
 ```
 
-`gpu_benchmark.cu` maps the two dense domains with N = 5x10^8 points at block level (256 threads per
-block, 1,953,125 blocks) and compares each map with the bounding box, which
-launches the full enclosing grid and discards the blocks outside the domain.
+`bench.cu` maps each domain at block level and compares each map with the
+bounding box, which launches the full enclosing grid and discards the blocks
+outside the domain. The dense domains have about 5x10^8 points: a 2D
+triangle of side 31,616 with blocks of 16 x 16 threads (1,976 blocks per
+side) and a 3D pyramid of side 1,440 with blocks of 8 x 8 x 8 (180 blocks per
+side). The fractals are measured on a complete level: 3^17 elements for the
+2D Sierpinski gasket, 8^10 for the 2D Sierpinski carpet, 4^11 for the 3D
+Sierpinski pyramid and 20^7 for the 3D Menger sponge, with blocks of 16 x 16,
+27 x 27, 8 x 8 x 8 and 9 x 9 x 9 threads, so that the side of a block is a
+power of the base of the fractal. Before timing, every kernel is checked to
+write exactly the cells of the domain, with no block repeated or missing.
+Each row then runs 5 warm-up launches and launches its kernel for at least
+3 s, and never fewer than 10 times, while NVML integrates the energy of the
+GPU. Time and energy are per launch, and power is energy over time.
+
 The kernels of the model rows are hand translations to CUDA of the Python
-functions the models emitted. Each row launches its kernel repeatedly for at
-least 3 s, and never fewer than 10 times, while NVML integrates the energy of
-the GPU. Time is the mean per launch, power is the mean over the measurement,
-and energy is the energy of one launch.
+functions the models emitted, one per (model, samples) cell with a correct
+response: the greedy pass if it is correct, else the first correct sample.
+`gpu/cells.json` lists the response of each cell and `gpu/representatives.txt`
+its code. Responses with the same algorithm share a kernel. The translations
+keep the structure of the response (loops, searches, tables), so a map that
+searches is measured as a search.
 
-`power_trace.cu` runs the bounding box and the map of the 2D triangular
-domain 2,000 launches each, with idle intervals in between, sampling the
-power every 20 ms.
-
-`fractal_benchmark.cu` measures the three fractal domains with the same
-protocol, each on a complete level of the fractal: 3^17 elements for the 2D
-Sierpinski gasket, 8^10 for the 2D Sierpinski carpet and 4^11 for the 3D
-Sierpinski pyramid. These are the levels with the number of elements closest
-to 5x10^8 whose bounding box fits in 40 GB with one byte per element. The
-blocks are 16 x 16, 27 x 27 and 8 x 8 x 8 threads, so that the side of a
-block is a power of the base of the fractal. Before timing, every kernel is
-checked to write exactly the number of elements of the level. The row of
-`OSS:120b` in the gasket runs the function the model generated, which walks
-the rows of the domain.
+`bench_ref32.cu` is `bench.cu` with the 3D reference of Navarro et al. (2016)
+also written with 32-bit integers, and only the 3D domain enabled; the
+manuscript reports the 32-bit version. `power_trace.cu` runs the bounding box
+and the map of the 2D triangular domain, at the size of `bench.cu`, 2,000
+launches each, with idle intervals in between, sampling the power every 20 ms.
 
 Timings and power depend on the GPU. The values of the manuscript were
 measured on an A100 40 GB SXM4.

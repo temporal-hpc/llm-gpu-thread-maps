@@ -1,15 +1,48 @@
-To determine the position \((x, y)\) of a given number \(n\) in the grid, follow these steps:
+To solve this problem, we need to determine the mathematical algorithm that maps a given thread number `n` to its corresponding coordinates `(x, y)` based on the provided mapping data. The goal is to implement an efficient function in Python that can compute these coordinates without iterating through previous indices or searching, ensuring optimal performance even for very large values of `n`.
 
-1. **Calculate \(y\)**:
-   - Compute \(y\) using the formula:  
-     \[
-     y = \left\lfloor \frac{\sqrt{8n + 1} - 1}{2} \right\rfloor
-     \]
-   
-2. **Determine \(x\)**:
-   - Calculate \(x\) by finding the position within the row \(y\):  
-     \[
-     x = n - \frac{y(y + 1)}{2}
-     \]
+### Approach
+The problem can be approached by recognizing a pattern in how thread numbers map to coordinates. Each thread number corresponds to a point `(x, y)` such that the sum of `x` and `y` increases as we move through the layers of points.
 
-**Final Answer**: The coordinates of number \(n\) in the grid are \(\boxed{(x, y)}\) where \(x\) and \(y\) are calculated as above.
+1. **Identify Layers**: Each layer consists of points where the sum of `x` and `y` is constant. For example:
+   - Layer 0: Sum = 0 (e.g., (0, 0))
+   - Layer 1: Sum = 1 (e.g., (0, 1), (1, 1))
+   - Layer 2: Sum = 2 (e.g., (0, 2), (1, 2), (2, 2))
+
+2. **Triangular Numbers**: The number of points in each layer forms a sequence of triangular numbers. The `k`-th triangular number, denoted as `T_k`, is the sum of the first `k+1` natural numbers and can be calculated using the formula \( T_k = \frac{k(k + 1)}{2} \).
+
+3. **Determine Layer**: For a given thread number `n`, determine the layer it belongs to by finding the largest integer `y` such that \( T_y \leq n \). This is done using the quadratic formula to solve for `y` efficiently.
+
+4. **Calculate Position within Layer**: Once the layer `y` is determined, compute the position within that layer as `pos = n - T_y`. The x-coordinate is then simply this position value, and the y-coordinate remains fixed for all points in the same layer.
+
+### Solution Code
+```python
+import math
+
+def map_to_coordinates(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+    
+    if n == 0:
+        return (0, 0)
+    
+    sqrt_val = math.sqrt(8 * n + 1)
+    y_float = (sqrt_val - 1) / 2
+    y = int(y_float)
+    
+    ty = y * (y + 1) // 2
+    if ty > n:
+        y -= 1
+    
+    pos = n - (y * (y + 1) // 2)
+    x = pos
+    
+    return (x, y)
+```
+
+### Explanation
+- **Input Validation**: The function first checks if the input `n` is a non-negative integer. If not, it raises a `ValueError`.
+- **Special Case Handling**: Directly returns `(0, 0)` for `n = 0` as a special case.
+- **Layer Calculation**: Using the quadratic formula, the layer `y` is computed to determine which diagonal (or sum of coordinates) the thread number `n` falls into.
+- **Position Calculation**: The position within the determined layer is calculated to find the exact `(x, y)` coordinates.
+
+This approach ensures that each coordinate calculation is done in constant time O(1), making it highly efficient even for very large values of `n`.
