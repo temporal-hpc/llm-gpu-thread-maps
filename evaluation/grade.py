@@ -83,9 +83,7 @@ signal.alarm(20)
 try:
     exec(compile(code, "<model>", "exec"), g); fn = g.get("map_to_coordinates"); signal.alarm(0)
 except TO: rec["status"] = "LOAD_TIMEOUT"; out()
-except SyntaxError as e:
-    signal.alarm(0); rec["note"] = repr(e)[:120]
-    rec["status"] = "SYNTAX_ERROR" if MODE == "raw" else "LOAD_ERROR"; out()
+except SyntaxError as e: signal.alarm(0); rec["status"] = "SYNTAX_ERROR"; rec["note"] = repr(e)[:120]; out()
 except BaseException as e: signal.alarm(0); rec["status"] = "LOAD_ERROR"; rec["note"] = repr(e)[:120]; out()
 if not callable(fn): rec["status"] = "NO_FUNCTION"; out()
 

@@ -428,7 +428,7 @@ domain,model,samples,rep,correct_repaired,status_repaired,correct_raw,status_raw
 2D_Triangulo_Sierpinski,gemma3:12b,50,1,0,TIMEOUT,0,TIMEOUT,0.000000,0,
 2D_Triangulo_Sierpinski,gemma3:12b,50,2,0,OK,0,OK,0.001240,0,
 2D_Triangulo_Sierpinski,gemma3:12b,50,3,0,OK,0,OK,0.000006,0,
-2D_Triangulo_Sierpinski,gemma3:12b,50,4,0,LOAD_ERROR,0,LOAD_ERROR,0.000000,0,"SyntaxError(""unmatched ')'"", ('<model>', 42, 42, '    return (int((n**0.5)), int((n**0.5))))', 42, 42))"
+2D_Triangulo_Sierpinski,gemma3:12b,50,4,0,SYNTAX_ERROR,0,SYNTAX_ERROR,0.000000,0,"SyntaxError(""unmatched ')'"", ('<model>', 42, 42, '    return (int((n**0.5)), int((n**0.5))))', 42, 42))"
 2D_Triangulo_Sierpinski,gemma3:12b,50,5,0,OK,0,OK,0.001240,0,
 2D_Triangulo_Sierpinski,gemma3:12b,50,greedy,0,OK,0,OK,0.000152,0,
 2D_Triangulo_Sierpinski,gemma3:27b,100,1,0,OK,0,OK,0.002740,0,
